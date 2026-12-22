@@ -73,7 +73,7 @@
         'pestifera', 'vexara', 'kalix', 'malika', 'noctis', 'leviathan'
       ],
       siegesPerBoss: 3,
-      totalSiegeMissions: 30,
+      totalSiegeMissions: 33,
       squadCards: [
         { id: 'sq_vanguard', name: 'Meute d’Avant-Garde', essenceCost: 20, count: 6, role: 'fast' },
         { id: 'sq_bulwark', name: 'Phalange Blindée', essenceCost: 35, count: 3, role: 'tank' },

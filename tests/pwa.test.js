@@ -95,7 +95,7 @@ test('les actifs coeur 3.1 sont servis network first et le pack terrain reste ho
   assert.match(index, /game\.v9\.js/);
   assert.match(index, /pwa\.v4\.js/);
   assert.match(worker, /RELEASE_VERSION = '3\.1\.0'/);
-  assert.match(worker, /CACHE_REVISION = 'scale-20261222'/);
+  assert.match(worker, /CACHE_REVISION = 'siege-20261222'/);
   assert.match(worker, /CACHE_NAME = `\$\{CACHE_PREFIX\}core-\$\{RELEASE_VERSION\}-\$\{CACHE_REVISION\}`/);
   assert.match(worker, /vn-scenes\.v1\.js/);
   assert.match(worker, /characters\.v1\.js/);
@@ -253,4 +253,33 @@ test('vercel exclut les masters PNG remplaces par les decors WebP', () => {
   const expansion = fs.readFileSync(path.join(ROOT, 'expansion.v1.js'), 'utf8');
   assert.doesNotMatch(game, /assets\/environment\/.+\.png/);
   assert.doesNotMatch(expansion, /assets\/environment\/.+\.png/);
+});
+
+test('la première installation du service worker ne recharge pas la partie', async () => {
+  const run = async (controller, changes) => {
+    const page = {};
+    const worker = {};
+    let reloads = 0;
+    const serviceWorker = {
+      controller,
+      register: async () => ({ waiting: null, addEventListener() {}, update: async () => {} }),
+      addEventListener: (type, listener) => { worker[type] = listener; }
+    };
+    const window = {
+      addEventListener: (type, listener) => { page[type] = listener; },
+      location: { reload: () => { reloads++; }, protocol: 'https:', hostname: 'localhost' },
+      isSecureContext: true
+    };
+    const element = { addEventListener() {}, dataset: {}, classList: { add() {}, remove() {} }, hidden: true };
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'pwa.v4.js'), 'utf8'), {
+      window, navigator: { serviceWorker, onLine: true }, console,
+      document: { getElementById: () => element, querySelector: () => element }
+    });
+    await page.load();
+    for (let index = 0; index < changes; index++) worker.controllerchange();
+    return reloads;
+  };
+  assert.equal(await run(null, 1), 0);
+  assert.equal(await run(null, 2), 1, 'une mise à jour ultérieure recharge');
+  assert.equal(await run({}, 2), 1);
 });

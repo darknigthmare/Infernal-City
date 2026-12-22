@@ -456,7 +456,7 @@ Total de fichiers d’assets recensés dans `assets/` : **592**.
   - **Contrôle des Hordes (50 unités jouables) :** composition de vagues tactiques par légion (avant-garde rapide en tête, `bulwark`/blindés pour absorber les tirs, sapeurs/artillerie pour neutraliser les batteries d’Haven).
   - **Incarnation du Boss (3 Phases actives) :** le joueur pilote l’entrée sur le champ de bataille de son Trône, déclenche ses patterns signature (`aimed`, `summon`, téléportation, aura de corruption) et passe manuellement en Phase II / Phase III pour briser le dôme Aegis ennemi.
 - **Structure étendue à tous les Boss :**
-  - **10 Campagnes d’Assaut (1 par Trône × 3 bastions à raser = 30 missions POV)** face à des défenses IA évolutives (tourelles spécialisées, pièges et Valkyries en défense centrale).
+  - **11 Campagnes d’Assaut (10 Trônes et le Léviathan × 3 bastions à raser = 33 missions POV)** face à des défenses IA évolutives (tourelles spécialisées, pièges et Valkyries en défense centrale).
 - **Narratif, UI Diégétique, VFX & Audio :**
   - **Point de vue inédit :** monologues intérieurs et conseils de guerre vus du côté des légions infernales.
   - **HUD Inversé « Souveraineté » :** palette pourpre/or, carte tactique des portes d’entrée, barre d’intégrité du bouclier de la cité cible, SFX de cor de siège et de brèche.

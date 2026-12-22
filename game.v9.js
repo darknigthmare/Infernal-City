@@ -6326,7 +6326,7 @@ class GameEngine {
               );
             }
           }
-          this.addFloatingText(`-${impactDamage}`, defense.x, defense.y - 24, '#fca5a5');
+          this.addFloatingText(`-${Math.max(1, Math.round(impactDamage))}`, defense.x, defense.y - 24, '#fca5a5');
         });
         for (let defenseIndex = this.placedTowers.length - 1; defenseIndex >= 0; defenseIndex--) {
           const defense = this.placedTowers[defenseIndex];
@@ -6352,7 +6352,7 @@ class GameEngine {
         if (!this.isOverdriveActive && this.invincibleTimer <= 0) {
           this.damageCitadel(b.damage);
           audio.playHurtVoice();
-          this.addFloatingText(`-${b.damage}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+          this.addFloatingText(`-${Math.max(1, Math.round(b.damage))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
           this.updateHUD();
         }
         this.enemyBullets.splice(i, 1);
@@ -6798,7 +6798,7 @@ class GameEngine {
               );
               this.damageCitadel(dmg);
               audio.playHurtVoice();
-              this.addFloatingText(`-${dmg}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+              this.addFloatingText(`-${Math.max(1, Math.round(dmg))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
               this.updateHUD();
             }
             e.contactTimer = e.isLeviathan ? 0.65 : 0.9;
@@ -6814,7 +6814,7 @@ class GameEngine {
           );
           this.damageCitadel(dmg);
           audio.playHurtVoice();
-          this.addFloatingText(`-${dmg}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+          this.addFloatingText(`-${Math.max(1, Math.round(dmg))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
           this.updateHUD();
         }
         this.createExplosion(e.x, e.y, 25, 0);
@@ -12209,67 +12209,7 @@ class GameEngine {
         card.appendChild(resWrap);
       }
 
-      if (ext.modeType === 'reverse_tower_defense') {
-        if (!this.dlcSiegeState) {
-          this.dlcSiegeState = { bossId: ext.playableBosses[0], essence: 120, targetHp: 300, maxHp: 300 };
-        }
-        const st = this.dlcSiegeState;
-        const siegeBox = document.createElement('div');
-        siegeBox.style.cssText = 'display:flex; flex-direction:column; gap:6px; padding:8px; border:1px solid rgba(255,42,95,0.35); border-radius:8px; background:rgba(30,10,20,0.55);';
-
-        const sel = document.createElement('select');
-        sel.setAttribute('aria-label', 'Choisir le Boss à incarner');
-        sel.style.cssText = 'background:#0f172a; color:#fda4af; border:1px solid rgba(255,42,95,0.45); border-radius:6px; padding:4px 6px; font-size:0.78rem;';
-        ext.playableBosses.forEach(bId => {
-          const opt = document.createElement('option');
-          opt.value = bId;
-          opt.textContent = `TRÔNE · ${String(bId).toUpperCase()}`;
-          if (st.bossId === bId) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.onchange = () => { st.bossId = sel.value; };
-        siegeBox.appendChild(sel);
-
-        const meter = document.createElement('p');
-        meter.style.cssText = 'font-size:0.76rem; color:#fda4af; margin:0;';
-        meter.textContent = `Citadelle cible : ${st.targetHp}/${st.maxHp} PV · Essence : ${st.essence} · Sièges gagnés : ${this.dlcSiegesWon || 0}`;
-        siegeBox.appendChild(meter);
-
-        const sqRow = document.createElement('div');
-        sqRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:5px;';
-        ext.squadCards.forEach(sq => {
-          const sqBtn = document.createElement('button');
-          sqBtn.type = 'button';
-          sqBtn.className = 'btn-secondary';
-          sqBtn.style.fontSize = '0.7rem';
-          sqBtn.textContent = `${sq.name} (${sq.essenceCost})`;
-          sqBtn.disabled = st.essence < sq.essenceCost;
-          sqBtn.onclick = () => {
-            if (st.essence < sq.essenceCost) return;
-            st.essence -= sq.essenceCost;
-            const dmg = sq.role === 'boss' ? 120 : (sq.role === 'siege' ? 65 : 42);
-            st.targetHp = Math.max(0, st.targetHp - dmg);
-            audio.playBossAttack?.();
-            if (st.targetHp <= 0) {
-              this.dlcSiegesWon = (this.dlcSiegesWon || 0) + 1;
-              this.metaCoins += 35;
-              audio.playVictoryFanfare?.();
-              this.showTacticalBanner('CITADELLE RENVERSEE', `${String(st.bossId).toUpperCase()} VICTORIEUX`, '+35 Crédits Haven · Siège POV accompli', 'danger', 2800);
-              this.showFeedback(`Siège POV remporté (${st.bossId}) : +35 ◆`, '#ff2a5f');
-              st.targetHp = st.maxHp;
-              st.essence = 120;
-              this.saveProgress?.();
-            } else {
-              st.essence = Math.min(150, st.essence + 20);
-            }
-            this.updateHUD();
-            this.openDlcHubModal();
-          };
-          sqRow.appendChild(sqBtn);
-        });
-        siegeBox.appendChild(sqRow);
-        card.appendChild(siegeBox);
-      }
+      if (ext.modeType === 'reverse_tower_defense') this.renderReverseAssaultEntry?.(card);
 
       if (ext.duoCombos) {
         const duoWrap = document.createElement('div');

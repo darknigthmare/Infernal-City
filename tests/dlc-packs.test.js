@@ -42,5 +42,5 @@ test('reverse-TD POV boss expansion covers all 10 Thrones plus Leviathan', () =>
   assert.ok(reign);
   assert.equal(reign.modeType, 'reverse_tower_defense');
   assert.equal(reign.playableBosses.length, 11);
-  assert.equal(reign.totalSiegeMissions, 30);
+  assert.equal(reign.totalSiegeMissions, 33);
 });

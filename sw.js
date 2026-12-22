@@ -2,7 +2,7 @@
 
 const CACHE_PREFIX = 'infernal-city-';
 const RELEASE_VERSION = '3.1.0';
-const CACHE_REVISION = 'scale-20261222';
+const CACHE_REVISION = 'siege-20261222';
 const CACHE_NAME = `${CACHE_PREFIX}core-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MEDIA_CACHE_NAME = `${CACHE_PREFIX}media-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MAX_MEDIA_CACHE_ENTRIES = 320;
@@ -20,6 +20,7 @@ const ESSENTIAL_PRECACHE_URLS = [
   './sprite-presentation.v1.css',
   './dlc-art.v1.css',
   './gameplay-pro.v1.css',
+  './reverse-assault.v1.css',
   './audio.v8.js',
   './vn-scenes.v1.js',
   './expansion.v1.js',
@@ -47,6 +48,7 @@ const ESSENTIAL_PRECACHE_URLS = [
   './atmosphere-gl.v1.js',
   './graphics-runtime.v1.js',
   './mini-boss-runtime.v1.js',
+  './reverse-assault-runtime.v1.js',
   './pwa.v4.js',
   './assets/environment/infernal-city-approach-terrain.webp',
   './assets/environment/infernal-city-coastline.webp',

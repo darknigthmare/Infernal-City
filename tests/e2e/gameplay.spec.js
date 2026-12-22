@@ -388,3 +388,35 @@ test('le moteur atmosphérique compile ses shaders et survit à une perte de con
   expect(result.second).toEqual(result.first);
   expect(result.live, 'le jeu utilise bien le moteur').toBe(true);
 });
+
+test('Assaut Inversé : lancer un siège depuis le hub, déployer une escouade puis revenir au QG', async ({ page }) => {
+  await beginCampaign(page);
+  const campaignState = () => page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.coins, game.wave, game.citadel.hp, game.citadel.maxHp, game.selectedLayoutId, game.runMode, game.gameplayPhase];
+  });
+  const before = await campaignState();
+  await page.locator('#btn-open-hq').click();
+  await page.locator('#btn-dlc-hub-toggle').click();
+  await page.locator('#ra-boss-select').selectOption('vexara');
+  await page.locator('.ra-siege-list [data-siege="1"]').click();
+
+  await expect(page.locator('#ra-bar')).toBeVisible();
+  await expect(page.locator('#ra-citadel')).toHaveAttribute('role', 'progressbar');
+  await expect(page.locator('.build-tower-card').first()).toBeHidden();
+  await page.locator('.ra-gate[data-side="west"]').click();
+  await expect(page.locator('.ra-gate[data-side="west"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.ra-squad[data-card="sq_vanguard"]').click();
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
+
+  await page.keyboard.press('Escape');
+  const menu = page.locator('#reverse-assault-modal');
+  await expect(menu).toHaveClass(/active/);
+  await menu.getByRole('button', { name: 'RETOUR AU QG' }).click();
+  await expect(page.locator('#dlc-hub-modal')).toHaveClass(/active/);
+  await expect(page.locator('#ra-bar')).toHaveCount(0);
+  await page.locator('#dlc-hub-modal .btn-close').click();
+  await page.locator('#hq-menu-modal .btn-close').first().click();
+  await expect(page.locator('.tactical-controls')).toContainText('PAUSE');
+  expect(await campaignState()).toEqual(before);
+});

@@ -1,5 +1,11 @@
 # Infernal City: Valkyrie Sweeper
 
+## Cité, lieutenants et Assaut Inversé — 22 décembre 2026
+
+- **Cité** : `scripts/generate_citadel_city.py` (numpy, Pillow) produit la ville vue du dessus, sa version en ruine et ses lumières dans `assets/environment/citadel/`. La ruine apparaît entre 85 % et 25 % d'intégrité ; l'ancien bastion sert de repli.
+- **Lieutenants** (`mini-boss-runtime.v1.js`) : Brann, Tysha, Orsk et Veyr aux vagues 4, 8, 12 et 14 des deux campagnes, chacun avec une aura et une mécanique annoncée et contrable. Absents du défi quotidien, de la Tour, du mode infini et des chasses.
+- **Assaut Inversé** (`reverse-assault-runtime.v1.js`) : depuis le centre DLC, 11 Trônes × 3 sièges joués sur le vrai champ de bataille. La campagne est suspendue puis restaurée ; la prime est versée une seule fois par siège (`dlcSiegesCleared`).
+
 ## Échelle du champ de bataille — 22 décembre 2026
 
 - La Citadelle passe de 76–80 à 156–160 unités de rayon ; son visuel, sa collision et son arc d'intégrité suivent ce seul rayon.
