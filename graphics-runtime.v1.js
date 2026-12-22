@@ -192,7 +192,7 @@
     if (citadel) {
       const critical = citadel.hp / Math.max(1, citadel.maxHp) < 0.3;
       const color = engine.isOverdriveActive ? '#f59e0b' : (critical ? '#ff2a5f' : '#5fe6ff');
-      add(citadel.x, citadel.y, 130, color, 0.42, 0.02);
+      add(citadel.x, citadel.y, Math.max(130, citadel.radius || 0), color, 0.42, 0.02);
     }
     if (weather.strike[2] > 0.02) add(weather.strike[0], weather.strike[1], 34, '#bfe0ff', weather.strike[2] * 9);
     (engine.placedTowers || []).forEach(tower => {

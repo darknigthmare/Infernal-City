@@ -656,7 +656,7 @@ test('les defenses evoluent jusqu au niveau 3 sans double multiplication des deg
   assert.equal(levelTwo.requiresSpecialization, true);
   assert.equal(levelTwo.specializationOptions.length, 2);
   assert.equal(defense.damage, 23.25);
-  assert.equal(defense.range, 264);
+  assert.equal(defense.range, 303);
   assert.equal(defense.fireRate, 264);
   assert.equal(engine.getDefenseUpgradeCost(defense), 53);
 
@@ -673,7 +673,7 @@ test('les defenses evoluent jusqu au niveau 3 sans double multiplication des deg
   assert.equal(levelThree.ok, true);
   assert.equal(defense.level, DEFENSE_MAX_LEVEL);
   assert.equal(defense.damage, 43.2);
-  assert.equal(defense.range, 276);
+  assert.equal(defense.range, 317);
   assert.equal(defense.fireRate, 164);
   assert.equal(engine.getDefenseUpgradeCost(defense), null);
 });
@@ -1103,6 +1103,39 @@ test('la camera couvre toute la largeur puis cadre les quatre approches sur dema
   assert.match(indexSource, /id="short-landscape-notice"/);
   assert.match(GAME_SOURCE, /this\.requiresPortraitOrientation = false/);
   assert.match(GAME_SOURCE, /!this\.requiresPortraitOrientation/);
+});
+
+test('la citadelle, les niveaux et les unites partagent une echelle coherente', () => {
+  const { GameEngine, EXPANSION, TOWER_TYPES } = loadGameModule();
+  const engine = createEngine(GameEngine);
+  engine.battlefieldViewScale = 1.2;
+  Object.values(EXPANSION.worldLayouts).forEach(layout => {
+    engine.applyWorldLayout(layout.id, { force: true, repositionUnits: false });
+    const { x, y, radius } = engine.citadel;
+    assert.ok(radius * 2 >= engine.getUnitVisualSize(56, 0) * 8, `${layout.id}: la cité domine les tourelles`);
+    // The full silhouette stays on the authored plate.
+    const bounds = layout.approachBounds;
+    assert.ok(x - radius > bounds.minX && x + radius < bounds.maxX, layout.id);
+    assert.ok(y - radius > bounds.minY && y + radius < bounds.maxY, layout.id);
+    // Every layout keeps enough room to fortify around the larger footprint.
+    engine.placedTowers = [];
+    for (let index = 0; index < 20; index++) {
+      const angle = index * Math.PI / 10;
+      const spot = engine.findValidDefensePlacement(x + Math.cos(angle) * (radius + 40), y + Math.sin(angle) * (radius + 40));
+      assert.ok(spot, `${layout.id}: emplacement ${index}`);
+      engine.placedTowers.push(engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, spot.x, spot.y));
+    }
+  });
+
+  // Citadel weapons keep their authored reach, measured from the rampart.
+  engine.applyWorldLayout('convergence', { force: true, repositionUnits: false });
+  engine.projectiles = [];
+  engine.fireWeapon(engine.weapons.vulcan, { x: 900, y: 400 });
+  assert.equal(engine.projectiles[0].x, engine.citadel.x + engine.citadelOutset);
+
+  engine.camera.zoom = 1;
+  engine.resetBattlefieldCamera();
+  assert.equal(engine.camera.zoom, 1.5);
 });
 
 test('zoom ancre et pan borne preservent les coordonnees logiques', () => {

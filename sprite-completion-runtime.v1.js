@@ -257,7 +257,7 @@
     pushTransient(engine, {
       key: `${enemy.isBoss ? 'bosses' : 'enemies'}/${enemy.type}`,
       stateName: enemy.isBoss ? 'defeat' : 'death_dissolve', x: enemy.x, y: enemy.y,
-      size: sprite?.size || enemy.radius * 2,
+      size: (sprite?.size || enemy.radius * 2) * (enemy.isBoss ? 1 : (engine.unitVisualScale || 1)),
       minSize: enemy.isBoss ? 52 : 26, duration: enemy.isBoss ? 1.4 : 0.8,
       rotation: sprite?.rotate ? facing + (sprite.rotationOffset || 0) : undefined,
       flipX: !sprite?.rotate && Math.cos(facing) < 0
@@ -295,7 +295,7 @@
     const result = baseSell.call(this, defense);
     if (result?.ok) pushTransient(this, {
       key: `towers/${defense.id}`, stateName: 'recycle', x: defense.x, y: defense.y,
-      size: TOWER_SPRITE_DATA[defense.id]?.size || 56, minSize: 26, duration: 0.7,
+      size: (TOWER_SPRITE_DATA[defense.id]?.size || 56) * (this.unitVisualScale || 1), minSize: 26, duration: 0.7,
       rotation: TOWER_SPRITE_DATA[defense.id]?.rotate ? defense.facingAngle || 0 : undefined
     });
     return result;

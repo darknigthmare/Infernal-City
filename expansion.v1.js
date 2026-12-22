@@ -47,7 +47,7 @@
       previewSrc: terrainSrc,
       dailyEligible: false,
       clearBiomeOnSelect: true,
-      citadel: { x: 600, y: 400, radius: 76, facing: 'south' },
+      citadel: { x: 600, y: 400, radius: 156, facing: 'south' },
       // The native 1536 x 1024 plate maps uniformly to this 1800 x 1200
       // rectangle. Cardinal routes follow its four open entrances.
       approachBounds: bounds(-300, -200, 1500, 1000),
@@ -78,9 +78,9 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/infernal-city-approach-terrain.webp',
       previewSrc: 'assets/environment/infernal-city-approach-terrain.webp',
-      citadel: { x: 600, y: 400, radius: 76, facing: 'south' },
+      citadel: { x: 600, y: 400, radius: 156, facing: 'south' },
       approachBounds: bounds(-320, -320, 1520, 1120),
-      buildBounds: bounds(240, 140, 960, 660),
+      buildBounds: bounds(190, 70, 1010, 730),
       spawnRoutes: [
         route('convergence_north', 'north', point(600, -300), [
           point(600, -300), point(600, 40), point(530, 170), point(545, 285), point(600, 400)
@@ -105,7 +105,7 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/map-western-wall.webp',
       previewSrc: 'assets/environment/map-western-wall.webp',
-      citadel: { x: 140, y: 400, radius: 78, facing: 'east' },
+      citadel: { x: 140, y: 400, radius: 156, facing: 'east' },
       approachBounds: bounds(-120, -160, 1520, 960),
       buildBounds: bounds(235, 92, 1080, 708),
       spawnRoutes: [
@@ -132,7 +132,7 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/map-southern-watch.webp',
       previewSrc: 'assets/environment/map-southern-watch.webp',
-      citadel: { x: 600, y: 125, radius: 76, facing: 'south' },
+      citadel: { x: 600, y: 125, radius: 156, facing: 'south' },
       approachBounds: bounds(-180, -140, 1380, 1120),
       buildBounds: bounds(185, 215, 1015, 690),
       spawnRoutes: [
@@ -159,7 +159,7 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/map-twin-rift.webp',
       previewSrc: 'assets/environment/map-twin-rift.webp',
-      citadel: { x: 165, y: 400, radius: 80, facing: 'east' },
+      citadel: { x: 165, y: 400, radius: 160, facing: 'east' },
       approachBounds: bounds(-120, -240, 1520, 1040),
       buildBounds: bounds(245, 105, 1060, 695),
       spawnRoutes: [

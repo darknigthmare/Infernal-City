@@ -1,5 +1,12 @@
 # Infernal City: Valkyrie Sweeper
 
+## Échelle du champ de bataille — 22 décembre 2026
+
+- La Citadelle passe de 76–80 à 156–160 unités de rayon ; son visuel, sa collision et son arc d'intégrité suivent ce seul rayon.
+- Les unités, tourelles, drones et accessoires sont affichés à 68 % (`UNIT_VISUAL_SCALE`) ; les boss gardent leur taille. Une partie s'ouvre à 150 % (`BATTLEFIELD_PLAY_ZOOM`) ; « Cadrer » montre toujours toute la carte.
+- Le monde logique reste en 1200 × 800 : routes, terrains et sauvegardes sont inchangés. Une défense sauvegardée sous la nouvelle emprise est déplacée au point valide le plus proche.
+- Les armes et orbites de la Citadelle partent du rempart (`citadelOutset`). Les défenses de 150 unités de portée ou plus gagnent environ 15 % pour compenser le tour de cité plus large.
+
 ## Moteur atmosphérique — 22 décembre 2026
 
 Le champ de bataille reste un Canvas 2D sans dépendance ; un moteur WebGL2
