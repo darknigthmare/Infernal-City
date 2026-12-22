@@ -486,7 +486,7 @@
       if (!movement) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      const multiplier = event.shiftKey ? 2 : 1;
+      const multiplier = (event.shiftKey ? 2 : 1) * (this.canvasPixelRatio || 1);
       this.panBattlefieldCameraBy(movement[0] * multiplier, movement[1] * multiplier);
     }, true);
 

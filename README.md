@@ -1,5 +1,29 @@
 # Infernal City: Valkyrie Sweeper
 
+## Moteur atmosphérique — 22 décembre 2026
+
+Le champ de bataille reste un Canvas 2D sans dépendance ; un moteur WebGL2
+(`atmosphere-gl.v1.js`) calcule la lumière et la météo, `graphics-runtime.v1.js`
+les relie au jeu. Rendu uniquement : aucune règle, sauvegarde ou collision ne change.
+
+- **Illumination globale** : radiance cascades 2D avec occlusion et rebond.
+  Citadelle, portails, tirs, tourelles, brasiers, explosions et foudre éclairent
+  le relief du terrain. C’est l’équivalent 2D de Lumen, qui n’existe que dans Unreal.
+- **Ciel** : cycle de huit minutes de jeu (aube, jour, crépuscule, nuit lunaire).
+- **Nuages volumétriques** : lancer de rayons dans un bruit 3D. Le même champ de
+  densité produit les nuages et leurs ombres au sol ; le vent déplace les deux.
+- **Météo** : transitions progressives, pluie en perspective, impacts, flaques qui
+  sèchent lentement, brume éclairée par les sources, foudre espacée d’au moins cinq
+  secondes. Les unités, cibles et télégraphes restent dessinés au-dessus.
+- **Streaming et LOD** : relief chargé en asynchrone avec mipmaps, atlas réduits à la
+  demande (un niveau par image, budget mémoire LRU), entités hors champ non dessinées.
+- **HiDPI** : le canvas suit la densité de l’écran, jusqu’à ×2 en Ultra.
+
+Réglage dans Paramètres → **Qualité graphique** (propre à l’appareil, hors sauvegarde).
+« Automatique » baisse d’un niveau si la fluidité chute. Sans WebGL2 matériel, en
+« Performance » ou en contraste renforcé, la météo d’origine est utilisée. Le
+mouvement réduit fige nuages et vent et supprime pluie et foudre.
+
 ## Sprites intégrés et domaines illustrés — 24 novembre 2026
 
 - `completion-v1` contient maintenant 124 atlas PNG natifs, soit 4 616 cellules :

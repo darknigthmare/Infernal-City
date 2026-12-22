@@ -337,3 +337,54 @@ test('un terrain Haven, une unité aérienne et les effets tactiques utilisent l
   expect(geometry.selected).toBe('haven_abyssal_reactor');
   await testInfo.attach('haven-aerien-effets-tactiques', { body: await page.screenshot(), contentType: 'image/png' });
 });
+
+test('le moteur atmosphérique compile ses shaders et survit à une perte de contexte', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('infernal_city_graphics_v1', 'balanced'));
+  await openBriefing(page);
+  const supported = await page.evaluate(() => Boolean(
+    document.createElement('canvas').getContext('webgl2')?.getExtension('EXT_color_buffer_float')
+  ));
+  test.skip(!supported, 'WebGL2 flottant absent de ce navigateur');
+  const result = await page.evaluate(async () => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    const api = window.INFERNAL_CITY_ATMOSPHERE_GL;
+    const renderer = api.createRenderer({ allowSoftware: true });
+    const extension = renderer.canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+    const frame = {
+      quality: window.INFERNAL_CITY_GRAPHICS.tiers.balanced, view: [0, 0, 1200, 800], width: 300, height: 200,
+      bodies: new Float32Array([600, 400, 60, 0, 1, 0, 0]), bodyCount: 1, arena: [0, 0, 1200, 800],
+      camera: [600, 400], cameraHeight: 1300, terrain: null,
+      sky: {
+        sun: [0.6, 0, 0.8], sunColor: [0.2, 0.2, 0.2], ambient: [0.2, 0.2, 0.2], fogColor: [1, 1, 1],
+        rainColor: [1, 1, 1], wind: [0, 0], slant: [0, 0], time: 1, cover: 0, fog: 0, rain: 0, wetness: 0, strike: [0, 0, 0]
+      }
+    };
+    const pixels = () => {
+      renderer.render(frame);
+      const copy = document.createElement('canvas');
+      copy.width = renderer.canvas.width;
+      copy.height = renderer.canvas.height / 3;
+      const ctx = copy.getContext('2d');
+      ctx.drawImage(renderer.canvas, 0, 0);
+      const at = (x, y) => [...ctx.getImageData(Math.floor(copy.width * x), Math.floor(copy.height * y), 1, 1).data];
+      return { near: at(0.5, 0.4), far: at(0.03, 0.05) };
+    };
+    const first = pixels();
+    const wait = name => new Promise(resolve => renderer.canvas.addEventListener(name, resolve, { once: true }));
+    let event = wait('webglcontextlost');
+    extension.loseContext();
+    await event;
+    const whileLost = renderer.render(frame);
+    // The browser accepts a restore only once the loss event has finished.
+    await new Promise(resolve => setTimeout(resolve, 50));
+    event = wait('webglcontextrestored');
+    extension.restoreContext();
+    await event;
+    return { first, whileLost, second: pixels(), live: game.renderAtmosphereGround(game.getBattlefieldView()) };
+  });
+  expect(result.first.near[1], 'la source verte éclaire son voisinage').toBeGreaterThan(result.first.far[1] + 20);
+  expect(result.first.near[1]).toBeGreaterThan(result.first.near[0] + 20);
+  expect(result.whileLost).toBe(false);
+  expect(result.second).toEqual(result.first);
+  expect(result.live, 'le jeu utilise bien le moteur').toBe(true);
+});

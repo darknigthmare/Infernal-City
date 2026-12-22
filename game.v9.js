@@ -1167,8 +1167,11 @@ class GameEngine {
     // Canvas pixels are only a viewport. Gameplay always stays in a fixed
     // 1200×800 logical arena, so rotating/resizing cannot teleport a distant
     // horde toward the Citadel or distort projectile trajectories.
-    this.canvas.width = newWidth;
-    this.canvas.height = newHeight;
+    // HiDPI screens get more canvas pixels; sizes and speeds expressed in screen
+    // pixels are multiplied by this ratio wherever they meet canvas pixels.
+    this.canvasPixelRatio = this.getCanvasPixelRatio?.() || 1;
+    this.canvas.width = Math.round(newWidth * this.canvasPixelRatio);
+    this.canvas.height = Math.round(newHeight * this.canvasPixelRatio);
     const layout = this.getWorldLayout();
     this.worldWidth = Number(layout.world?.width) || BATTLEFIELD_WORLD_WIDTH;
     this.worldHeight = Number(layout.world?.height) || BATTLEFIELD_WORLD_HEIGHT;
@@ -1178,8 +1181,8 @@ class GameEngine {
       this.buildCursor.x = this.citadel.x + 120;
       this.buildCursor.y = this.citadel.y;
     }
-    this.constrainBattlefieldCamera(newWidth, newHeight);
-    this.updateBattlefieldCameraControls(newWidth, newHeight);
+    this.constrainBattlefieldCamera(this.canvas.width, this.canvas.height);
+    this.updateBattlefieldCameraControls(this.canvas.width, this.canvas.height);
     requestAnimationFrame(() => this.syncMissionStatusPosition());
   }
 
@@ -1421,8 +1424,9 @@ class GameEngine {
     let shakeX = 0;
     let shakeY = 0;
     if (!this.prefersReducedMotion && this.cameraShake > 0.1) {
-      shakeX = (Math.random() - 0.5) * 2 * this.cameraShake;
-      shakeY = (Math.random() - 0.5) * 2 * this.cameraShake;
+      const shake = 2 * this.cameraShake * (this.canvasPixelRatio || 1);
+      shakeX = (Math.random() - 0.5) * shake;
+      shakeY = (Math.random() - 0.5) * shake;
     }
     this.ctx.translate(view.screenCenterX + shakeX, view.screenCenterY + shakeY);
     this.ctx.scale(view.scale, view.scale);
@@ -1437,7 +1441,7 @@ class GameEngine {
 
   getDefenseHitRadius(defense, view = this.getBattlefieldView()) {
     const collisionRadius = Math.max(26, (Number(defense?.radius) || 18) + 8);
-    const minScreenRadiusInWorld = (DEFENSE_MIN_SCREEN_HIT_DIAMETER / 2)
+    const minScreenRadiusInWorld = (DEFENSE_MIN_SCREEN_HIT_DIAMETER / 2) * (this.canvasPixelRatio || 1)
       / Math.max(0.01, Number(view?.scale) || 1);
     return Math.max(collisionRadius, minScreenRadiusInWorld);
   }
@@ -1459,7 +1463,7 @@ class GameEngine {
     const spawnViewScale = this.getBattlefieldView(
       this.canvas?.width || width,
       this.canvas?.height || height
-    ).scale;
+    ).scale / (this.canvasPixelRatio || 1);
     const spriteVisualRadius = this.getReadableWorldSize(
       baseVisualSize,
       isBossVisual ? MIN_BOSS_SCREEN_SIZE : MIN_ENEMY_SCREEN_SIZE,
@@ -2571,8 +2575,8 @@ class GameEngine {
     const cameraY = Math.max(-1, Math.min(1, axis(1) + dpadY));
     if (cameraX || cameraY) {
       this.panBattlefieldCameraBy(
-        -cameraX * GAMEPAD_CAMERA_SPEED * dt,
-        -cameraY * GAMEPAD_CAMERA_SPEED * dt
+        -cameraX * GAMEPAD_CAMERA_SPEED * dt * (this.canvasPixelRatio || 1),
+        -cameraY * GAMEPAD_CAMERA_SPEED * dt * (this.canvasPixelRatio || 1)
       );
     }
 
@@ -2588,11 +2592,11 @@ class GameEngine {
       };
       this.buildCursor.x = Math.max(
         buildBounds.minX,
-        Math.min(buildBounds.maxX, this.buildCursor.x + ((cursorX * GAMEPAD_CURSOR_SPEED * dt) / view.scale))
+        Math.min(buildBounds.maxX, this.buildCursor.x + ((cursorX * GAMEPAD_CURSOR_SPEED * dt * (this.canvasPixelRatio || 1)) / view.scale))
       );
       this.buildCursor.y = Math.max(
         buildBounds.minY,
-        Math.min(buildBounds.maxY, this.buildCursor.y + ((cursorY * GAMEPAD_CURSOR_SPEED * dt) / view.scale))
+        Math.min(buildBounds.maxY, this.buildCursor.y + ((cursorY * GAMEPAD_CURSOR_SPEED * dt * (this.canvasPixelRatio || 1)) / view.scale))
       );
       this.buildCursor.visible = true;
     }
@@ -3511,7 +3515,7 @@ class GameEngine {
 
       if (document.activeElement === this.canvas) {
         const view = this.getBattlefieldView();
-        const cameraStep = e.shiftKey ? 140 : 70;
+        const cameraStep = (e.shiftKey ? 140 : 70) * (this.canvasPixelRatio || 1);
         const cameraKey = e.key.toLowerCase();
         if (cameraKey === 'a') this.panBattlefieldCameraBy(cameraStep, 0);
         else if (cameraKey === 'd') this.panBattlefieldCameraBy(-cameraStep, 0);
@@ -3520,7 +3524,7 @@ class GameEngine {
         else {
           // Keep keyboard travel constant in screen pixels despite the long-range
           // tactical zoom used for the five-times-deeper approaches.
-          const step = (e.shiftKey ? 50 : 20) / Math.max(0.01, view.scale);
+          const step = ((e.shiftKey ? 50 : 20) * (this.canvasPixelRatio || 1)) / Math.max(0.01, view.scale);
           if (e.key === 'ArrowLeft') this.buildCursor.x -= step;
           else if (e.key === 'ArrowRight') this.buildCursor.x += step;
           else if (e.key === 'ArrowUp') this.buildCursor.y -= step;
@@ -11218,6 +11222,7 @@ class GameEngine {
     }
 
     if (!this.isSpriteReady(activeImage)) return false;
+    activeImage = this.getSpriteLod?.(activeImage, (activeImage.naturalWidth || activeImage.width) / columns, size) || activeImage;
     const sourceWidth = activeImage.naturalWidth || activeImage.width;
     const sourceHeight = activeImage.naturalHeight || activeImage.height;
     const frameWidth = sourceWidth / columns;
@@ -11425,6 +11430,10 @@ class GameEngine {
         approachWidth,
         approachHeight
       );
+      this.groundPlate = {
+        image: this.approachTerrainImage,
+        rect: [approachLeft, approachTop, approachWidth, approachHeight]
+      };
       this.ctx.fillStyle = 'rgba(1, 4, 12, 0.28)';
       this.ctx.fillRect(approachLeft, approachTop, approachWidth, approachHeight);
     }
@@ -12331,9 +12340,12 @@ class GameEngine {
     const w = this.worldWidth || BATTLEFIELD_WORLD_WIDTH;
     const h = this.worldHeight || BATTLEFIELD_WORLD_HEIGHT;
     const view = this.getBattlefieldView(viewportWidth, viewportHeight);
-    this.battlefieldViewScale = view.scale;
+    this.battlefieldDeviceScale = view.scale;
+    this.battlefieldViewScale = view.scale / (this.canvasPixelRatio || 1);
     const viewWidth = view.right - view.left;
     const viewHeight = view.bottom - view.top;
+    const isInView = (entity, margin) => entity.x > view.left - margin && entity.x < view.right + margin
+      && entity.y > view.top - margin && entity.y < view.bottom + margin;
 
     this.ctx.save();
     this.applyBattlefieldView(view);
@@ -12363,6 +12375,7 @@ class GameEngine {
     // Four OpenAI-authored gates expose the next sector and pulse as each
     // round-robin horde enters the five-times-deeper causeways.
     this.drawSpawnGates(w, h);
+    this.renderAtmosphereGround?.(view);
 
     if (this.isOverdriveActive) {
       const overdriveAlpha = this.prefersReducedMotion ? 0.08 : (0.08 + Math.sin(Date.now() * 0.01) * 0.04);
@@ -12468,7 +12481,7 @@ class GameEngine {
     }
 
     // Dynamic Tactical Weather Overlay (Acid Rain, Ion Storm, Infernal Fog)
-    if (!this.prefersReducedMotion && this.waveActive) {
+    if (this.renderAtmosphereAir?.() !== true && !this.prefersReducedMotion && this.waveActive) {
       const weather = this.getActiveTacticalWeather();
       const authoredWeather = this.drawCompletedTacticalWeather?.(weather, view) === true;
       if (!authoredWeather && weather === 'acid_rain') {
@@ -12817,10 +12830,11 @@ class GameEngine {
     });
 
     // Render Enemies
-    this.enemies.forEach(enemy => this.drawEnemy(enemy));
+    this.enemies.forEach(enemy => { if (isInView(enemy, 260)) this.drawEnemy(enemy); });
 
     // Render Boss & Hostile Bullets (8-frame crimson energy orbs)
     this.enemyBullets.forEach((b, idx) => {
+      if (!isInView(b, 80)) return;
       const projData = COMPANION_FX_SPRITE_DATA.projectiles;
       const projImg = this.companionFxImages?.projectiles;
       const frame = Math.floor((this.animationClock * projData.fps) + idx) % projData.columns;
@@ -12841,6 +12855,7 @@ class GameEngine {
 
     // Render Projectiles with glowing motion trails & 8-frame animated energy bolts
     this.projectiles.forEach((p, idx) => {
+      if (!isInView(p, 120)) return;
       if (this.drawCompletedEvolution?.(p)) return;
       if (p.type === 'flame') {
         const lifeRatio = Math.max(0.15, Math.min(1, (p.life || 0.3) / 0.5));

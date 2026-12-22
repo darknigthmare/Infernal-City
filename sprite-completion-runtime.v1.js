@@ -94,7 +94,9 @@
       ctx.shadowColor = options.shadowColor;
       ctx.shadowBlur = options.shadowBlur || 0;
     }
-    ctx.drawImage(image, column * cellWidth, safeRow * cellHeight, cellWidth, cellHeight,
+    const lod = engine.getSpriteLod?.(image, cellWidth, drawWidth) || image;
+    const ratio = lod === image ? 1 : lod.width / (image.naturalWidth || image.width);
+    ctx.drawImage(lod, column * cellWidth * ratio, safeRow * cellHeight * ratio, cellWidth * ratio, cellHeight * ratio,
       -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
     ctx.restore();
     return true;

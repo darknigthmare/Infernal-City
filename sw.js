@@ -2,7 +2,7 @@
 
 const CACHE_PREFIX = 'infernal-city-';
 const RELEASE_VERSION = '3.1.0';
-const CACHE_REVISION = 'sprites-20261124-continuation';
+const CACHE_REVISION = 'graphics-20261222';
 const CACHE_NAME = `${CACHE_PREFIX}core-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MEDIA_CACHE_NAME = `${CACHE_PREFIX}media-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MAX_MEDIA_CACHE_ENTRIES = 320;
@@ -44,6 +44,8 @@ const ESSENTIAL_PRECACHE_URLS = [
   './sprite-presentation.v1.js',
   './dlc-art-runtime.v1.js',
   './tactical-fx-runtime.v1.js',
+  './atmosphere-gl.v1.js',
+  './graphics-runtime.v1.js',
   './pwa.v4.js',
   './assets/environment/infernal-city-approach-terrain.webp',
   './assets/environment/infernal-city-coastline.webp',
