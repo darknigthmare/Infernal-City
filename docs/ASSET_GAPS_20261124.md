@@ -116,8 +116,9 @@ servent de références de matériaux et de palette, pas de silhouette à copier
   possèdent les noms retrouvés ci-dessus et leurs premières illustrations ; les
   **36 autres** n’ont pas de noms individuels dans ces sections. Les statistiques
   et comportements de ce bestiaire premium restent à définir.
-- Les quatre mini-boss possèdent des vagues `[4, 8, 12, 14]`, mais aucun nom
-  individuel ni design canonique.
+- Les quatre mini-boss (vagues `[4, 8, 12, 14]`) sont jouables et nommés dans
+  `mini-boss-runtime.v1.js` ; ils réutilisent des planches de légion agrandies et
+  n’ont pas encore d’illustration propre.
 - Le Zénith annonce 12 unités et trois généraux par comptes. Seul
   `architect_zero` est nommé avec quatre phases.
 - Les saboteurs EMP, porteurs de brèche et variantes Apex sont des propositions

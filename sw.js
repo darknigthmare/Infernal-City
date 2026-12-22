@@ -46,6 +46,7 @@ const ESSENTIAL_PRECACHE_URLS = [
   './tactical-fx-runtime.v1.js',
   './atmosphere-gl.v1.js',
   './graphics-runtime.v1.js',
+  './mini-boss-runtime.v1.js',
   './pwa.v4.js',
   './assets/environment/infernal-city-approach-terrain.webp',
   './assets/environment/infernal-city-coastline.webp',
