@@ -1838,6 +1838,56 @@ button.adult-scene-card:focus-visible {
   line-height: 1.4;
 }
 
+.research-tree {
+  display: grid;
+  gap: 8px;
+}
+
+.dlc-card:has(.research-tree) {
+  grid-column: 1 / -1;
+}
+
+.research-tree section {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.research-tree h4 {
+  margin: 0;
+  color: #67e8f9;
+  font-size: 0.85rem;
+}
+
+.research-tree button {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  text-align: left;
+  text-transform: none;
+}
+
+.research-tree small {
+  color: #fbbf24;
+  font-size: 0.74rem;
+}
+
+.research-tree .btn-primary:disabled {
+  opacity: 1;
+}
+
+.research-tree .btn-primary small {
+  color: inherit;
+}
+
+@media (min-width: 760px) {
+  .research-tree {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .dlc-badge {
   display: inline-block;
   font-size: 0.68rem;

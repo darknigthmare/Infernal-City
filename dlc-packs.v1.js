@@ -49,11 +49,20 @@
         { id: 'air_nightmare_moth', faction: 'nightmare', name: 'Phalène Onirique', hp: 115, speed: 134 }
       ],
       miniBossWaves: [4, 8, 12, 14],
+      // Trois branches : chaque recherche ouvre la suivante. Inactives pendant le défi quotidien.
       researchTree: [
-        { id: 'res_wall_plating', name: 'Blindage du Rempart', cost: 40, bonus: '+10 % PV Citadelle' },
-        { id: 'res_aegis_capacitor', name: 'Condensateur Aegis', cost: 55, bonus: '+15 % absorption dôme' },
-        { id: 'res_synergy_amp', name: 'Amplificateur de Synergie', cost: 65, bonus: '+10 % dégâts combos' },
-        { id: 'res_repair_drones', name: 'Drones de Réparation', cost: 80, bonus: '+8 PV Citadelle / vague' }
+        { id: 'res_wall_plating', branch: 'Rempart', requires: null, name: 'Blindage du Rempart', cost: 40, bonus: '+10 % PV Citadelle' },
+        { id: 'res_aegis_capacitor', branch: 'Rempart', requires: 'res_wall_plating', name: 'Condensateur Aegis', cost: 55, bonus: '−15 % dégâts reçus par la Citadelle' },
+        { id: 'res_repair_drones', branch: 'Rempart', requires: 'res_aegis_capacitor', name: 'Drones de Réparation', cost: 80, bonus: '+8 PV Citadelle par vague' },
+        { id: 'res_last_bastion', branch: 'Rempart', requires: 'res_repair_drones', name: 'Dernier Bastion', cost: 160, bonus: '−20 % dégâts reçus sous 30 % d’intégrité' },
+        { id: 'res_synergy_amp', branch: 'Arsenal', requires: null, name: 'Amplificateur de Synergie', cost: 65, bonus: '+10 % dégâts des combos' },
+        { id: 'res_ballistics', branch: 'Arsenal', requires: 'res_synergy_amp', name: 'Munitions Consacrées', cost: 90, bonus: '+6 % dégâts des défenses' },
+        { id: 'res_optics', branch: 'Arsenal', requires: 'res_ballistics', name: 'Optique de Veille', cost: 120, bonus: '+6 % portée des défenses' },
+        { id: 'res_overclock', branch: 'Arsenal', requires: 'res_optics', name: 'Culasses Surcadencées', cost: 180, bonus: '+6 % cadence des défenses' },
+        { id: 'res_supply_depot', branch: 'Logistique', requires: null, name: 'Dépôt Avancé', cost: 45, bonus: '+60 Bio-Coins au départ' },
+        { id: 'res_salvage', branch: 'Logistique', requires: 'res_supply_depot', name: 'Ferrailleurs de Haven', cost: 70, bonus: 'Revente à 70 % au lieu de 60 %' },
+        { id: 'res_field_forge', branch: 'Logistique', requires: 'res_salvage', name: 'Forge de Campagne', cost: 110, bonus: '−10 % coût des améliorations' },
+        { id: 'res_frenzy_core', branch: 'Logistique', requires: 'res_field_forge', name: 'Noyau de Frénésie', cost: 150, bonus: '+15 % charge d’Overdrive' }
       ],
       weatherStates: ['clear', 'acid_rain', 'ion_storm', 'infernal_fog'],
       newMutatorsCount: 12

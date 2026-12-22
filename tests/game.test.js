@@ -141,7 +141,8 @@ function loadGameModule(seed = {}) {
       WEAPONS_DATA,
       HERO_CLASSES,
       ACHIEVEMENTS,
-      GALLERY_ITEMS
+      GALLERY_ITEMS,
+      dlcPacks: DLC_PACKS
     };
   `;
   vm.runInContext(EXPANSION_SOURCE, context, { filename: 'expansion.v1.js' });
@@ -149,6 +150,7 @@ function loadGameModule(seed = {}) {
   vm.runInContext(CHARACTER_SOURCE, context, { filename: 'characters.v1.js' });
   vm.runInContext(VN_EXPANSION_SOURCE, context, { filename: 'vn-expansion.v1.js' });
   vm.runInContext(ADULT_SCENES_SOURCE, context, { filename: 'adult-scenes.v1.js' });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'dlc-packs.v1.js'), 'utf8'), context, { filename: 'dlc-packs.v1.js' });
   vm.runInContext(`${GAME_SOURCE}\n${exportHook}`, context, { filename: 'game.v9.js' });
 
   return {
@@ -1160,6 +1162,51 @@ test('la cité se dégrade avec son intégrité et garde un repli sans image', (
   assert.ok(lightsOf(calls) < intactLights * 0.5);
   engine.companionFxImages = {};
   assert.equal(engine.drawCitadelCity(600, 400, 156, 1), false);
+});
+
+test('les douze recherches du Bastion tiennent leur promesse et s’achètent dans l’ordre', () => {
+  const { GameEngine, dlcPacks } = loadGameModule();
+  const tree = dlcPacks.freeExpansions.flatMap(pack => pack.researchTree || []);
+  assert.equal(tree.length, 12);
+  const engine = createEngine(GameEngine);
+  engine.saveProgress = () => {};
+  engine.metaCoins = 5000;
+  engine.dlcResearchUnlocked = [];
+  engine.startNewGame({ difficulty: 'standard' });
+  const base = { hp: engine.citadel.maxHp, coins: engine.coins };
+  const defense = engine.createPlacedDefense({ ...engine.selectedTowerToBuild }, 200, 200);
+  engine.placedTowers = [defense];
+  const before = { ...defense, upgrade: engine.getDefenseUpgradeCost(defense), sale: engine.getDefenseSellValue(defense) };
+  const hit = () => { const hp = engine.citadel.hp; engine.damageCitadel(20); return hp - engine.citadel.hp; };
+
+  assert.equal(engine.purchaseResearch('res_aegis_capacitor'), false, 'le prérequis est exigé');
+  engine.metaCoins = 39;
+  assert.equal(engine.purchaseResearch('res_wall_plating'), false, 'le prix est exigé');
+  engine.metaCoins = 5000;
+  tree.forEach(node => assert.equal(engine.purchaseResearch(node.id), true, node.id));
+  assert.equal(engine.purchaseResearch('res_wall_plating'), false);
+  assert.equal(engine.metaCoins, 5000 - tree.reduce((sum, node) => sum + node.cost, 0));
+
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) <= 1, `${actual} ~ ${expected}`);
+  close(engine.citadel.maxHp, base.hp * 1.1);
+  close(defense.damage, before.damage * 1.06);
+  close(defense.range, before.range * 1.06);
+  close(defense.fireRate, before.fireRate / 1.06);
+  close(engine.getDefenseUpgradeCost(defense), before.upgrade * 0.9);
+  assert.equal(engine.getDefenseSellValue(defense), Math.floor(defense.investedCost * 0.7));
+  assert.ok(Math.abs(hit() - 17) < 1e-9);
+  engine.citadel.hp = engine.citadel.maxHp * 0.2;
+  assert.ok(Math.abs(hit() - 13.6) < 1e-9);
+  engine.frenzyMeter = 0;
+  engine.gainFrenzy(10);
+  assert.ok(Math.abs(engine.frenzyMeter - 11.5) < 1e-9);
+
+  engine.startNewGame({ difficulty: 'standard' });
+  close(engine.citadel.maxHp, base.hp * 1.1);
+  assert.equal(engine.coins, base.coins + 60);
+
+  engine.dailyChallenge = { id: 'test' };
+  tree.forEach(node => assert.equal(engine.hasResearch(node.id), false, `${node.id} reste neutre en défi quotidien`));
 });
 
 test('zoom ancre et pan borne preservent les coordonnees logiques', () => {

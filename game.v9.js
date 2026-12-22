@@ -1629,6 +1629,30 @@ class GameEngine {
     return Math.max(0, Number(this.shopUpgrades?.[key]) || 0);
   }
 
+  hasResearch(id) {
+    return !this.dailyChallenge && Boolean(this.dlcResearchUnlocked?.includes(id));
+  }
+
+  purchaseResearch(id) {
+    const node = (DLC_PACKS.freeExpansions || []).flatMap(pack => pack.researchTree || []).find(entry => entry.id === id);
+    if (!Array.isArray(this.dlcResearchUnlocked)) this.dlcResearchUnlocked = [];
+    if (!node || this.dlcResearchUnlocked.includes(id) || (this.metaCoins || 0) < node.cost
+      || (node.requires && !this.dlcResearchUnlocked.includes(node.requires))) return false;
+    this.metaCoins -= node.cost;
+    this.dlcResearchUnlocked.push(id);
+    if (id === 'res_wall_plating' && this.hasResearch(id) && this.citadel) {
+      const boost = Math.round(this.citadel.maxHp * 0.1);
+      this.citadel.maxHp += boost;
+      this.citadel.hp += boost;
+    }
+    this.placedTowers.forEach(defense => this.applyDefenseLevelStats(defense, defense.level));
+    audio.playTowerUpgrade?.();
+    this.showFeedback(`Recherche débloquée : ${node.name}`, '#38bdf8');
+    this.saveProgress?.();
+    this.updateHUD();
+    return true;
+  }
+
   isSideModeForPermanentProgression() {
     return Boolean(
       this.dailyChallenge
@@ -3888,11 +3912,11 @@ class GameEngine {
     const modifiers = specialization?.modifiers || {};
     return {
       level,
-      damage: Math.round(baseDamage * levelStats.damage * (Number(modifiers.damageMultiplier) || 1) * 100) / 100,
+      damage: Math.round(baseDamage * levelStats.damage * (Number(modifiers.damageMultiplier) || 1) * (this.hasResearch('res_ballistics') ? 1.06 : 1) * 100) / 100,
       fireRate: baseFireRate > 0
-        ? Math.max(70, Math.round(baseFireRate * levelStats.fireRate * (Number(modifiers.fireRateMultiplier) || 1)))
+        ? Math.max(70, Math.round(baseFireRate * levelStats.fireRate * (Number(modifiers.fireRateMultiplier) || 1) / (this.hasResearch('res_overclock') ? 1.06 : 1)))
         : 0,
-      range: Math.round(baseRange * levelStats.range * (Number(modifiers.rangeMultiplier) || 1)),
+      range: Math.round(baseRange * levelStats.range * (Number(modifiers.rangeMultiplier) || 1) * (this.hasResearch('res_optics') ? 1.06 : 1)),
       maxHp: Math.round(baseMaxHp * levelStats.hp * (Number(modifiers.hpMultiplier) || 1)),
       radius: Math.max(12, Math.round(baseRadius * (Number(modifiers.widthMultiplier) || 1))),
       effectPower: levelStats.effect * (Number(modifiers.effectMultiplier) || 1)
@@ -3967,7 +3991,7 @@ class GameEngine {
     if (!defense || defense.level >= DEFENSE_MAX_LEVEL) return null;
     const typeData = TOWER_TYPES[defense.id] || {};
     const baseCost = Number.isFinite(defense.baseCost) ? defense.baseCost : (Number(typeData.cost) || 0);
-    return Math.ceil(baseCost * DEFENSE_UPGRADE_COST_MULTIPLIERS[defense.level]);
+    return Math.ceil(baseCost * DEFENSE_UPGRADE_COST_MULTIPLIERS[defense.level] * (this.hasResearch('res_field_forge') ? 0.9 : 1));
   }
 
   getDefenseSellValue(defense) {
@@ -3975,7 +3999,7 @@ class GameEngine {
     const typeData = TOWER_TYPES[defense.id] || {};
     const baseCost = Number.isFinite(defense.baseCost) ? defense.baseCost : (Number(typeData.cost) || 0);
     const investedCost = Number.isFinite(defense.investedCost) ? Math.max(baseCost, defense.investedCost) : baseCost;
-    return Math.floor(investedCost * DEFENSE_SELL_RATIO);
+    return Math.floor(investedCost * (this.hasResearch('res_salvage') ? 0.7 : DEFENSE_SELL_RATIO));
   }
 
   upgradeDefense(defense) {
@@ -4297,7 +4321,8 @@ class GameEngine {
     }
     this.resizeCanvas();
     this.resetBattlefieldCamera();
-    this.citadel.maxHp = Math.round((500 + (this.getEffectiveShopUpgrade('hpBonus') * 50)) * DIFFICULTY_DATA[this.difficulty].citadelHp);
+    this.citadel.maxHp = Math.round((500 + (this.getEffectiveShopUpgrade('hpBonus') * 50)) * DIFFICULTY_DATA[this.difficulty].citadelHp
+      * (this.hasResearch('res_wall_plating') ? 1.1 : 1));
     this.citadel.hp = this.citadel.maxHp;
 
     this.endlessMode = false;
@@ -4317,7 +4342,7 @@ class GameEngine {
     this.score = 0;
     this.combatCombo = 0;
     this.combatComboTimer = 0;
-    this.coins = 400;
+    this.coins = 400 + (this.hasResearch('res_supply_depot') ? 60 : 0);
     this.xp = 0;
     this.level = 1;
     this.nextLevelXp = 100;
@@ -4566,8 +4591,8 @@ class GameEngine {
       '#10b981'
     );
     audio.playWaveClear?.();
-    if (this.dlcResearchUnlocked?.includes('res_repair_drones')) {
-      this.healCitadel(12);
+    if (this.hasResearch('res_repair_drones')) {
+      this.healCitadel(8);
     }
     if (!this.prefersReducedMotion && this.particles.length < 220) {
       this.particles.push({
@@ -7112,9 +7137,8 @@ class GameEngine {
     if (!this.citadel || !Number.isFinite(amount) || amount <= 0) return 0;
     const before = Math.max(0, Number(this.citadel.hp) || 0);
     const minimumHp = Number.isFinite(options.minimumHp) ? Math.max(0, options.minimumHp) : 0;
-    const effectiveAmount = this.dlcResearchUnlocked?.includes('res_aegis_capacitor')
-      ? amount * 0.88
-      : amount;
+    const lastStand = this.hasResearch('res_last_bastion') && before < this.citadel.maxHp * 0.3;
+    const effectiveAmount = amount * (this.hasResearch('res_aegis_capacitor') ? 0.85 : 1) * (lastStand ? 0.8 : 1);
     this.citadel.hp = Math.max(minimumHp, before - effectiveAmount);
     const damage = Math.max(0, before - this.citadel.hp);
     if (damage > 0) {
@@ -7327,7 +7351,7 @@ class GameEngine {
       }
 
       if (synergyLabel) {
-        if (this.dlcResearchUnlocked?.includes('res_synergy_amp')) adjustedDamage *= 1.1;
+        if (this.hasResearch('res_synergy_amp')) adjustedDamage *= 1.1;
         enemy.lastSynergyTime = this.animationClock;
         audio.playSynergyCombo?.();
         if ((this.animationClock - (this.lastSynergyBannerClock || -9)) > 1.4) {
@@ -7746,7 +7770,7 @@ class GameEngine {
           .find(option => option.id === shrine.specializationId);
         return multiplier * (Number(specialization?.modifiers?.ultimateChargeMultiplier) || 1);
       }, 1);
-    this.frenzyMeter = Math.min(this.maxFrenzyMeter, this.frenzyMeter + (amount * chargeMultiplier));
+    this.frenzyMeter = Math.min(this.maxFrenzyMeter, this.frenzyMeter + (amount * chargeMultiplier * (this.hasResearch('res_frenzy_core') ? 1.15 : 1)));
     if (this.frenzyMeter >= this.maxFrenzyMeter) {
       this.announce('Overdrive prêt. Appuyez sur F ou utilisez le bouton Overdrive.');
     }
@@ -12178,34 +12202,39 @@ class GameEngine {
 
       if (ext.researchTree) {
         const resWrap = document.createElement('div');
-        resWrap.style.display = 'flex';
-        resWrap.style.flexDirection = 'column';
-        resWrap.style.gap = '6px';
-        ext.researchTree.forEach(node => {
-          const owned = this.dlcResearchUnlocked.includes(node.id);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = owned ? 'btn-primary' : 'btn-secondary';
-          btn.style.fontSize = '0.74rem';
-          btn.textContent = owned ? `✓ ${node.name} (${node.bonus})` : `${node.name} · ${node.cost} ◆ (${node.bonus})`;
-          btn.disabled = owned || (this.metaCoins || 0) < node.cost;
-          btn.onclick = () => {
-            if (owned || (this.metaCoins || 0) < node.cost) return;
-            this.metaCoins -= node.cost;
-            this.dlcResearchUnlocked.push(node.id);
-            if (node.id === 'res_wall_plating' && this.citadel) {
-              const boost = Math.round(this.citadel.maxHp * 0.1);
-              this.citadel.maxHp += boost;
-              this.citadel.hp += boost;
-            }
-            audio.playTowerUpgrade?.();
-            this.showFeedback(`Recherche débloquée : ${node.name}`, '#38bdf8');
-            this.saveProgress?.();
-            this.updateHUD();
-            this.openDlcHubModal();
-          };
-          resWrap.appendChild(btn);
+        resWrap.className = 'research-tree';
+        [...new Set(ext.researchTree.map(node => node.branch))].forEach(branch => {
+          const column = document.createElement('section');
+          const title = document.createElement('h4');
+          title.textContent = branch;
+          column.appendChild(title);
+          ext.researchTree.filter(node => node.branch === branch).forEach(node => {
+            const owned = this.dlcResearchUnlocked.includes(node.id);
+            const locked = !owned && node.requires && !this.dlcResearchUnlocked.includes(node.requires);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = owned ? 'btn-primary' : 'btn-secondary';
+            btn.dataset.research = node.id;
+            const required = ext.researchTree.find(entry => entry.id === node.requires)?.name;
+            const status = owned ? '✓ Acquis' : (locked ? `Requiert ${required}` : `${node.cost} ◆`);
+            [['strong', node.name], ['span', node.bonus], ['small', status]].forEach(([tag, text]) => {
+              const line = document.createElement(tag);
+              line.textContent = text;
+              btn.appendChild(line);
+            });
+            btn.disabled = owned || locked || (this.metaCoins || 0) < node.cost;
+            btn.onclick = () => {
+              if (!this.purchaseResearch(node.id)) return;
+              this.openDlcHubModal();
+              document.querySelector('[data-research]:not(:disabled)')?.focus?.();
+            };
+            column.appendChild(btn);
+          });
+          resWrap.appendChild(column);
         });
+        const note = document.createElement('p');
+        note.textContent = 'Recherches permanentes, inactives pendant le défi quotidien.';
+        card.appendChild(note);
         card.appendChild(resWrap);
       }
 
