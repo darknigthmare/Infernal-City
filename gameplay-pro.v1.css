@@ -482,7 +482,7 @@
   position: absolute;
   top: 86px;
   left: 50%;
-  z-index: 16;
+  z-index: 26;
   display: grid;
   justify-items: center;
   gap: 3px;

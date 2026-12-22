@@ -1525,6 +1525,8 @@ class GameEngine {
     if (!header || !status) return;
     const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
     status.style.top = `${Math.max(76, headerBottom + 8)}px`;
+    const banner = document.getElementById('tactical-banner');
+    if (banner) banner.style.top = status.style.top;
   }
 
   preloadSpriteAsset(src, label) {
