@@ -48,6 +48,7 @@ const ESSENTIAL_PRECACHE_URLS = [
   './atmosphere-gl.v1.js',
   './graphics-runtime.v1.js',
   './mini-boss-runtime.v1.js',
+  './haven-maps-runtime.v1.js',
   './reverse-assault-runtime.v1.js',
   './pwa.v4.js',
   './assets/environment/infernal-city-approach-terrain.webp',
