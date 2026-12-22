@@ -1,5 +1,11 @@
 # Infernal City: Valkyrie Sweeper
 
+## Acte III, cartes Haven et recherche du Bastion — 22 décembre 2026
+
+- **Acte III — Chute de l'Abîme** (`act-three-runtime.v1.js`) : campagne des vagues 21 à 30, débloquée par Les Dix Trônes, avec dotation de départ et double Trône aux vagues 25 et 30.
+- **Cartes Haven** (`haven-maps-runtime.v1.js`) : ponts du Port, piliers de la Cathédrale, anneaux du Réacteur, remparts de la Citadelle Intérieure. Mécaniques inactives pendant l'Assaut Inversé. Ce module se charge avant `reverse-assault-runtime.v1.js`.
+- **Recherche du Bastion** : 12 améliorations permanentes en trois branches (`researchTree` dans `dlc-packs.v1.js`), neutres pendant le défi quotidien.
+
 ## Cité, lieutenants et Assaut Inversé — 22 décembre 2026
 
 - **Cité** : `scripts/generate_citadel_city.py` (numpy, Pillow) produit la ville vue du dessus, sa version en ruine et ses lumières dans `assets/environment/citadel/`. La ruine apparaît entre 85 % et 25 % d'intégrité ; l'ancien bastion sert de repli.

@@ -1525,8 +1525,10 @@ class GameEngine {
     if (!header || !status) return;
     const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
     status.style.top = `${Math.max(76, headerBottom + 8)}px`;
-    const banner = document.getElementById('tactical-banner');
-    if (banner) banner.style.top = status.style.top;
+    ['tactical-banner', 'boss-hud-bar'].forEach(id => {
+      const overlay = document.getElementById(id);
+      if (overlay) overlay.style.top = status.style.top;
+    });
   }
 
   preloadSpriteAsset(src, label) {
@@ -1843,7 +1845,7 @@ class GameEngine {
     if (Number(checkpoint.version) !== RUN_CHECKPOINT_VERSION) return null;
     if (!DIFFICULTY_DATA[checkpoint.difficulty]) return null;
     const nextWave = Math.floor(Number(checkpoint.nextWave));
-    const checkpointCampaign = CHARACTER_EXPANSION?.campaigns?.[checkpoint.activeCampaignId];
+    const checkpointCampaign = this.getCampaignDefinition(checkpoint.activeCampaignId ?? null);
     const checkpointFinalWave = Number(checkpointCampaign?.finalWave) || CAMPAIGN_FINAL_WAVE;
     if (!Number.isFinite(nextWave) || nextWave < 2 || nextWave > checkpointFinalWave) return null;
     if (!Array.isArray(checkpoint.placedTowers) || !checkpoint.weapons || typeof checkpoint.weapons !== 'object') return null;
@@ -2090,7 +2092,7 @@ class GameEngine {
           this.applyWorldLayout(this.selectedLayoutId, { force: true, repositionUnits: false });
         }
         if (Array.isArray(data.mapRotation)) this.setMapRotation(data.mapRotation);
-        this.activeCampaignId = CHARACTER_EXPANSION?.campaigns?.[data.activeCampaignId]
+        this.activeCampaignId = this.getCampaignDefinition(data.activeCampaignId ?? null)
           ? data.activeCampaignId
           : 'four_gates';
         this.defeatedBossIds = Array.isArray(data.defeatedBossIds)
@@ -3088,7 +3090,7 @@ class GameEngine {
   }
 
   updateCampaignDescription(campaignId) {
-    const campaign = CHARACTER_EXPANSION?.campaigns?.[campaignId];
+    const campaign = this.getCampaignDefinition(campaignId);
     const description = document.getElementById('campaign-description');
     const objective = document.getElementById('campaign-objective');
     if (description) {
@@ -4302,7 +4304,7 @@ class GameEngine {
     const requestedDifficulty = options.difficulty || this.difficulty || 'standard';
     this.difficulty = DIFFICULTY_DATA[requestedDifficulty] ? requestedDifficulty : 'standard';
     const requestedCampaignId = options.campaignId || this.activeCampaignId || 'four_gates';
-    this.activeCampaignId = CHARACTER_EXPANSION?.campaigns?.[requestedCampaignId]
+    this.activeCampaignId = this.getCampaignDefinition(requestedCampaignId)
       ? requestedCampaignId
       : 'four_gates';
     if (!options.preserveCheckpoint) this.clearRunCheckpoint();
@@ -12045,7 +12047,7 @@ class GameEngine {
       const stateRow = enemy.attackAnimationTimer > 0
         ? (enemy.isBoss && enemy.bossPhase >= 3 ? 3 : 2)
         : 1;
-      this.drawAtlasFrame(
+      const drawBody = overrides => this.drawAtlasFrame(
         sprite,
         spriteData,
         this.getEnemyAnimationFrame(enemy, spriteData),
@@ -12059,9 +12061,18 @@ class GameEngine {
           flipX: !spriteData.rotate && Math.cos(facingAngle) < 0,
           alpha: enemy.stealthTimer > 0 ? 0.2 : 1,
           shadowColor: enemy.color,
-          shadowBlur: enemy.isBoss ? 30 : 8
+          shadowBlur: enemy.isBoss ? 30 : 8,
+          ...overrides
         }
       );
+      drawBody();
+      if (enemy.hitFlashTimer > 0 && !(enemy.stealthTimer > 0)) {
+        // Light up the silhouette itself: a disc would hide a unit under sustained fire.
+        this.ctx.save();
+        this.ctx.globalCompositeOperation = 'lighter';
+        drawBody({ alpha: Math.min(0.6, enemy.hitFlashTimer * 7), shadowColor: null });
+        this.ctx.restore();
+      }
     } else {
       // Safe visual fallback while assets load or if an individual file fails.
       this.ctx.save();
@@ -12074,9 +12085,9 @@ class GameEngine {
     }
 
     this.ctx.save();
-    if (enemy.hitFlashTimer > 0) {
+    if (!spriteReady && enemy.hitFlashTimer > 0) {
       this.ctx.beginPath();
-      this.ctx.arc(enemy.x, enemy.y, Math.max(enemy.radius, visualSize * 0.36), 0, Math.PI * 2);
+      this.ctx.arc(enemy.x, enemy.y, enemy.radius, 0, Math.PI * 2);
       this.ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.65, enemy.hitFlashTimer * 6)})`;
       this.ctx.fill();
     }

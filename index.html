@@ -63,7 +63,7 @@
       <div class="modal-box mission-briefing-box">
         <p class="section-eyebrow">OPÉRATION HAVEN</p>
         <h2 class="modal-title" id="mission-briefing-title">BRIEFING DE CAMPAGNE</h2>
-        <p class="modal-subtitle" id="mission-briefing-description">Tenez quinze vagues, neutralisez le Léviathan et sauvez la Citadelle. La Tour Infinitum et le mode infini prolongent ensuite la progression.</p>
+        <p class="modal-subtitle" id="mission-briefing-description">Tenez toutes les vagues de la campagne choisie, neutralisez ses souveraines et sauvez la Citadelle. La Tour Infinitum et le mode infini prolongent ensuite la progression.</p>
 
         <div class="briefing-objective" role="note">
           <strong>OBJECTIF FINAL</strong>
@@ -101,6 +101,7 @@
           <select id="campaign-select" aria-describedby="campaign-description">
             <option value="four_gates">La Guerre des Quatre Portes · 15 vagues</option>
             <option value="ten_thrones">Les Dix Trônes · 20 vagues et 10 souveraines hostiles</option>
+            <option value="abyss_fall" disabled>🔒 Acte III — Chute de l’Abîme · Terminez d’abord Les Dix Trônes</option>
           </select>
           <small id="campaign-description">La campagne historique mène au Léviathan. Les Dix Trônes déploient une nouvelle antagoniste toutes les deux vagues.</small>
         </label>
@@ -1237,6 +1238,7 @@
   <script src="mini-boss-runtime.v1.js"></script>
   <script src="haven-maps-runtime.v1.js"></script>
   <script src="reverse-assault-runtime.v1.js"></script>
+  <script src="act-three-runtime.v1.js"></script>
   <script src="pwa.v4.js"></script>
 </body>
 </html>

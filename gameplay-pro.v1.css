@@ -716,7 +716,8 @@
   top: 74px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 11;
+  /* Au-dessus du panneau de mission, sous la bannière d’alerte. */
+  z-index: 25;
   width: min(460px, calc(100% - 36px));
   padding: 7px 14px 9px;
   pointer-events: none;

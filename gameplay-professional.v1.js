@@ -187,7 +187,7 @@
       }
       if (Array.isArray(progression.completedCampaignIds)) {
         engine.completedCampaignIds = new Set(
-          progression.completedCampaignIds.filter(id => ['four_gates', 'ten_thrones'].includes(id))
+          progression.completedCampaignIds.filter(id => id === 'four_gates' || Boolean(engine.getCampaignDefinition(id)))
         );
       }
       if (progression.campaignCompletionsByDifficulty && typeof progression.campaignCompletionsByDifficulty === 'object') {
@@ -1831,7 +1831,7 @@
       const dateText = Number.isNaN(date.getTime())
         ? 'Date inconnue'
         : date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      const campaign = CHARACTER_EXPANSION?.campaigns?.[entry.campaignId];
+      const campaign = this.getCampaignDefinition(entry.campaignId ?? null);
       const layout = EXPANSION?.worldLayouts?.[entry.layoutId];
       const hero = HERO_CLASSES[entry.heroId];
       const difficulty = DIFFICULTY_DATA[entry.difficulty];

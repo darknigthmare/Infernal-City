@@ -420,3 +420,32 @@ test('Assaut Inversé : lancer un siège depuis le hub, déployer une escouade p
   await expect(page.locator('.tactical-controls')).toContainText('PAUSE');
   expect(await campaignState()).toEqual(before);
 });
+
+test('Acte III : verrouillé par défaut, puis lancé à la vague 21 après les Dix Trônes', async ({ page }) => {
+  await openBriefing(page);
+  const option = page.locator('#campaign-select option[value="abyss_fall"]');
+  await expect(option).toHaveJSProperty('disabled', true);
+  await expect(option).toContainText('Terminez d’abord Les Dix Trônes');
+
+  await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    game.completedCampaignIds.add('four_gates').add('ten_thrones');
+    game.saveProgress();
+  });
+  await openBriefing(page);
+  await expect(option).toHaveJSProperty('disabled', false);
+  await page.locator('#guided-tutorial-toggle').uncheck();
+  await page.locator('#campaign-select').selectOption('abyss_fall');
+  await expect(page.locator('#campaign-objective')).toContainText('Vague 30');
+  await page.locator('#btn-start-campaign').click();
+
+  await expect(page.locator('#cinematic-title')).toHaveText('Chute de l’Abîme');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#cinematic-modal')).not.toHaveClass(/active/);
+  await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 21');
+  await placeDefenses(page, 1);
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('COMBAT · VAGUE 21');
+  await expect(page.locator('#comms-line-txt')).toContainText('les Trônes ont signé un pacte');
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
+});
