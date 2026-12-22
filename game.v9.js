@@ -312,6 +312,9 @@ const COMPANION_FX_SPRITE_DATA = {
   loot_crate: { src: 'assets/animations/fx/loot-crates-atlas.png', columns: 8, rows: 2, size: 36, fps: 10 },
   combat_fx: { src: 'assets/animations/fx/combat-fx-atlas.png', columns: 8, rows: 4, size: 64, fps: 16 },
   citadel_core: { src: 'assets/animations/citadel/citadel-core-atlas.png', columns: 8, rows: 2, size: 104, fps: 10 },
+  citadel_city: { src: 'assets/environment/citadel/haven-city.webp', columns: 1, rows: 1, size: 332, fps: 0 },
+  citadel_city_ruined: { src: 'assets/environment/citadel/haven-city-ruined.webp', columns: 1, rows: 1, size: 332, fps: 0 },
+  citadel_city_lights: { src: 'assets/environment/citadel/haven-city-lights.webp', columns: 1, rows: 1, size: 332, fps: 0 },
   citadel_bastion: { src: 'assets/animations/citadel/citadel-bastion-atlas.png', columns: 8, rows: 2, size: 230, fps: 8 },
   citadel_shield: { src: 'assets/animations/citadel/citadel-shield-atlas.png', columns: 8, rows: 2, size: 264, fps: 10 },
   powerups: { src: 'assets/animations/fx/powerups-atlas.png', columns: 8, rows: 6, size: 38, fps: 12 },
@@ -11892,6 +11895,25 @@ class GameEngine {
     }
   }
 
+  drawCitadelCity(x, y, radius, hpRatio) {
+    const draw = (key, options) => this.drawAtlasFrame(
+      this.companionFxImages?.[key], COMPANION_FX_SPRITE_DATA[key], 0, x, y,
+      radius * 2 / 0.94, // the rampart spans 94 % of the plate
+      { allowSmooth: false, ...options }
+    );
+    if (!draw('citadel_city')) return false;
+    // Districts fall into ruin progressively between 85 % and 25 % integrity.
+    const ruin = Math.max(0, Math.min(1, (0.85 - hpRatio) / 0.6));
+    if (ruin > 0) draw('citadel_city_ruined', { alpha: ruin });
+    const flicker = this.prefersReducedMotion ? 1
+      : 0.94 + (Math.sin(this.animationClock * 7.3) * Math.sin(this.animationClock * 3.1) * 0.06);
+    this.ctx.save();
+    this.ctx.globalCompositeOperation = 'lighter';
+    draw('citadel_city_lights', { alpha: Math.min(1, (this.isOverdriveActive ? 1 : 0.85) * (1 - (ruin * 0.7)) * flicker) });
+    this.ctx.restore();
+    return true;
+  }
+
   drawHero(x, y, options = {}) {
     const heroId = options.heroId || this.selectedHero.id;
     const spriteData = HERO_SPRITE_DATA[heroId];
@@ -12276,7 +12298,7 @@ class GameEngine {
       const isActive = this.activeDlcBiomeId === dlc.id;
       card.className = `dlc-card${isActive ? ' is-active' : ''}`;
       const heroNames = dlc.heroines.map(h => `${h.name} (${h.age} ans)`).join(' & ');
-      const bossNames = (dlc.bosses || [dlc.boss]).map(b => `${b.name} (${b.age || 20} ans)`).join(' & ');
+      const bossNames = (dlc.bosses || [dlc.boss]).map(b => `${b.name} (${b.age || 27} ans)`).join(' & ');
       card.innerHTML = `<span class="dlc-badge" style="color:${dlc.palette.primary};">${dlc.code} · ${dlc.radioLabel}</span><h3>${dlc.name}</h3><p>${dlc.visualDomain}</p><p style="color:#fde68a;">Valkyries (18+) : ${heroNames}</p><p style="color:#fda4af;">Boss (18+) : ${bossNames}</p><p style="color:#94a3b8;">Cartes : ${dlc.maps.join(' / ')} · Tourelles : ${dlc.towers.map(t => t.name).join(', ')}</p>`;
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -12615,7 +12637,10 @@ class GameEngine {
     const bastionData = COMPANION_FX_SPRITE_DATA.citadel_bastion;
     const bastionImg = this.companionFxImages?.citadel_bastion;
     const bastionSize = citadelVisualRadius * 2.5;
-    if (this.isSpriteReady(bastionImg)) {
+    const cityDrawn = this.drawCitadelCity(citX, citY, citadelVisualRadius, citadelHpRatio);
+    // The city keeps a clear central plaza for the core and the commander.
+    const coreScale = cityDrawn ? 0.48 : 1;
+    if (!cityDrawn && this.isSpriteReady(bastionImg)) {
       const bastionFrame = this.prefersReducedMotion
         ? 0
         : Math.floor(this.animationClock * bastionData.fps) % bastionData.columns;
@@ -12645,7 +12670,7 @@ class GameEngine {
       citadelCoreFrame,
       citX,
       citY,
-      citadelVisualRadius * 1.17,
+      citadelVisualRadius * 1.17 * coreScale,
       {
         row: this.isOverdriveActive ? 1 : 0,
         shadowColor: this.isOverdriveActive ? '#f59e0b' : '#00f0ff',
@@ -12680,10 +12705,10 @@ class GameEngine {
     this.ctx.lineWidth = 2;
     this.ctx.shadowBlur = 8;
     this.ctx.beginPath();
-    this.ctx.arc(citX, citY, citadelVisualRadius * 0.6, ringSpin, ringSpin + Math.PI * 0.72);
+    this.ctx.arc(citX, citY, citadelVisualRadius * 0.6 * coreScale, ringSpin, ringSpin + Math.PI * 0.72);
     this.ctx.stroke();
     this.ctx.beginPath();
-    this.ctx.arc(citX, citY, citadelVisualRadius * 0.6, ringSpin + Math.PI, ringSpin + Math.PI * 1.72);
+    this.ctx.arc(citX, citY, citadelVisualRadius * 0.6 * coreScale, ringSpin + Math.PI, ringSpin + Math.PI * 1.72);
     this.ctx.stroke();
 
     const hpArcRadius = bastionRadius + 6;
@@ -12755,7 +12780,7 @@ class GameEngine {
       const shieldAlert = this.citadelShieldFlash > 0 || this.isOverdriveActive || citadelHpRatio < 0.35;
       const shieldAlpha = this.citadelShieldFlash > 0
         ? Math.min(0.95, 0.55 + this.citadelShieldFlash * 0.4)
-        : (0.42 + (citadelHpRatio * 0.42));
+        : (0.42 + (citadelHpRatio * 0.42)) * (cityDrawn ? 0.7 : 1);
       this.drawAtlasFrame(
         shieldImg,
         shieldData,

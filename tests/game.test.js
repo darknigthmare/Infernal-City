@@ -1138,6 +1138,30 @@ test('la citadelle, les niveaux et les unites partagent une echelle coherente', 
   assert.equal(engine.camera.zoom, 1.5);
 });
 
+test('la cité se dégrade avec son intégrité et garde un repli sans image', () => {
+  const { GameEngine } = loadGameModule();
+  const engine = createEngine(GameEngine);
+  const keys = ['citadel_city', 'citadel_city_ruined', 'citadel_city_lights'];
+  engine.ctx = { save() {}, restore() {} };
+  engine.companionFxImages = Object.fromEntries(keys.map(key => [key, { key }]));
+  let calls = [];
+  engine.drawAtlasFrame = (image, data, frame, x, y, size, options) => {
+    if (image) calls.push({ key: image.key, src: data.src, alpha: options.alpha ?? 1 });
+    return Boolean(image);
+  };
+  const at = ratio => { calls = []; assert.equal(engine.drawCitadelCity(600, 400, 156, ratio), true); return calls; };
+  const lightsOf = list => list.find(call => call.key === 'citadel_city_lights').alpha;
+  assert.deepEqual(at(1).map(call => call.key), ['citadel_city', 'citadel_city_lights']);
+  const intactLights = lightsOf(calls);
+  at(0.5).forEach(call => assert.ok(fs.existsSync(path.join(ROOT, call.src)), call.src));
+  const half = calls.find(call => call.key === 'citadel_city_ruined').alpha;
+  assert.ok(half > 0.5 && half < 0.65);
+  assert.equal(at(0.1).find(call => call.key === 'citadel_city_ruined').alpha, 1);
+  assert.ok(lightsOf(calls) < intactLights * 0.5);
+  engine.companionFxImages = {};
+  assert.equal(engine.drawCitadelCity(600, 400, 156, 1), false);
+});
+
 test('zoom ancre et pan borne preservent les coordonnees logiques', () => {
   const { GameEngine } = loadGameModule();
   const engine = createEngine(GameEngine);
