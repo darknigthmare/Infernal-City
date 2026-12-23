@@ -2758,7 +2758,7 @@ button[aria-disabled="true"]:not(.build-tower-card) {
   left: 50%;
   display: flex;
   gap: 8px;
-  width: min(720px, calc(100% - 18px));
+  width: min(880px, calc(100% - 18px));
   padding: 7px 10px;
   transform: translateX(-50%);
   border: 1px solid rgba(0, 240, 255, 0.28);
@@ -2787,6 +2787,10 @@ button[aria-disabled="true"]:not(.build-tower-card) {
 /* The composition is the longest entry by far. */
 #mission-status-panel #mission-next-wave-txt {
   flex-grow: 3;
+}
+
+#mission-status-panel #mission-secondary-objective-txt {
+  flex-grow: 2;
 }
 
 #mission-threat-txt {
