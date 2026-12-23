@@ -624,7 +624,13 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 
 ## 15. Cahier des Charges des Manques & Feuille de Route Complète (Tous Domaines)
 
-> Cette section recense de manière structurée tout ce qui reste à produire ou étendre pour passer du socle actuel (`v3.1.0`) à la version finale complète, y compris les spécifications destinées à d’autres IA spécialisées (animation, contenu adulte, bestiaire, level design).
+> **État au 23 décembre 2026.** Jouable : §15.3, §15.4 et §15.5 en entier, les quatre extensions du §16 et les campagnes du §17 (chapitres, tenues et ambiances compris). Restent ouverts :
+> - §15.2 : volontairement non produit dans ce dépôt, qui garde son contrat non explicite.
+> - Doublage : voix de synthèse du navigateur, sans comédien enregistré.
+> - Images : les ennemis de DLC marqués `borrowsArt` et ceux du Zénith utilisent une planche de légion teintée ou un dessin canvas ; les tenues sont des teintes du sprite existant.
+> - Vérifications humaines : écoute du mixage, manette réelle, appareils physiques et parties complètes jouées à la main.
+>
+> Cette section recense de manière structurée tout ce qui restait à produire ou étendre pour passer du socle actuel (`v3.1.0`) à la version finale complète, y compris les spécifications destinées à d’autres IA spécialisées (animation, contenu adulte, bestiaire, level design).
 
 ### 15.1 Animations de sprites — Suivi de production
 
@@ -786,7 +792,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **Ophélia Lierre (37 ans)** — *Maîtresse des Serres* : `[E]` *Nuage de Spores Dorées* (confusion/ralentissement), Ultime *Canopée d’Émeraude*.
   - **Antagoniste — Reine Noctiflora (Boss 3 phases)** : *Ph.1 Pollen Hallucinogène*, *Ph.2 Lianes Étrangleuses*, *Ph.3 Floraison Finale*.
 - **Bestiaire & Arsenal :**
-  - **8 Ennemis Bio-Botaniques** (*Guêpe Cristalline*, *Tréant d’Acier*, *Fleur Mortier*, *Rampeur de Lierre*, etc.).
+  - **8 Ennemis Bio-Botaniques** (*Guêpe Cristalline*, *Tréant d’Acier*, *Fleur Mortier*, *Rampeur de Lierre*, *Gui Vampire*, *Népenthès Goulue*, *Amadouvier Revenant*, *Limace à Sève*).
   - **2 Tourelles :** *Ruche de Spores* (essaims autonomes) & *Prisme Botanique* (laser réfracté multi-cibles).
   - **1 Arme Héroïne :** *Liane Plasma* (évolution : *Couronne d’Épines*).
 - **Audio, VFX & Contenu 18+ :**
@@ -798,9 +804,9 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 - **Domaine Visuel Inédit :** **Désert Solarpunk & Architecture Néo-Perse** (dunes de silice vitrifiée par d’anciens tirs orbitaux, palais d’obsidienne et d’or sous un soleil zénithal aveuglant).
   - **Palette :** Sable vitrifié `#fde68a`, Terracotta ardent `#ea580c`, Lapis-lazuli `#1d4ed8`, Obsidienne `#0f172a`.
   - **Props & Hors-Arène :** obélisques miroirs solaires, dunes animées par le vent, aqueducs de plasma doré, distorsion thermique à l’horizon.
-- **Cartes (2 théâtres) :** *Oasis Vitrifiée* (miroirs solaires amplifiant les tourelles laser) & *Canyon des Miroirs* (tempêtes de sable périodiques réduisant la visibilité).
+- **Cartes (2 théâtres) :** *Oasis Vitrifiée* (miroirs solaires renvoyant le tir des tourelles laser vers une seconde route) & *Canyon des Miroirs* (tempêtes de sable périodiques réduisant la visibilité).
 - **Personnages (2 Valkyries 27+ & 1 Boss) :** **Shéhérazade Solis (30 ans)** (`[E]` *Mirage Réfractaire*), **Daria Al-Qamar (34 ans)** (`[E]` *Lance de Verre Fondu*), Boss **Sultane Ignis-Rah** (3 phases).
-- **Bestiaire, Arsenal, Audio & 18+ :** 8 ennemis nomades/automates de sable, 2 tourelles (*Tour Miroir Hélios*, *Mortier Silice*), arme *Sabre Solaire*, radio `CH-09 · Desert Synthwave`, pack VN/Boudoir « Pavillon des Sables » (27+, consensuel).
+- **Bestiaire, Arsenal, Audio & 18+ :** 8 ennemis nomades/automates de sable (*Scarabée de Quartz*, *Lévrier de Sel*, *Pyramidion Flottant*, *Garde d’Obsidienne*, *Derviche des Dunes*, *Colporteur de Reflets*, *Porteur de Midi*, *Bombardier au Naphte*), 2 tourelles (*Tour Miroir Hélios*, *Mortier Silice*), arme *Sabre Solaire*, radio `CH-09 · Desert Synthwave`, pack VN/Boudoir « Pavillon des Sables » (27+, consensuel).
 
 ### 17.5 Extension Payante V — « Bastion Cryo-Brutaliste & Aurores Boréales »
 - **Domaine Visuel Inédit :** **Polaire Brutaliste & Glace Cristalline** (monolithes de béton glacé au milieu d’un océan arctique gelé sous des aurores boréales vert/magenta en mouvement continu).
@@ -808,7 +814,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **Props & Hors-Arène :** brise-glaces nucléaires immobilisés, crevasses lumineuses, rideaux d’aurores boréales animées, cristaux de givre en suspension.
 - **Cartes (2 théâtres) :** *Banquise Fracturée* (plaques de glace mouvantes ouvrant/fermant des raccourcis) & *Centrale Polaire* (conduits thermiques protégeant les tourelles du gel).
 - **Personnages (2 Valkyries 27+ & 1 Boss) :** **Astrid Valen (32 ans)** (`[E]` *Bris de Banquise*), **Katya Moroz (36 ans)** (`[E]` *Dôme Boréal*), Boss **Tsarine Cryo-Valkyr** (3 phases).
-- **Bestiaire, Arsenal, Audio & 18+ :** 8 ennemis cryoniques/blindés arctiques, 2 tourelles (*Canon Brise-Glace*, *Balise Boréale*), arme *Faisceau Cryo-Laser*, radio `CH-10 · Arctic Ambient`, pack VN/Boudoir « Chalet Boréal & Sources Chaudes » (27+, consensuel).
+- **Bestiaire, Arsenal, Audio & 18+ :** 8 ennemis cryoniques/blindés arctiques (*Molosse de Givre*, *Bélier Brise-Glace*, *Drone Givreur*, *Sapeur Thermique*, *Gisant des Glaces*, *Obusier Glaciaire*, *Phalène d’Aurore*, *Monolithe Marcheur*), 2 tourelles (*Canon Brise-Glace*, *Balise Boréale*), arme *Faisceau Cryo-Laser*, radio `CH-10 · Arctic Ambient`, pack VN/Boudoir « Chalet Boréal & Sources Chaudes » (27+, consensuel).
 
 ### 17.6 Extension Payante VI — « Palais Mécanique & Horlogerie de Cuivre »
 - **Domaine Visuel Inédit :** **Steampunk Impérial & Rétro-Ingénierie Victorienne** (usine-palais gigantesque en laiton, cuivre brossé, acajou et velours pourpre baignée de vapeur dorée).
