@@ -479,7 +479,7 @@ test('Umbrael redevient visible entre deux voiles', () => {
   assert.ok(visible > 50, `${visible} pas visibles sur 200`);
 });
 
-test('en mode sans fin, un ennemi étourdi en boucle finit par avancer ; la campagne ne change pas', () => {
+test('un ennemi étourdi en boucle finit par avancer, en campagne comme sans fin ; le Défi quotidien ne change pas', () => {
   const { engine } = load();
   stage(engine);
   const free = () => {
@@ -493,9 +493,12 @@ test('en mode sans fin, un ennemi étourdi en boucle finit par avancer ; la camp
     }
     return steps;
   };
-  assert.equal(free(), 0);
+  assert.ok(free() > 40);
   engine.endlessMode = true;
   assert.ok(free() > 40);
+  engine.endlessMode = false;
+  engine.dailyChallenge = { rules: {} };
+  assert.equal(free(), 0);
 });
 
 test('la reprise de la Tour reçoit une dotation qui suit l’étage, une seule fois', () => {

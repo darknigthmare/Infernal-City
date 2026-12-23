@@ -378,13 +378,12 @@
     return result;
   };
 
-  // Plusieurs Tours IEM pouvaient figer une troupe pour toujours hors de portée : l’étage ne finissait jamais.
-  // Dans les modes sans fin, chaque étourdissement laisse donc 1,5 s de répit avant le suivant.
+  // Plusieurs Tours IEM pouvaient figer une troupe pour toujours hors de portée : la vague ne finissait jamais.
+  // Chaque étourdissement laisse donc 1,5 s de répit avant le suivant, sauf au Défi quotidien (règles figées).
   const STUN_RESPITE = 1.5;
   const baseStun = proto.applyEnemyStun;
   proto.applyEnemyStun = function applyStunWithRespite(enemy, seconds) {
-    const endless = this.isTowerMode || (this.endlessMode && !this.dailyChallenge) || this.sortie?.kind === 'boss_rush';
-    if (!endless || !enemy || enemy.isBoss) return baseStun.call(this, enemy, seconds);
+    if (this.dailyChallenge || !enemy || enemy.isBoss) return baseStun.call(this, enemy, seconds);
     if (this.runElapsedSeconds < (enemy.stunReadyAt || 0)) return 0;
     const duration = baseStun.call(this, enemy, seconds);
     if (duration) enemy.stunReadyAt = this.runElapsedSeconds + duration + STUN_RESPITE;
