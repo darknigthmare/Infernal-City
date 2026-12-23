@@ -706,7 +706,8 @@
     this.gameSpeed = 1;
     this.simulationAccumulator = 0;
     this.coins = (STARTING_COINS[this.difficulty] || STARTING_COINS.standard)
-      + (this.hasResearch?.('res_supply_depot') ? 60 : 0);
+      + (this.hasResearch?.('res_supply_depot') ? 60 : 0)
+      + (options.preserveCheckpoint ? 0 : Number(this.getCampaignDefinition()?.openingCoins) || 0);
 
     if (!this.dailyChallenge && !this.isTowerMode) {
       this.placedTowers = [];
@@ -973,6 +974,12 @@
     if (earnedWaveCoins > 0) {
       const balancedWaveReward = Math.round(earnedWaveCoins * 0.68);
       this.coins = coinsBeforeBase + balancedWaveReward;
+    }
+
+    if (wasPermanentCampaignWave && !this.endlessMode) {
+      const campaign = this.getCampaignDefinition();
+      const throneFell = campaign?.bossSchedule?.some?.(entry => entry.wave === completedWave);
+      if (throneFell) this.healCitadel(this.citadel.maxHp * (Number(campaign.throneRepairRatio) || 0));
     }
 
     if (wasPermanentCampaignWave) {

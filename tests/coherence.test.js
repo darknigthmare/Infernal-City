@@ -172,9 +172,19 @@ test('balance: Dix Trônes softens boss volleys and its first Thrones, other cam
     engine.updateEnemyBullets(0.016);
     return 500 - engine.citadel.hp;
   };
-  assert.equal(hit('ten_thrones') * 2, hit(null));
+  assert.ok(Math.abs(hit('ten_thrones') - (hit(null) * 0.3)) < 1e-6);
   const ramp = engine.getCampaignDefinition('ten_thrones').bossSchedule.map(entry => entry.hpMultiplier);
-  assert.deepEqual([...ramp], [0.5, 0.6, 0.75, 0.9, 1, 1, 1, 1, 1, 1]);
+  assert.deepEqual([...ramp], [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 1]);
+
+  engine.startNewGame({ campaignId: 'ten_thrones' });
+  assert.equal(engine.coins, 620);
+  engine.wave = 2;
+  engine.waveActive = true;
+  engine.citadel.hp = 100;
+  engine.completeWave();
+  assert.ok(engine.citadel.hp >= 100 + (engine.citadel.maxHp * 0.15));
+  engine.startNewGame({ campaignId: 'four_gates' });
+  assert.equal(engine.coins, 220);
 });
 
 test('coherence: the skill button advertises a key that really arms the skill', () => {

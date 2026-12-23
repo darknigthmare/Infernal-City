@@ -114,11 +114,11 @@ Atlas : `assets/characters/heroines/<slug>-atlas-v1.png`.
 | `ossuary` | **Lady Ossuary** | Maîtresse Squelette | 487 | 4 | 5900 × 0,6 | Rempart Ossuaire | 1. Valse des Os · 2. Cathédrale Blanche · 3. Trône Ossuaire |
 | `nhalzara` | **Nhal’Zara** | Impératrice du Vide | 1200 | 6 | 6400 × 0,75 | Translation d’Horizon | 1. Couronne du Néant · 2. Horizon Brisé · 3. Zéro Absolu |
 | `astarra` | **Astarra Infernale** | Reine des Enfers | 666 | 8 | 7200 × 0,9 | Aura du Trône Ardent | 1. Tribut de Braise · 2. Portes de Gehenne · 3. Règne Incandescent |
-| `umbrael` | **Umbrael Shadow** | Maîtresse des Ombres | 308 | 10 | 6800 | Voile Vivant | 1. Voile Vivant · 2. Nuit Sans Bord · 3. Éclipse Dévorante |
-| `pestifera` | **Pestifera** | Duchesse des Pestes | 531 | 12 | 7900 | Floraison Corrosive | 1. Premier Miasme · 2. Floraison Septique · 3. Jardin de la Fin |
-| `vexara` | **Vexara Dreadtide** | Amirale de l’Abîme | 402 | 14 | 8500 | Bordée de l’Abîme | 1. Bordée Maudite · 2. Marée des Noyées · 3. Dernier Pavillon |
-| `kalix` | **Kali-X** | Dominatrice Quantique | 289 | 16 | 8200 | Distorsion Kali | 1. Calcul de Chasse · 2. Temps Fractionné · 3. Singularité Kali |
-| `malika` | **Malika Ash-Djinn** | Sultane des Cendres | 904 | 18 | 9100 | Palais des Mirages | 1. Mirage de Cendre · 2. Palais Incendié · 3. Souhait de Ruine |
+| `umbrael` | **Umbrael Shadow** | Maîtresse des Ombres | 308 | 10 | 6800 × 0,65 | Voile Vivant | 1. Voile Vivant · 2. Nuit Sans Bord · 3. Éclipse Dévorante |
+| `pestifera` | **Pestifera** | Duchesse des Pestes | 531 | 12 | 7900 × 0,8 | Floraison Corrosive | 1. Premier Miasme · 2. Floraison Septique · 3. Jardin de la Fin |
+| `vexara` | **Vexara Dreadtide** | Amirale de l’Abîme | 402 | 14 | 8500 × 0,5 | Bordée de l’Abîme | 1. Bordée Maudite · 2. Marée des Noyées · 3. Dernier Pavillon |
+| `kalix` | **Kali-X** | Dominatrice Quantique | 289 | 16 | 8200 × 0,75 | Distorsion Kali | 1. Calcul de Chasse · 2. Temps Fractionné · 3. Singularité Kali |
+| `malika` | **Malika Ash-Djinn** | Sultane des Cendres | 904 | 18 | 9100 × 0,7 | Palais des Mirages | 1. Mirage de Cendre · 2. Palais Incendié · 3. Souhait de Ruine |
 | `noctis` | **Madame Noctis** | Tisseuse de Cauchemars | 777 | 20 | 10500 | Emprise Nocturne | 1. Premier Songe · 2. Sommeil de Haven · 3. Nuit Éternelle |
 <!-- /auto -->
 

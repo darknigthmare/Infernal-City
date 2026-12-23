@@ -926,22 +926,27 @@
     bossId,
     routePolicy: index % 2 === 0 ? 'primary' : 'farthest',
     deterministic: true,
-    // The first Thrones meet a bare opening arsenal: their health ramps up to full by wave 10.
-    hpMultiplier: [0.5, 0.6, 0.75, 0.9][index] || 1
+    // The first Thrones meet a bare opening arsenal, so their health ramps up. Umbrael,
+    // Vexara and Malika hide or flatten the defenses: at full health their duels last too long.
+    hpMultiplier: [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 1][index] || 1
   }));
 
   const tenThronesCampaign = {
     id: 'ten_thrones',
     name: 'Les Dix Trônes',
-    description: 'Vingt vagues déterministes ; une souveraine antagoniste apparaît à chaque vague paire.',
+    description: 'Vingt vagues déterministes ; une souveraine antagoniste apparaît à chaque vague paire. Départ avec 400 Bio-Coins supplémentaires ; chaque Trône abattu rend 15 % d’intégrité à la Citadelle.',
     finalWave: 20,
     finalBossName: 'Madame Noctis',
     deterministic: true,
     seedPolicy: 'infernal-city.ten-thrones.v1',
     bossSchedule,
     // The city plate is twice as wide as the keep these volleys were written for, so it
-    // catches whole fans of bullets: each one only counts for half.
-    citadelVolleyMultiplier: 0.5,
+    // catches whole fans of bullets, and no defense can intercept them.
+    citadelVolleyMultiplier: 0.3,
+    // Opened by winning the Four Gates: Haven starts with a veteran's reserves and
+    // uses the respite after each fallen Throne to patch its hull.
+    openingCoins: 400,
+    throneRepairRatio: 0.15,
     completionRewards: {
       score: 12000,
       metaCoins: 500,
