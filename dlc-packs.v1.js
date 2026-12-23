@@ -232,7 +232,11 @@
         { id: 'flora_crystal_wasp', name: 'Guêpe Cristalline' },
         { id: 'flora_steel_treant', name: 'Tréant d’Acier' },
         { id: 'flora_mortar_flower', name: 'Fleur Mortier' },
-        { id: 'flora_ivy_crawler', name: 'Rampeur de Lierre' }
+        { id: 'flora_ivy_crawler', name: 'Rampeur de Lierre' },
+        { id: 'flora_vampire_mistletoe', name: 'Gui Vampire', borrowsArt: true },
+        { id: 'flora_gorging_pitcher', name: 'Népenthès Goulue', borrowsArt: true },
+        { id: 'flora_revenant_polypore', name: 'Amadouvier Revenant', borrowsArt: true },
+        { id: 'flora_sap_slug', name: 'Limace à Sève', borrowsArt: true }
       ],
       vnPack: { name: 'Serre Privée au Clair de Lune', chapters: 6, skins: 4, adultConsentContract: true }
     },
