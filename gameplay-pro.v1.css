@@ -671,9 +671,86 @@
   color: #e2e8f0;
 }
 
+/* Sous-titre des voix : au-dessus des consoles en combat, en haut de l’écran quand un dialogue est ouvert. */
+.voice-subtitle {
+  position: fixed;
+  left: 50%;
+  bottom: calc(238px + env(safe-area-inset-bottom));
+  z-index: 150;
+  width: max-content;
+  max-width: min(560px, calc(100% - 24px));
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(2, 6, 15, 0.92);
+  color: #f8fafc;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity 0.18s ease;
+}
+
+.voice-subtitle.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+body:has(.modal-overlay.active) .voice-subtitle {
+  top: calc(10px + env(safe-area-inset-top));
+  bottom: auto;
+}
+
+@media (max-width: 600px) {
+  .voice-subtitle {
+    bottom: calc(296px + env(safe-area-inset-bottom));
+  }
+
+  /* Le titre et la fermeture du dialogue touchent le haut de l’écran. */
+  body:has(.modal-overlay.active) .voice-subtitle {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+.voice-subtitle strong {
+  display: block;
+  color: #fcd34d;
+  font-size: 0.76rem;
+}
+
+.voice-setting-note {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.voice-setting-note button {
+  font-size: 0.78rem;
+}
+
+.voice-setting-note p {
+  flex: 1 1 240px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
 @media (max-height: 500px) and (orientation: landscape) {
   .comms-transmission {
     display: none;
+  }
+
+  .voice-subtitle {
+    bottom: calc(112px + env(safe-area-inset-bottom));
+    font-size: 0.86rem;
   }
 
   .tactical-banner {

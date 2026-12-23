@@ -129,7 +129,7 @@
         ]
       },
       pressure_harpoon: {
-        icon: '🔱', damage: 205, fireRate: 1700, range: 330, hp: 460, kind: 'harpoon', fire: fireHarpoon, spriteSize: 60, spriteScale: 1.35,
+        icon: '🔱', damage: 205, fireRate: 1700, range: 330, hp: 460, kind: 'harpoon', fire: fireHarpoon, aims: -1, spriteSize: 60, spriteScale: 1.35,
         desc: 'Harpon lourd : ignore l’armure des carapaces et embroche la file derrière sa cible.',
         pierce: 0.6, width: 15, overshoot: 130,
         specializations: [

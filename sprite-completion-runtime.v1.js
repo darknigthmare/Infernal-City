@@ -94,10 +94,14 @@
       ctx.shadowColor = options.shadowColor;
       ctx.shadowBlur = options.shadowBlur || 0;
     }
+    // The sheets slide across their cells: pin the body on the entity, not the cell.
+    const [ax, axStep, ay, ayStep] = spec.drawAnchor || [0, 0, 0, 0];
+    const left = -drawWidth * (0.5 + ax + (axStep * column));
+    const top = -drawHeight * (0.5 + ay + (ayStep * safeRow));
     const lod = engine.getSpriteLod?.(image, cellWidth, drawWidth) || image;
     const ratio = lod === image ? 1 : lod.width / (image.naturalWidth || image.width);
     ctx.drawImage(lod, column * cellWidth * ratio, safeRow * cellHeight * ratio, cellWidth * ratio, cellHeight * ratio,
-      -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+      left, top, drawWidth, drawHeight);
     ctx.restore();
     return true;
   }
@@ -296,7 +300,7 @@
     if (result?.ok) pushTransient(this, {
       key: `towers/${defense.id}`, stateName: 'recycle', x: defense.x, y: defense.y,
       size: (TOWER_SPRITE_DATA[defense.id]?.size || 56) * (this.unitVisualScale || 1), minSize: 26, duration: 0.7,
-      rotation: TOWER_SPRITE_DATA[defense.id]?.rotate ? defense.facingAngle || 0 : undefined
+      flipX: this.isTowerMirrored?.(defense)
     });
     return result;
   };

@@ -116,7 +116,7 @@
     id: ID,
     name: 'Acte III — Chute de l’Abîme',
     description: 'Vaincues une à une, les souveraines des Dix Trônes reviennent ensemble. '
-      + `Départ à la vague ${FIRST_WAVE} avec ${LOADOUT.coins} Bio-Coins, une Citadelle blindée (+50 %), un arsenal de niveau ${LOADOUT.level} et les vingt défenses. `
+      + `Départ à la vague ${FIRST_WAVE} avec ${LOADOUT.coins} Bio-Coins, une Citadelle blindée (+50 %), un arsenal de niveau ${LOADOUT.level} et toutes les défenses de Haven. `
       + 'Deux Trônes simultanés aux vagues 25 et 30.',
     firstWave: FIRST_WAVE,
     finalWave: FINAL_WAVE,

@@ -37,6 +37,7 @@
 //                   active: { cooldownMs, cast(engine, run, {x, y}, active, kit), … },
 //                   ultimate: { cast(engine, run, ultimate, kit), … } } }.
 //   towers        { [id]: { icon, damage, fireRate, range, hp, kind, desc, spriteSize, spriteScale,
+//                   aims (1 : dessin tourné vers la droite, -1 : vers la gauche ; il suivra sa cible),
 //                   specializations: [2 × { id, name, description, modifiers, traits }],
 //                   fire(engine, run, { tower, target, data, modifiers, damage }) } }.
 //   weapon        { id, icon, damage, fireRate, range, type, desc, evolutionDesc,
@@ -182,7 +183,7 @@
       byTower[id] = tower;
       const { icon, damage, fireRate, range, hp, desc, kind } = tower;
       define(TOWER_TYPES, id, withIcon({ id, name, icon, cost, damage, fireRate, range, type: kind, hp, desc }, id));
-      define(TOWER_SPRITE_DATA, id, sprite(catalogue[`towers/${id}`], tower.spriteSize, tower.spriteScale, id));
+      define(TOWER_SPRITE_DATA, id, sprite(catalogue[`towers/${id}`], tower.spriteSize, tower.spriteScale, id, tower.aims ? { aims: tower.aims } : {}));
     });
     const { weapon } = pack;
     byWeapon[weapon.id] = weapon;

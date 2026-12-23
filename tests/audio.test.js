@@ -16,8 +16,9 @@ class FakeSource {
   }
 
   connect() {}
-  start() {}
-  stop() {}
+  start(time) { this.startTime = time; }
+  stop(time) { this.stopTime = time; }
+  setPeriodicWave() {}
 
   addEventListener(name, callback) {
     this.listeners.set(name, callback);
@@ -29,7 +30,9 @@ class FakeSource {
 }
 
 class FakeAudioParam {
-  setValueAtTime() {}
+  setValueAtTime(value) { this.first ??= value; }
+  setTargetAtTime(value) { this.target = value; }
+  cancelScheduledValues() {}
   exponentialRampToValueAtTime() {}
   linearRampToValueAtTime() {}
 }
@@ -48,12 +51,13 @@ class FakeAudioContext {
   }
 
   createGain() {
-    return { gain: new FakeAudioParam(), connect() {} };
+    return { gain: new FakeAudioParam(), connect() {}, disconnect() {} };
   }
 
   createOscillator() {
     const source = new FakeSource();
     source.frequency = new FakeAudioParam();
+    source.detune = new FakeAudioParam();
     source.type = 'sine';
     this.oscillators.push(source);
     return source;
@@ -72,8 +76,20 @@ class FakeAudioContext {
   }
 
   createBiquadFilter() {
-    return { type: '', frequency: new FakeAudioParam(), connect() {} };
+    return { type: '', frequency: new FakeAudioParam(), Q: new FakeAudioParam(), connect() {} };
   }
+
+  createDelay() {
+    return { delayTime: new FakeAudioParam(), connect() {}, disconnect() {} };
+  }
+
+  createDynamicsCompressor() {
+    const names = ['threshold', 'knee', 'ratio', 'attack', 'release'];
+    return { ...Object.fromEntries(names.map(name => [name, new FakeAudioParam()])), connect() {} };
+  }
+
+  createWaveShaper() { return { connect() {} }; }
+  createPeriodicWave() { return {}; }
 
   resume() {
     this.resumeCalls++;
@@ -98,11 +114,12 @@ function createSoundEngine() {
   sandbox.globalThis = sandbox;
 
   const context = vm.createContext(sandbox);
-  const exportHook = ';globalThis.__AUDIO_TEST__ = { SoundEngine };';
+  const exportHook = ';globalThis.__AUDIO_TEST__ = { SoundEngine, RADIO_STATIONS, THRONE_MOTIFS, MUSIC_VOICES, MUSIC_DRUMS, MUSIC_MODES, MUSIC_MAX_VOICES };';
   vm.runInContext(`${AUDIO_SOURCE}\n${exportHook}`, context, { filename: 'audio.v8.js' });
 
   const engine = new context.__AUDIO_TEST__.SoundEngine();
   assert.equal(engine.init(), true);
+  engine.data = context.__AUDIO_TEST__;
   return engine;
 }
 
@@ -205,4 +222,100 @@ test('masquer puis restaurer la page suspend et reprend exactement la radio acti
 
   engine.suspendForVisibility();
   assert.equal(engine.resumeFromVisibility(), false, 'une radio deja arretee ne doit pas demarrer seule');
+});
+
+// Déroule la partition hors du minuteur, comme l’horloge audio le ferait.
+function perform(engine, seconds) {
+  for (let elapsed = 0; elapsed < seconds; elapsed += 0.12) {
+    engine.ctx.currentTime += 0.12;
+    const { currentTime } = engine.ctx;
+    [...engine.musicSession.sources].filter(source => source.stopTime <= currentTime).forEach(source => source.onended());
+    engine.scheduleMusic(currentTime + 0.45);
+  }
+}
+
+test('les onze stations et chaque motif n’emploient que des timbres, percussions et modes écrits', () => {
+  const { data } = createSoundEngine();
+  assert.equal(Object.keys(data.RADIO_STATIONS).length, 11);
+  const identities = Object.entries(data.RADIO_STATIONS).map(([id, station], index) => {
+    assert.ok(station.label.startsWith(`CH-${String(index + 1).padStart(2, '0')} · `), id);
+    [station.bass[0], station.pad[0], station.lead[0]].forEach(voice => assert.ok(data.MUSIC_VOICES[voice], `${id}: ${voice}`));
+    [...station.drums, ...station.hot].forEach(([drum, line]) => {
+      assert.ok(data.MUSIC_DRUMS[drum], `${id}: ${drum}`);
+      assert.equal(line.length, 16, `${id}: ${drum}`);
+    });
+    assert.equal(station.bass[1].length, 16, id);
+    assert.equal(station.lead[2].length % 16, 0, id);
+    assert.ok(data.MUSIC_MODES[station.mode], id);
+    return `${station.bass[0]}|${station.pad[0]}|${station.lead[0]}`;
+  });
+  assert.equal(new Set(identities).size, 11, 'aucune station ne partage l’instrumentation d’une autre');
+  const thrones = ['xyra', 'ossuary', 'nhalzara', 'astarra', 'umbrael', 'pestifera', 'vexara', 'kalix', 'malika', 'noctis'];
+  thrones.forEach(id => {
+    const theme = data.THRONE_MOTIFS[id];
+    assert.ok(data.MUSIC_VOICES[theme.voice] && data.MUSIC_MODES[theme.mode], id);
+    theme.motif.forEach(([start]) => assert.ok(start < (theme.meter || 16) * 2, id));
+  });
+  assert.equal(new Set(thrones.map(id => data.THRONE_MOTIFS[id].voice)).size, 10);
+});
+
+test('les couches montent du calme à la phase IV, le danger et la pause les corrigent', () => {
+  const engine = createSoundEngine();
+  const mix = state => { engine.setMusicState(state); return engine.getMusicMix(); };
+  const calm = mix({ scene: 'calm' });
+  const wave = mix({ scene: 'wave' });
+  const danger = mix({ scene: 'wave', danger: true });
+  const phases = [1, 2, 3, 4].map(phase => mix({ scene: 'boss', boss: 'xyra', phase }));
+  assert.equal(calm.drums, 0);
+  assert.ok(wave.drums > calm.drums && wave.bass > calm.bass);
+  assert.ok(danger.tension === 1 && wave.tension === 0);
+  phases.slice(1).forEach((phase, index) => {
+    ['bass', 'drums', 'lead', 'tension', 'cut', 'tempo'].forEach(key => assert.ok(phase[key] > phases[index][key], `${key} ${index + 2}`));
+  });
+  const paused = mix({ scene: 'boss', boss: 'xyra', phase: 3, paused: true });
+  assert.equal(paused.drums + paused.lead + paused.tension, 0);
+  assert.ok(paused.cut < 1000);
+  assert.equal(engine.setMusicState({ scene: 'boss', boss: 'xyra', phase: 3, paused: true }), false, 'un état identique ne replanifie rien');
+});
+
+test('la musique est planifiée d’avance sur l’horloge audio, sous un budget de voix, et tout est libéré', () => {
+  const engine = createSoundEngine();
+  engine.setMusicState({ scene: 'boss', boss: 'malika', phase: 4, danger: true });
+  Object.keys(engine.data.RADIO_STATIONS).forEach(station => {
+    engine.setStation(station);
+    engine.startMusic();
+    const { musicSession: session } = engine;
+    perform(engine, 12);
+    assert.ok(engine.activeMusicVoices <= engine.data.MUSIC_MAX_VOICES, station);
+    assert.ok(engine.activeMusicVoices > 3, station);
+    assert.ok([...session.sources].every(source => source.stopTime > source.startTime));
+    // Fil principal bloqué deux secondes : pas de rafale rattrapée d’un bloc.
+    engine.ctx.currentTime += 2;
+    const before = engine.ctx.oscillators.length;
+    engine.scheduleMusic(engine.ctx.currentTime + 0.45);
+    assert.ok(engine.ctx.oscillators.length - before < 90, station);
+    assert.ok(session.nextTime >= engine.ctx.currentTime);
+    engine.stopMusic();
+    assert.ok([...session.sources].every(source => source.stopTime <= engine.ctx.currentTime + 0.35));
+    [...session.sources].forEach(source => source.onended());
+    assert.equal(engine.activeMusicVoices, 0, station);
+  });
+});
+
+test('changer de station ou de Trône en jeu se fait à la demi-mesure, sans couper la session', () => {
+  const engine = createSoundEngine();
+  engine.startMusic();
+  const { musicSession } = engine;
+  perform(engine, 1);
+  engine.currentStation = 'celestial';
+  perform(engine, 3);
+  assert.equal(engine.musicSession, musicSession);
+  assert.equal(musicSession.stationId, 'celestial');
+  engine.setMusicState({ scene: 'boss', boss: 'ossuary', phase: 1 });
+  perform(engine, 3);
+  assert.equal(musicSession.section, 'celestial|ossuary');
+  engine.currentStation = 'station-inconnue';
+  perform(engine, 3);
+  assert.equal(musicSession.stationId, 'synthwave');
+  engine.stopMusic();
 });

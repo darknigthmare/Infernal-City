@@ -70,6 +70,48 @@ def envelope(relative: str, columns: int, rows: int, row: int, *, column: int = 
                 'bboxAlpha96': list(bbox), 'coverage': round(coverage, 6)}
 
 
+RESTING = {'towers': 'idle', 'enemies': 'move', 'heroes': 'idle_respiration'}
+COLLAPSING = {'death_dissolve', 'recycle', 'deploy', 'defeat', 'intro', 'outro', 'victory'}
+
+
+def anchor(spec: dict) -> list | None:
+    """Fit where the body really stands in each cell: [x, x/column, y, y/row].
+
+    The generated sheets were painted on a slightly tighter grid than width/columns,
+    so the body slides across its cell from one frame and one row to the next.
+    Values are cell fractions from the cell centre; subtracting them pins the resting
+    silhouette on the entity, with every pose sharing the same ground line.
+    """
+    state = RESTING.get(spec['group'])
+    if state not in spec['states']:
+        return None
+    with Image.open(ROOT / spec['src']) as image:
+        alpha = image.getchannel('A').point(lambda value: 255 if value >= 96 else 0)
+        width, height = image.size
+    cell_width, cell_height = width / spec['columns'], height / spec['rows']
+    boxes = {}
+    for row in range(spec['rows']):
+        for column in range(spec['columns']):
+            box = alpha.crop((round(column * cell_width), round(row * cell_height),
+                              round((column + 1) * cell_width), round((row + 1) * cell_height))).getbbox()
+            if box:
+                boxes[row, column] = box
+    standing = [(place, box) for place, box in boxes.items() if spec['states'][place[0]] not in COLLAPSING]
+
+    def fit(points: list) -> tuple:
+        mean_x = sum(x for x, _ in points) / len(points)
+        mean_y = sum(y for _, y in points) / len(points)
+        spread = sum((x - mean_x) ** 2 for x, _ in points)
+        slope = sum((x - mean_x) * (y - mean_y) for x, y in points) / spread
+        return mean_y - slope * mean_x, slope
+
+    x0, dx = fit([(place[1], (box[0] + box[2]) / 2 / cell_width - .5) for place, box in standing])
+    ground, dy = fit([(place[0], box[3] / cell_height - .5) for place, box in standing])
+    rest = sorted(box[3] - box[1] for place, box in standing if spec['states'][place[0]] == state)
+    y0 = ground - rest[len(rest) // 2] / cell_height / 2
+    return [round(value, 4) for value in (x0, dx, y0, dy)]
+
+
 def measure(data: dict, key: str, spec: dict) -> dict:
     path = ROOT / spec['src']
     sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -95,7 +137,9 @@ def measure(data: dict, key: str, spec: dict) -> dict:
     factor = round(before['coverage'] / after['coverage'], 4)
     if not .5 <= factor <= 2.5:
         raise ValueError(f'{key}: measured scale {factor} needs manual review (allowed .5–2.5).')
+    position = anchor(spec)
     return {'key': key, 'sha256': sha256, 'drawScale': factor,
+            **({'drawAnchor': position} if position else {}),
             'old': before, 'new': after, 'oldUsesSmoothOverride': use_smooth,
             'referenceState': spec['states'][new_row]}
 
