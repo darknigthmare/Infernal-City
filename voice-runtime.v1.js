@@ -7,7 +7,7 @@
   const proto = GameEngine.prototype;
   if (proto.__infernalCityVoicesV1) return;
 
-  // tone : [hauteur, débit]. ability [Q], overdrive [F], lounge et stop au Salon ;
+  // tone : [hauteur, débit]. ability [E], overdrive [F], lounge et stop au Salon ;
   // arrive, phases II et III, fall pour les souveraines sur le champ de bataille.
   const CAST = {
     aria: {
@@ -361,7 +361,7 @@
     lastByKind[kind] = now;
 
     const reading = Math.max(2400, 900 + (text.length * 55));
-    const line = { priority, utterance: null, timer: 0 };
+    const line = { kind, priority, utterance: null, timer: 0 };
     current = line;
     showSubtitle(cast?.name || name, text);
     if (canSpeak()) {
@@ -462,6 +462,13 @@
     const speaker = this.activeBodyRouteId === routeId && this.getBodyRoute(routeId)?.participantId;
     if (opened && speaker) say(speaker, 'lounge', lineOf(speaker, 'lounge'));
     return opened;
+  };
+
+  // Quitter le Salon ou une scène : la voix ne suit pas le joueur au combat.
+  const baseClose = proto.closeModal;
+  proto.closeModal = function closeVoicedModal(...args) {
+    if (current?.kind === 'lounge') stop();
+    return baseClose.apply(this, args);
   };
 
   // --- Réglages ---------------------------------------------------------------

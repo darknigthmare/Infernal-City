@@ -602,10 +602,10 @@
       active: {
         id: 'flame_vortex',
         name: 'Vortex Enflammé',
-        description: 'Crée un vortex ciblé qui attire les unités légères et applique des brûlures cumulables.',
+        description: 'Crée un vortex ciblé qui attire les unités légères et les brûle tant qu’elles y restent.',
         cooldownMs: 14000,
         targeting: 'ground_point',
-        effect: { radius: 145, durationMs: 6500, damagePerSecond: 72, pullStrength: 0.5, burnStacksPerSecond: 1 }
+        effect: { radius: 145, durationMs: 6500, damagePerSecond: 72, pullStrength: 0.5 }
       },
       ultimate: {
         id: 'phoenix_covenant',
@@ -961,7 +961,7 @@
         id: 'orbital_judgement',
         name: 'Jugement Zénithal',
         description: 'Un rayon prolongé suit l’ennemi le plus dangereux et augmente continuellement ses dégâts.',
-        modifiers: { damageMultiplier: 1.38, fireRateMultiplier: 1.22, trackingDurationMs: 4200, rampDamagePerSecond: 0.2 },
+        modifiers: { damageMultiplier: 1.38, fireRateMultiplier: 1.22, rampDamagePerSecond: 0.2 },
         traits: ['elite_tracking', 'focus_ramp', 'boss_hunter']
       },
       {

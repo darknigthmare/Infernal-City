@@ -200,6 +200,19 @@ test('in the Salon a refusal or a pause is heard at once, and a gift says nothin
   assert.equal(speech.overlaps, 0);
 });
 
+test('closing the Salon silences its voice, but never a combat line', () => {
+  const { proto, speech, window } = load();
+  const engine = Object.create(proto);
+  const { isSpeaking, say } = window.INFERNAL_CITY_VOICES;
+  engine.announceLoungeResult({ id: 'freyja', name: 'Freyja', romanceOptIn: true, affinityLvl: 1, loungeLines: {} }, 'talk');
+  engine.closeModal('hq-menu-modal');
+  assert.equal(isSpeaking(), false);
+  say('astarra', 'boss', 'Un.');
+  engine.closeModal('hq-menu-modal');
+  assert.equal(isSpeaking(), true);
+  assert.equal(speech.overlaps, 0);
+});
+
 test('voice settings survive a reload and ignore corrupt values', () => {
   const settingsAfter = voices => {
     const loaded = load({ save: typeof voices === 'string' ? voices : JSON.stringify({ voices }) });

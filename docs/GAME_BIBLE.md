@@ -448,7 +448,7 @@ Le Cauchemar néon s’ouvre après une victoire en Siège standard.
 ## 9. Interface Diégétique, Modales & Contrôles
 
 ### 9.1 Raccourcis clavier & accessibilité
-- `E` : armer ou annuler la compétence active, puis `Entrée` ou un clic pour viser. `Q` reste à la caméra en ZQSD ; les mentions `[Q]` des sections 15 à 17 désignent cette compétence.
+- `E` : armer ou annuler la compétence active, puis `Entrée` ou un clic pour viser. `Q` reste à la caméra en ZQSD.
 - `F` : déclencher l’ultime (Overdrive).
 - `P` : pause.
 - `B` : aller à la carte de défense sélectionnée.
@@ -632,7 +632,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 
 | Catégorie | État actuel | Animations manquantes à produire | Format cible recommandé |
 |---|---|---|---|
-| **6 Valkyries historiques** (`aria`, `kira`, `rin`, `selene`, `vespera`, `carmilla`) | Planches `hero-atlas-01/02` + lissage 16 frames + `character-states-fx-atlas.png` (auras de pose) | Planches dédiées par état : `intro` (atterrissage/salut), `idle_respiration`, `attack` (tir/frappe arme), `ability` (`[Q]`), `ultimate` (Overdrive), `victory`, `defeat` (genou à terre/armure fissurée), `outro` | PNG RGBA `16×8` (`2048×1024`, 128×128/cellule) avec ligne par état |
+| **6 Valkyries historiques** (`aria`, `kira`, `rin`, `selene`, `vespera`, `carmilla`) | Planches `hero-atlas-01/02` + lissage 16 frames + `character-states-fx-atlas.png` (auras de pose) | Planches dédiées par état : `intro` (atterrissage/salut), `idle_respiration`, `attack` (tir/frappe arme), `ability` (`[E]`), `ultimate` (Overdrive), `victory`, `defeat` (genou à terre/armure fissurée), `outro` | PNG RGBA `16×8` (`2048×1024`, 128×128/cellule) avec ligne par état |
 | **10 Valkyries Dix Trônes** | Déjà structurées en `state_rows` (`idle`, `move`, `attack`, `ultimate`) | Lignes dédiées `intro`, `victory`, `defeat`, `outro` et poses portrait animées pour le Studio & VN | Extension des atlas `*-atlas-v1.png` à 8 lignes |
 | **10 Antagonistes (Dix Trônes) + Léviathan** | `state_rows` (idle/walk/attack/ultimate) + anneaux de phase (`bossPhase` 1–3) | Animations distinctes de **changement de phase** (`phase_shift_2`, `phase_shift_3`), **intro théâtrale**, **télégraphe d’attaque lourde** et **animation de défaite / reddition** | PNG RGBA `8×6` par boss, 256×256/cellule pour lisibilité AAA |
 | **50 Ennemis des Légions + 4 Spécialistes** | 4 frames WebP (marche/idle) + rotation/bobbing procédural | Animations dédiées `attack`, `death_dissolve` (désintégration spécifique par faction : cendre, os, néant, acide), `shield_break` | 4 états × 8 frames par unité |
@@ -675,8 +675,8 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 
 ### 15.5 Gameplay, Audio, UI/Diégétique & Technique manquants
 - **Synergies élémentaires inter-tourelles :** *Cryo + Plasma* (Choc thermique +35 % dégâts), *Tesla + Gravité* (Tempête magnétique de zone), *Lance-flammes + Pique Siphon* (Embrasement toxique).
-- **Météo dynamique tactique :** *Pluie acide* (affaiblit armure ennemie), *Tempête ionique* (recharge compétences `[Q]` +20 %, perturbe visée longue portée), *Brouillard infernal*.
-- **Audio & Doublage (VO) :** répliques vocales courtes françaises lors de l’activation `[Q]`, Overdrive `[F]`, alerte boss et Salon Nocturne pour les 16 Valkyries et 10 Trônes ; thèmes musicaux adaptatifs par phase de boss.
+- **Météo dynamique tactique :** *Pluie acide* (affaiblit armure ennemie), *Tempête ionique* (recharge compétences `[E]` +20 %, perturbe visée longue portée), *Brouillard infernal*.
+- **Audio & Doublage (VO) :** répliques vocales courtes françaises lors de l’activation `[E]`, Overdrive `[F]`, alerte boss et Salon Nocturne pour les 16 Valkyries et 10 Trônes ; thèmes musicaux adaptatifs par phase de boss.
 - **Tests & Outillage :** installation et exécution complète de la suite E2E Playwright (`npm run test:e2e`) en intégration continue sur navigateur réel (Chrome/WebKit) pour valider visuellement chaque carte, modale et shader/canvas.
 
 ---
@@ -686,7 +686,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 > Quatre extensions gratuites majeures pour approfondir le lore, combler le bestiaire, retourner le gameplay côté Boss et conclure l’arc narratif global d’Infernal City.
 
 ### 16.1 Extension Gratuite I — « Archives de la Première Brèche » (Lore, Origines & Synergies)
-- **Pitch & Thème :** Préquelle narrative explorant la chute du District Extérieur, la fondation de la Citadelle Haven et le passé des 6 Valkyries d’origine (`Aria`, `Kira`, `Rin`, `Nova`, `Sélène`, `Vespera`, `Carmilla`).
+- **Pitch & Thème :** Préquelle narrative explorant la chute du District Extérieur, la fondation de la Citadelle Haven et le passé des 6 Valkyries d’origine (`Aria`, `Kira`, `Rin`, `Sélène`, `Vespera`, `Carmilla`).
 - **Contenu Campagne & Missions :**
   - **5 Opérations Mémoires (10 vagues scénarisées)** jouables depuis les *Archives du Bastion*, avec modificateurs historiques (arsenal restreint d’époque, défense de convois civils avant l’érection du dôme Aegis).
   - **Journal de Guerre & Codex d’Origine :** 24 entrées audio/texte débloquées par objectifs tactiques.
@@ -701,7 +701,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **10 Unités Aériennes de Légion** (1 par faction, ex. *Harpyie de Cendre*, *Drone Bioforge*, *Spectre du Vide*) ignorant les barrières au sol et ciblant la spire centrale.
   - **4 Mini-Boss Lieutenants** apparaissant aux vagues **4, 8, 12 et 14** (avec aura de commandement et mécanique de garde unique).
 - **Mécaniques Tactiques & Progression :**
-  - **Météo Tactique Dynamique :** *Pluie Acide* (-15 % armure ennemie), *Tempête Ionique* (+20 % recharge `[Q]`, portée longue -10 %), *Brouillard Infernal* (radar réduit, bonus courte portée).
+  - **Météo Tactique Dynamique :** *Pluie Acide* (-15 % armure ennemie), *Tempête Ionique* (+20 % recharge `[E]`, portée longue -10 %), *Brouillard Infernal* (radar réduit, bonus courte portée).
   - **Arbre de Recherche du Bastion (QG) :** 12 nœuds persistants achetables en Crédits Haven (blindage du rempart, absorption bouclier Aegis, drones de réparation).
   - **Mode Endless Boss Rush & 12 nouveaux Mutateurs Infinitum** liés à la météo et aux vagues aériennes.
 
@@ -724,7 +724,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **Renforts de Légion Alliés :** appel ponctuel d’escouades des 10 factions (ex. squelettes d’`Lady Ossuary` ou drones quantiques de `Kali-X`) pour intercepter les assauts du Zénith.
   - **Attaques Combinées « Duo Valkyrie × Trône » :** ultimes synchronisés (ex. *Aria × Astarra* « Rempart de Braise », *Nyx × Kali-X* « Faille Temporelle », *Carmilla × Lady Ossuary* « Cour Écarlate »).
 - **Contenu, Ennemis & Progression :**
-  - **Acte III — « Le Jugement du Zénith » (Vagues 21 à 35) :** 15 vagues épiques contre une nouvelle faction blanche/or/antimatière (**12 unités du Zénith** + **3 Généraux** + **L’Architecte Zéro** en 4 phases).
+  - **Épilogue — « Le Jugement du Zénith » (Vagues 31 à 45, après l’Acte III) :** 15 vagues épiques contre une nouvelle faction blanche/or/antimatière (**12 unités du Zénith** + **3 Généraux** + **L’Architecte Zéro** en 4 phases).
   - **20 Chapitres VN *Aftermath & Réconciliation* :** dialogues croisés entre Valkyries et anciens Trônes (27+ adultes, consentement libre, zéro bonus militaire sur le mode privé).
   - **Météo Tactique & Arbre de Recherche du Bastion :** tempêtes ioniques, pluie acide et 12 nœuds d’amélioration persistants en Crédits Haven.
 
@@ -742,11 +742,11 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   1. *Parvis Solaire* : esplanade symétrique à miroirs concentrateurs augmentant la portée des tourelles alignées.
   2. *Nef d’Horlogerie* : couloirs rythmés par des engrenages rotatifs modifiant périodiquement les lignes de tir.
 - **Personnages (2 Valkyries adultes 27+ & 1 Archonte Boss) :**
-  - **Séraphine Vesper-Sol (29 ans)** — *Garde du Méridien* : `[Q]` *Prisme Orbital* (rayon solaire balayant une allée), Ultime *Zénith d’Or* (invulnérabilité brève + pluie de lances lumineuses).
-  - **Béatrice Horologia (33 ans)** — *Maîtresse des Rouages* : `[Q]` *Ralentissement Astral* (zone temporelle -55 % vitesse ennemie), Ultime *Minuit Solaire* (réinitialise les temps de recharge des tourelles proches).
-  - **Antagoniste — Archonte Aurélien-X (Boss 3 phases)** : *Ph.1 Jugement de Verre*, *Ph.2 Éclipse Dorée*, *Ph.3 Effondrement d’Astrolabe*.
+  - **Séraphine Vesper-Sol (29 ans)** — *Garde du Méridien* : `[E]` *Prisme Orbital* (rayon solaire balayant une allée), Ultime *Zénith d’Or* (invulnérabilité brève + pluie de lances lumineuses).
+  - **Béatrice Horologia (33 ans)** — *Maîtresse des Rouages* : `[E]` *Ralentissement Astral* (zone temporelle -55 % vitesse ennemie), Ultime *Minuit Solaire* (réinitialise les temps de recharge des tourelles proches).
+  - **Antagoniste — Archonte Aurélia-X (Boss 3 phases)** : *Ph.1 Jugement de Verre*, *Ph.2 Éclipse Dorée*, *Ph.3 Effondrement d’Astrolabe*.
 - **Bestiaire & Arsenal :**
-  - **8 Ennemis Célestes/Horlogerie** (*Chérubin Automaton*, *Porte-Encensoir*, *Golem d’Albâtre*, *Pendulier de Siège*, etc.).
+  - **8 Ennemis Célestes/Horlogerie** (*Chérubin Automaton*, *Porte-Encensoir*, *Golem d’Albâtre*, *Pendulier de Siège*, *Pénitent de Vitrail*, *Coureur des Heures*, *Porte-Cierge*, *Gargouille Dorée*).
   - **2 Tourelles :** *Orgue Solaire* (rayon continu focalisé) & *Pendule Stase* (impulsion chrono-ralentissante).
   - **1 Arme Héroïne :** *Rayon Séraphique* (évolution : *Chœur de Supernova*).
 - **Audio, HUD & Contenu 18+ :**
@@ -762,11 +762,11 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   1. *Fosse de Corail* : récifs organiques créant des goulots sinueux + geysers thermaux repoussant les ennemis.
   2. *Dôme Bathyal* : station pressurisée circulaire à sas étanches activables tactiquement.
 - **Personnages (2 Valkyries adultes 27+ & 1 Impératrice Abyssale Boss) :**
-  - **Néréa Kestrel (28 ans)** — *Plongeuse Pression* : `[Q]` *Onde Sonar* (révèle les unités furtives et étourdit 1,8 s), Ultime *Maelström Bathyal*.
-  - **Thalassa Vance (35 ans)** — *Commandante du Bathyscaphe* : `[Q]` *Harpon Cryo-Pression*, Ultime *Décompression Souveraine*.
+  - **Néréa Kestrel (28 ans)** — *Plongeuse Pression* : `[E]` *Onde Sonar* (révèle les unités furtives et étourdit 1,8 s), Ultime *Maelström Bathyal*.
+  - **Thalassa Vance (35 ans)** — *Commandante du Bathyscaphe* : `[E]` *Harpon Cryo-Pression*, Ultime *Décompression Souveraine*.
   - **Antagoniste — Léviathane Abyssale Charybde (Boss 3 phases)** : *Ph.1 Courant Noir*, *Ph.2 Essaim Médusaire*, *Ph.3 Pression Critique*.
 - **Bestiaire & Arsenal :**
-  - **8 Ennemis Abyssaux** (*Nautile Blindé*, *Méduse EMP*, *Raie Furtive*, *Crabe Foreur*, etc.).
+  - **8 Ennemis Abyssaux** (*Nautile Blindé*, *Méduse EMP*, *Raie Furtive*, *Crabe Foreur*, *Anguille Voltaïque*, *Oursin-Mine*, *Baudroie au Leurre*, *Crevette-Pistolet*).
   - **2 Tourelles :** *Tour Sonar* (détection furtive + onde de choc) & *Harpon Pression* (perforation lourde anti-armure).
   - **1 Arme Héroïne :** *Torpille à Cavitation* (évolution : *Vortex Abyssal*).
 - **Audio, VFX & Contenu 18+ :**
@@ -782,8 +782,8 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   1. *Grande Serre* : allées vitrées traversées par des ronces rétractables ralentissant naturellement l’ennemi.
   2. *Racines du Cœur* : arène organique où des bourgeons d’énergie soignent légèrement les tourelles adjacentes.
 - **Personnages (2 Valkyries adultes 27+ & 1 Souveraine Florale Boss) :**
-  - **Sylva Rosier (31 ans)** — *Architecte Botanique* : `[Q]` *Mur de Ronces Cristallines*, Ultime *Éclosion Écarlate* (poison + soin léger de la Citadelle).
-  - **Ophélia Lierre (37 ans)** — *Maîtresse des Serres* : `[Q]` *Nuage de Spores Dorées* (confusion/ralentissement), Ultime *Canopée d’Émeraude*.
+  - **Sylva Rosier (31 ans)** — *Architecte Botanique* : `[E]` *Mur de Ronces Cristallines*, Ultime *Éclosion Écarlate* (poison + soin léger de la Citadelle).
+  - **Ophélia Lierre (37 ans)** — *Maîtresse des Serres* : `[E]` *Nuage de Spores Dorées* (confusion/ralentissement), Ultime *Canopée d’Émeraude*.
   - **Antagoniste — Reine Noctiflora (Boss 3 phases)** : *Ph.1 Pollen Hallucinogène*, *Ph.2 Lianes Étrangleuses*, *Ph.3 Floraison Finale*.
 - **Bestiaire & Arsenal :**
   - **8 Ennemis Bio-Botaniques** (*Guêpe Cristalline*, *Tréant d’Acier*, *Fleur Mortier*, *Rampeur de Lierre*, etc.).
@@ -799,7 +799,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **Palette :** Sable vitrifié `#fde68a`, Terracotta ardent `#ea580c`, Lapis-lazuli `#1d4ed8`, Obsidienne `#0f172a`.
   - **Props & Hors-Arène :** obélisques miroirs solaires, dunes animées par le vent, aqueducs de plasma doré, distorsion thermique à l’horizon.
 - **Cartes (2 théâtres) :** *Oasis Vitrifiée* (miroirs solaires amplifiant les tourelles laser) & *Canyon des Miroirs* (tempêtes de sable périodiques réduisant la visibilité).
-- **Personnages (2 Valkyries 27+ & 1 Boss) :** **Shéhérazade Solis (30 ans)** (`[Q]` *Mirage Réfractaire*), **Daria Al-Qamar (34 ans)** (`[Q]` *Lance de Verre Fondu*), Boss **Sultane Ignis-Rah** (3 phases).
+- **Personnages (2 Valkyries 27+ & 1 Boss) :** **Shéhérazade Solis (30 ans)** (`[E]` *Mirage Réfractaire*), **Daria Al-Qamar (34 ans)** (`[E]` *Lance de Verre Fondu*), Boss **Sultane Ignis-Rah** (3 phases).
 - **Bestiaire, Arsenal, Audio & 18+ :** 8 ennemis nomades/automates de sable, 2 tourelles (*Tour Miroir Hélios*, *Mortier Silice*), arme *Sabre Solaire*, radio `CH-09 · Desert Synthwave`, pack VN/Boudoir « Pavillon des Sables » (27+, consensuel).
 
 ### 17.5 Extension Payante V — « Bastion Cryo-Brutaliste & Aurores Boréales »
@@ -807,7 +807,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **Palette :** Glace pure `#e0f2fe`, Vert aurore `#4ade80`, Magenta boréal `#e879f9`, Béton arctique `#334155`.
   - **Props & Hors-Arène :** brise-glaces nucléaires immobilisés, crevasses lumineuses, rideaux d’aurores boréales animées, cristaux de givre en suspension.
 - **Cartes (2 théâtres) :** *Banquise Fracturée* (plaques de glace mouvantes ouvrant/fermant des raccourcis) & *Centrale Polaire* (conduits thermiques protégeant les tourelles du gel).
-- **Personnages (2 Valkyries 27+ & 1 Boss) :** **Astrid Valen (32 ans)** (`[Q]` *Bris de Banquise*), **Katya Moroz (36 ans)** (`[Q]` *Dôme Boréal*), Boss **Tsarine Cryo-Valkyr** (3 phases).
+- **Personnages (2 Valkyries 27+ & 1 Boss) :** **Astrid Valen (32 ans)** (`[E]` *Bris de Banquise*), **Katya Moroz (36 ans)** (`[E]` *Dôme Boréal*), Boss **Tsarine Cryo-Valkyr** (3 phases).
 - **Bestiaire, Arsenal, Audio & 18+ :** 8 ennemis cryoniques/blindés arctiques, 2 tourelles (*Canon Brise-Glace*, *Balise Boréale*), arme *Faisceau Cryo-Laser*, radio `CH-10 · Arctic Ambient`, pack VN/Boudoir « Chalet Boréal & Sources Chaudes » (27+, consensuel).
 
 ### 17.6 Extension Payante VI — « Palais Mécanique & Horlogerie de Cuivre »
@@ -815,5 +815,5 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
   - **Palette :** Cuivre `#d97706`, Laiton `#fbbf24`, Velours pourpre `#881337`, Acier fumé `#1e293b`.
   - **Props & Hors-Arène :** pistons géants en mouvement, dirigeables amarrés hors-arène, soupapes crachant de la vapeur animée, horloges monumentales.
 - **Cartes (2 théâtres) :** *Fonderie Impériale* (vapeur sous pression repoussant les vagues) & *Pont des Dirigeables* (passerelles étroites multi-niveaux).
-- **Personnages (2 Valkyries 27+ & 1 Boss) :** **Lady Vivienne Gearhart (33 ans)** (`[Q]` *Surcharge Vapeur*), **Clarisse Pendule (29 ans)** (`[Q]` *Griffe Mécanique*), Boss **Automate Souveraine Brass-Queen** (3 phases).
+- **Personnages (2 Valkyries 27+ & 1 Boss) :** **Lady Vivienne Gearhart (33 ans)** (`[E]` *Surcharge Vapeur*), **Clarisse Pendule (29 ans)** (`[E]` *Griffe Mécanique*), Boss **Automate Souveraine Brass-Queen** (3 phases).
 - **Bestiaire, Arsenal, Audio & 18+ :** 8 automates à vapeur/cuirassés, 2 tourelles (*Gatling à Vapeur*, *Bobine Tesla Cuivre*), arme *Mousquet Voltaïque*, radio `CH-11 · Brass Electro-Swing`, pack VN/Boudoir « Salon Privé de l’Horlogère » (27+, consensuel).
