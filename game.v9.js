@@ -34,7 +34,7 @@ const GAMEPAD_DEADZONE = 0.18;
 const GAMEPAD_CAMERA_SPEED = 520;
 const GAMEPAD_CURSOR_SPEED = 280;
 const SPECIALIST_ENEMY_TYPES = ['flying', 'bulwark', 'artillery', 'splitter'];
-const RADIO_STATIONS = [
+const RADIO_STATION_IDS = [
   'synthwave', 'gothic', 'industrial', 'chillwave', 'heavy',
   'celestial', 'abyssal', 'flora', 'desert', 'arctic', 'brass'
 ];
@@ -2230,7 +2230,7 @@ class GameEngine {
         if (data.selectedHeroId && HERO_CLASSES[data.selectedHeroId] && HERO_CLASSES[data.selectedHeroId].unlocked !== false) {
           this.selectedHero = HERO_CLASSES[data.selectedHeroId];
         }
-        if (RADIO_STATIONS.includes(data.radioStation)) {
+        if (RADIO_STATION_IDS.includes(data.radioStation)) {
           this.preferredRadioStation = data.radioStation;
         }
         audio.isMuted = data.sfxMuted === true;
