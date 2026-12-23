@@ -1294,7 +1294,8 @@
   const HERO_ROWS = { intro: 0, idle: 1, attack: 2, ability: 3, ultimate: 4, victory: 5, defeat: 6, outro: 7 };
   const HERO_SECONDS = { intro: 1.6, attack: 0.3, ability: 0.72, ultimate: 0.95, victory: 2.2, defeat: 3, outro: 4 };
   const once = (left, total) => Math.max(0, Math.min(7, Math.floor((1 - (left / total)) * 8)));
-  const loop = (engine, phase = 0) => (engine.prefersReducedMotion ? 0 : ((engine.animationClock * 8) + phase) % 8);
+  // Case entière : le fondu du moteur entre deux cases rendait les unités à demi transparentes.
+  const loop = (engine, phase = 0) => (engine.prefersReducedMotion ? 0 : Math.floor(((engine.animationClock * 8) + phase) % 8));
 
   // La base choisit taille, ombre et repères ; ici, seulement la case de la planche du pack.
   function posed(engine, pose, callback) {
