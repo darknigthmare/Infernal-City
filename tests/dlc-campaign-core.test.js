@@ -142,6 +142,15 @@ test('chaque campagne garde sa partie : en lancer une seconde n’efface pas la 
   assert.equal(again.dlcSavedRuns[ASTRAL].nextWave, 2);
 });
 
+test('refermer l’introduction réactive le lancement de vague', () => {
+  const { engine } = start(load().core.packs[0].campaign.id);
+  const paused = [];
+  engine.syncTacticalControls = () => paused.push(engine.isPaused);
+  engine.isPaused = true;
+  engine.closeModal({ id: 'cinematic-modal', classList: { contains: () => true, remove() {} } });
+  assert.deepEqual(paused, [false]);
+});
+
 test('des parties rangées illisibles ou étrangères sont ignorées', () => {
   const base = load();
   base.engine.saveProgress();

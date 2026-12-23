@@ -346,6 +346,17 @@
       ],
       weapon: { id: 'voltaic_musket', name: 'Mousquet Voltaïque', evolution: 'Foudre Impériale' },
       enemiesCount: 8,
+      // borrowsArt : peint par dlc-brass-runtime.v1.js, sans planche dans assets/.
+      enemies: [
+        { id: 'brass_key_footman', name: 'Fantassin à Clé', borrowsArt: true },
+        { id: 'brass_grand_winder', name: 'Grande Remonteuse', borrowsArt: true },
+        { id: 'brass_boiler_colossus', name: 'Colosse-Chaudière', borrowsArt: true },
+        { id: 'brass_pavise_bearer', name: 'Porte-Pavois', borrowsArt: true },
+        { id: 'brass_bomber_ornithopter', name: 'Ornithoptère Bombardier', borrowsArt: true },
+        { id: 'brass_walking_rod', name: 'Paratonnerre Ambulant', borrowsArt: true },
+        { id: 'brass_scrap_collector', name: 'Ferrailleuse', borrowsArt: true },
+        { id: 'brass_steam_gyrocycle', name: 'Gyrocycle à Vapeur', borrowsArt: true }
+      ],
       vnPack: { name: 'Salon Privé de l’Horlogère', chapters: 6, skins: 4, adultConsentContract: true }
     }
   ];

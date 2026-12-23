@@ -242,7 +242,7 @@
       },
       archon_aurelien: {
         color: '#f59e0b', title: 'Archonte de la Nécropole Solaire', size: 132, spriteScale: 1.7, route: 3,
-        stats: { hp: 17000, speed: 36, damage: 66, reward: 240, radius: 56 },
+        stats: { hp: 24000, speed: 36, damage: 66, reward: 240, radius: 56 },
         rewards: { score: 1600, coins: 200, xp: 300, metaCoins: 0 },
         counterplay: 'Lames en ligne, éclipse, puis chute d’astrolabe : espacez vos tours.',
         patterns: [
@@ -279,14 +279,14 @@
       wave(7, 'Procession Blanche', 'Les golems ouvrent la marche, l’encens les relève. Séparez-les ou ils ne tomberont pas.', 145, 4.6, [
         [GOLEM, 7, 1760, 0, [0, 2]], [CENSER, 4, 2700, 1500, [0, 2]], [CANDLE, 3, 3200, 2500, [2, 0]], [COURIER, 24, 330, 5000, [1, 3]]
       ]),
-      wave(8, 'Le Balancier', 'Les penduliers s’arrêtent pour frapper. C’est à cet instant qu’ils sont vulnérables.', 155, 5, [
+      wave(8, 'Le Balancier', 'Les penduliers s’arrêtent pour frapper. C’est à cet instant qu’ils sont vulnérables.', 155, 5.8, [
         [PENDULUM, 9, 1380, 0, [1, 3, 0]], [CHERUB, 16, 560, 2000, [0, 2]], [GARGOYLE, 8, 1100, 2500, [2, 0]], [PENITENT, 7, 1500, 4500, [2, 0]]
       ]),
-      wave(9, 'Office des Ténèbres', 'Toute la nécropole répond à l’appel. L’Archonte compte nos tours avant d’entrer.', 170, 4.7, [
+      wave(9, 'Office des Ténèbres', 'Toute la nécropole répond à l’appel. L’Archonte compte nos tours avant d’entrer.', 170, 5.7, [
         [GOLEM, 7, 1890, 0, [0, 2, 1]], [PENITENT, 3, 3600, 1200, [1, 0]], [CENSER, 7, 1470, 1500, [2, 0]], [PENDULUM, 7, 1580, 3500, [3, 1]],
         [CHERUB, 28, 290, 6000, [1, 3]]
       ]),
-      wave(10, 'Jugement de Midi', 'Aurélia-X rend la sentence elle-même. Elle a trois visages : tenez jusqu’au dernier.', 240, 3.8, [
+      wave(10, 'Jugement de Midi', 'Aurélia-X rend la sentence elle-même. Elle a trois visages : tenez jusqu’au dernier.', 240, 5.4, [
         [CHERUB, 22, 390, 0, [0, 1, 2, 3]], [GOLEM, 5, 2000, 2000, [1, 3]], [CENSER, 5, 1780, 4000, [0, 2]]
       ], 'archon_aurelien')
     ],

@@ -73,6 +73,7 @@
 //     canTarget(engine, run, map, tower, enemy) → false interdit ; damageFactor(…mêmes…) et
 //     rangeFactor(engine, run, map, tower) → facteur.
 //     useAt(engine, run, map, point) → vrai si le geste (pointeur, clavier, manette) a actionné un élément de carte.
+//     aimsAt(engine, run, map, point) → vrai si useAt répondrait là : le fantôme de tour s’efface.
 //     placementMessage(engine, run, map, point) → phrase quand la pose est refusée.
 //     bossDown(engine, run, boss).
 //     Dessin : drawGround et drawGroundEffects (sous / sur les annonces), drawVeil, drawAir, drawLabels
@@ -445,6 +446,14 @@
     explainMap(this);
     this.focusBattlefield();
     return true;
+  };
+
+  // L’introduction met en pause : sans ce rappel, « LANCER LA VAGUE » restait grisé une fois refermée.
+  const baseClose = proto.closeModal;
+  proto.closeModal = function closeModalInDlc(...args) {
+    const result = baseClose.apply(this, args);
+    if (active(this)) this.syncTacticalControls();
+    return result;
   };
 
   // Sans identifiant : la dernière campagne DLC jouée.
@@ -1582,9 +1591,12 @@
 
   const baseRender = proto.render;
   proto.render = function renderDlcRun(...args) {
-    const result = baseRender.apply(this, args);
     const map = this.ctx && this.canvas ? mapOf(this) : null;
-    if (!map) return result;
+    if (!map) return baseRender.apply(this, args);
+    const { visible } = this.buildCursor;
+    if (visible && hook(this.dlcRun, 'aimsAt', this, this.dlcRun, map, this.buildCursor)) this.buildCursor.visible = false;
+    const result = baseRender.apply(this, args);
+    this.buildCursor.visible = visible;
     this.ctx.save();
     this.applyBattlefieldView(this.getBattlefieldView(this.canvas.width, this.canvas.height));
     drawAir(this, this.dlcRun, map);
@@ -1659,7 +1671,7 @@
     start.addEventListener('click', () => engine.startDlcCampaign(campaign.id, selected, difficulty.value));
     actions.appendChild(start);
     panel.append(heroes, field, actions, el('small', 'dlc-campaign-note',
-      `Réservés à cette campagne : ${[...source.heroines.map(hero => hero.name.split(' ')[0]), ...source.towers.map(tower => tower.name), source.weapon.name].join(', ')}. `
+      `Réservés à cette campagne : ${[...source.heroines.map(hero => hero.name.replace('Lady ', '').split(' ')[0]), ...source.towers.map(tower => tower.name), source.weapon.name].join(', ')}. `
       + 'Les vingt défenses de Haven y sont prêtées. Records, succès et affinités n’y évoluent pas. '
       + 'Votre campagne principale garde son dernier point de contrôle ; une vague en cours est abandonnée.'));
     return panel;
