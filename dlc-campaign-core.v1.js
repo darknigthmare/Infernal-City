@@ -54,8 +54,9 @@
 //                 Incantation : cast { first, cooldown, windup, label, ring (couleur du cercle), radius }, avec
 //                 ready(engine, run, enemy, cast, data) → vrai pour commencer, done(…mêmes…) à la fin ;
 //                 un étourdissement l’interrompt.
-//   art           pour une unité SANS dessin : { from: 'brute' } emprunte la planche d’une unité de base,
+//   art           pour une unité SANS dessin : { from: 'brute' } emprunte la planche d’une unité de base ou de légion,
 //                 { like: 'enemies/<id>' } celle d’un autre DLC ; tint (couleur), strength (0 à 1),
+//                 mirror (dessin tourné vers la gauche), trim (bas de case à effacer, 0 à 1 ; demande une teinte),
 //                 accessory(ctx, enemy, engine) dessine par-dessus, centré, tourné vers la marche,
 //                 10 unités = le rayon de l’ennemi. Sans `art`, la planche `enemies/<id>` est utilisée.
 //   bosses        { [id]: { color, title, size, spriteScale, route, stats, rewards, counterplay, patterns: [3], signatures: [3] } }.
@@ -198,12 +199,14 @@
       if (named) enemy.name = named.name;
       const stock = ROLES[enemy.role] || {};
       ['update', 'ready', 'done'].forEach(step => { if (!enemy[step] && stock[step]) enemy[step] = stock[step]; });
-      const { from, like, tint, strength } = enemy.art || {};
+      const { from, like, tint, strength, mirror, trim } = enemy.art || {};
       const borrowed = from && ENEMY_SPRITE_DATA[from];
-      const drawn = borrowed ? { src: borrowed.src, columns: 4, rows: 4 } : catalogue[like || `enemies/${id}`];
+      const drawn = borrowed ? { src: borrowed.src, columns: 4, rows: borrowed.rows || 4 } : catalogue[like || `enemies/${id}`];
       define(ENEMY_SPRITE_DATA, id, sprite(drawn, enemy.spriteSize, enemy.spriteScale, id, {
         // Planche de base : une rangée par unité ; marche, marche, attaque, chute.
         ...(borrowed ? { dlcRow: borrowed.row } : {}),
+        ...(mirror ? { dlcMirror: true } : {}),
+        ...(trim ? { dlcTrim: trim } : {}),
         ...(tint ? { dlcTint: tint, dlcTintStrength: strength ?? 0.45 } : {})
       }));
     });
@@ -1286,6 +1289,12 @@
     ctx.globalAlpha = data.dlcTintStrength;
     ctx.fillStyle = data.dlcTint;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = 1;
+    // Certaines planches débordent sur la case du dessous.
+    for (let row = 0; data.dlcTrim && row < data.rows; row++) {
+      const cell = canvas.height / data.rows;
+      ctx.clearRect(0, (row + 1 - data.dlcTrim) * cell, canvas.width, data.dlcTrim * cell);
+    }
     canvas.complete = true;
     tints.set(data.dlcId, canvas);
     return canvas;
@@ -1306,7 +1315,8 @@
     if (!data?.dlcId) return baseAtlas.call(this, image, data, frame, x, y, size, options);
     const pose = this.dlcPose;
     const plate = tinted(this, image, data);
-    const drawn = data.dlcTint ? { ...options, allowSmooth: false } : options;
+    const drawn = data.dlcTint || data.dlcMirror
+      ? { ...options, ...(data.dlcTint ? { allowSmooth: false } : {}), ...(data.dlcMirror ? { flipX: !options.flipX } : {}) } : options;
     if (!pose) return baseAtlas.call(this, plate, data, frame, x, y, size * data.dlcScale, drawn);
     const cell = data.dlcRow === undefined ? { row: pose.row, smoothFrame: pose.frame }
       : {
