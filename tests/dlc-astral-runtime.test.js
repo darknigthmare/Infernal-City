@@ -118,13 +118,14 @@ test('the pack fills the catalogue with real assets, adults only, and leaves eve
   ].forEach(sprite => assert.ok(fs.existsSync(path.join(ROOT, sprite.src)), sprite.src));
 });
 
-test('ten authored waves use the four units and both bosses, one line each', () => {
+test('ten authored waves use the eight units and both bosses, one line each', () => {
   const { dlc, EXPANSION } = load();
   const [pack] = dlc.PACKS;
   assert.deepEqual(plain(pack.waves.map(wave => wave.number)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.equal(new Set(pack.waves.map(wave => wave.story)).size, 10);
   assert.deepEqual(plain(pack.waves.filter(wave => wave.boss).map(wave => [wave.number, wave.boss])), [[5, 'celestia_bell'], [10, 'archon_aurelien']]);
   const types = new Set(pack.waves.flatMap(wave => wave.groups.map(group => group.type)));
+  assert.equal(Object.keys(pack.enemies).length, 8);
   Object.keys(pack.enemies).forEach(id => assert.ok(types.has(id), id));
   types.forEach(id => assert.ok(pack.enemies[id] || EXPANSION.enemyDefinitions[id], id));
 });
@@ -330,6 +331,42 @@ test('four enemies, four roles', () => {
   siege.dead = true;
   step(engine, 0.05);
   assert.equal(engine.dlcRun.strikes.length, 0, 'sa mort annule le coup');
+});
+
+test('the four undrawn units: shatter, dash, aegis and stone', () => {
+  const { engine } = start({ launch: true });
+  Object.values(engine.weapons).forEach(weapon => { weapon.level = 0; });
+  engine.citadel.hp = engine.citadel.maxHp = 1e6;
+
+  engine.killEnemy(spawn(engine, 'astral_glass_penitent', 900, 300));
+  assert.equal(engine.enemies.filter(enemy => enemy.type === 'swarmer' && !enemy.dead).length, 2);
+  engine.enemies = [];
+
+  const courier = spawn(engine, 'astral_hour_courier', 1000, 200);
+  const paces = Array.from({ length: 16 }, () => {
+    const { x, y } = Object.assign(courier, { x: 1000, y: 200 });
+    step(engine, 0.25);
+    return Math.hypot(courier.x - x, courier.y - y);
+  });
+  assert.ok(Math.max(...paces) > Math.min(...paces) * 2, 'bondit puis marche');
+  engine.enemies = [];
+
+  spawn(engine, 'astral_candle_bearer', 1100, 250);
+  const friend = spawn(engine, 'brute', 1130, 270);
+  step(engine, 4.6);
+  assert.ok(friend.shield > 0);
+  engine.enemies = [];
+
+  const gargoyle = spawn(engine, 'astral_gilded_gargoyle', 900, 250);
+  step(engine, 0.1);
+  engine.damageEnemy(gargoyle, gargoyle.maxHp * 0.6);
+  const { x, hp } = gargoyle;
+  engine.damageEnemy(gargoyle, 10);
+  assert.ok(Math.abs((hp - gargoyle.hp) - 4) < 0.01, 'la pierre encaisse 60 %');
+  step(engine, 1);
+  assert.equal(gargoyle.x, x);
+  step(engine, 1.5);
+  assert.notEqual(gargoyle.x, x);
 });
 
 test('mirror beams extend range until Célestia cracks a mirror', () => {

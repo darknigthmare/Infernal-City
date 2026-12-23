@@ -465,6 +465,8 @@ test('DLC Cathédrale Astrale : lancer la campagne depuis le hub, poser ses tour
   await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 1');
   await expect(page.locator('.build-tower-card')).toHaveCount(22);
   await expect(page.locator('#hero-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
+  // Le premier message radio garde son portrait, même s’il part avant la planche.
+  await expect(page.locator('#comms-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
   await page.locator('.build-tower-card[data-tower-id="solar_organ"]').click();
   await placeDefenses(page, 1);
   await page.locator('#btn-launch-wave').click();
@@ -482,6 +484,42 @@ test('DLC Cathédrale Astrale : lancer la campagne depuis le hub, poser ses tour
     const game = window.__INFERNAL_CITY_GAME__;
     return [game.activeCampaignId, game.selectedHero.id, game.dlcRun];
   })).toEqual(['four_gates', 'aria', null]);
+});
+
+test('DLC Abysses : lancer la campagne, poser la Tour Sonar, puis fermer un sas du doigt', async ({ page }) => {
+  await beginCampaign(page);
+  await page.locator('#btn-open-hq').click();
+  await page.locator('#btn-dlc-hub-toggle').click();
+  const panel = page.locator('[data-dlc-campaign="bioluminescent_abyss"]');
+  await panel.getByRole('radio', { name: /Thalassa/u }).check();
+  await panel.getByRole('button', { name: 'LANCER LA CAMPAGNE' }).click();
+  await expect(page.locator('#cinematic-title')).toHaveText('Le chant sous la coque');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#comms-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
+  await page.locator('.build-tower-card[data-tower-id="sonar_tower"]').click();
+  await placeDefenses(page, 1);
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#comms-line-txt')).toContainText('La coque grince');
+  expect(await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.selectedHero.id, game.worldLayout.id, game.placedTowers[0].id];
+  })).toEqual(['thalassa', 'abyss_fosse_de_corail', 'sonar_tower']);
+
+  const lock = await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    game.restoreRunCheckpoint({ ...game.createRunCheckpoint(), nextWave: 6, completedWave: 5 });
+    game.isPaused = false;
+    game.launchPreparedWave();
+    const { x, y } = game.dlcRun.pack.maps[1].locks[1];
+    const view = game.getBattlefieldView(game.canvas.width, game.canvas.height);
+    const box = game.canvas.getBoundingClientRect();
+    return {
+      x: box.x + (((view.screenCenterX + ((x - view.worldCenterX) * view.scale)) * box.width) / game.canvas.width),
+      y: box.y + (((view.screenCenterY + ((y - view.worldCenterY) * view.scale)) * box.height) / game.canvas.height)
+    };
+  });
+  await page.mouse.click(lock.x, lock.y);
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.dlcRun.locks[1].closed)).toBeGreaterThan(0);
 });
 
 test('Tutoriel : le panneau reste compact et laisse les commandes accessibles', async ({ page }) => {
