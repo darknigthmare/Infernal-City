@@ -20,7 +20,7 @@ for (const pack of packs.paidDlcs) {
     ['intro', 'phase_shift_2', 'phase_shift_3', 'heavy_telegraph', 'defeat', 'idle'], common);
   for (const tower of pack.towers) add('towers', tower.id, tower.name, 8,
     ['level1', 'level2', 'level3', 'charged', 'overdrive', 'deploy', 'recycle', 'idle'], common);
-  for (const enemy of pack.enemies || []) add('enemies', enemy.id, enemy.name, 8,
+  for (const enemy of (pack.enemies || []).filter(entry => !entry.borrowsArt)) add('enemies', enemy.id, enemy.name, 8,
     ['move', 'attack', 'death_dissolve', 'shield_break'], common);
   add('weapons', pack.weapon.id, pack.weapon.name, 4, ['sequence_1', 'sequence_2'],
     { ...common, sequenceFrames: 8, fps: 14 });
