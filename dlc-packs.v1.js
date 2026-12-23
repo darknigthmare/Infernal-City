@@ -284,6 +284,16 @@
       ],
       weapon: { id: 'cryo_laser', name: 'Faisceau Cryo-Laser', evolution: 'Couronne Boréale' },
       enemiesCount: 8,
+      enemies: [
+        { id: 'arctic_rime_hound', name: 'Molosse de Givre' },
+        { id: 'arctic_plow_ram', name: 'Bélier Brise-Glace' },
+        { id: 'arctic_frost_drone', name: 'Drone Givreur' },
+        { id: 'arctic_thermal_sapper', name: 'Sapeur Thermique' },
+        { id: 'arctic_ice_revenant', name: 'Gisant des Glaces' },
+        { id: 'arctic_glacier_howitzer', name: 'Obusier Glaciaire' },
+        { id: 'arctic_aurora_moth', name: 'Phalène d’Aurore' },
+        { id: 'arctic_walking_monolith', name: 'Monolithe Marcheur' }
+      ],
       vnPack: { name: 'Chalet Boréal & Sources Chaudes', chapters: 6, skins: 4, adultConsentContract: true }
     },
     {

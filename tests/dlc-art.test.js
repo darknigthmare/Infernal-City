@@ -47,7 +47,10 @@ function load({ entered = true, imageReady = true, tamper } = {}) {
 }
 
 test('named DLC art catalogue covers every declared identity without inventing counted bestiaries', () => {
-  assert.equal(Object.keys(specs).length, 107);
+  // Un bestiaire peut être nommé plus tard : les totaux suivent les noms déclarés, rien de plus.
+  const named = packs.paidDlcs.reduce((sum, pack) => sum + (pack.enemies?.length || 0), 0);
+  assert.ok(named >= 12);
+  assert.equal(Object.keys(specs).length, 95 + named);
   for (const pack of packs.paidDlcs) {
     for (const hero of pack.heroines) assert.ok(specs[`heroes/${hero.id}`]);
     for (const boss of pack.bosses) assert.ok(specs[`bosses/${boss.id}`]);
@@ -58,8 +61,8 @@ test('named DLC art catalogue covers every declared identity without inventing c
     assert.equal(Object.values(specs).filter(spec => spec.packId === pack.id && spec.group === 'maps').length, 2);
   }
   assert.equal(specs['bosses/architect_zero'].rows, 8);
-  assert.equal(Object.values(specs).filter(spec => spec.group === 'enemies').length, 22);
-  assert.equal(packs.paidDlcs.reduce((sum, pack) => sum + (pack.enemies?.length || 0), 0), 12);
+  assert.equal(Object.values(specs).filter(spec => spec.group === 'enemies').length, 10 + named);
+  for (const pack of packs.paidDlcs) assert.ok((pack.enemies?.length || 0) <= pack.enemiesCount);
   assert.equal(Object.values(specs).filter(spec => spec.packId === 'haven_theatres').length, 4);
 });
 
