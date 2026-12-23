@@ -1,5 +1,16 @@
 # Infernal City: Valkyrie Sweeper
 
+## Épilogue, Abysses, Opérations et cohérence — 23 décembre 2026
+
+- **Épilogue — Le Jugement du Zénith** (`eclipse-pact-runtime.v1.js`) : vagues 31 à 45 après l'Acte III et le ralliement des dix Trônes. Douze unités, trois Générales, L'Architecte Zéro en quatre phases, souveraines postées et légions en renfort (touches R et T).
+- **DLC-02 Abysses Bioluminescents** (`dlc-abyss-runtime.v1.js`), sur un socle commun aux six DLC (`dlc-campaign-core.v1.js`, mode d'emploi en tête de fichier). Équilibrage : `node scripts/simulate-dlc.cjs <campagne> 40`.
+- **Opérations Mémoires, Journal de Guerre, Apex et Ruée des Trônes** (`memory-ops-runtime.v1.js`, `war-journal-runtime.v1.js`, `horizon-runtime.v1.js`).
+- **Récit** : 18 chapitres d'avant-siège et 20 chapitres Aftermath (`vn-prequel.v1.js`, `vn-aftermath.v1.js`), non explicites et sans effet militaire.
+- **Audio** : musique à couches suivant le combat, onze radios distinctes, voix de synthèse du navigateur sous-titrées (réglables dans les Paramètres).
+- **Compétence active : touche E**, puis Entrée pour viser (Q déplace la caméra).
+- **Les Dix Trônes** : 400 Bio-Coins supplémentaires au départ, salves de boss réduites, Citadelle réparée de 15 % après chaque Trône.
+- Les tableaux de la bible (§1 à 14) sont générés par `node scripts/build-bible-tables.cjs` ; `tests/bible.test.js` signale toute dérive.
+
 ## Niveaux Prestige, saboteurs et Cathédrale Astrale — 23 décembre 2026
 
 - **Tourelles niveaux 4 et 5** : débloqués par deux recherches Prestige (300 puis 500 crédits Haven) ; le niveau 5 ajoute un module passif au choix. Plafond au niveau 3 pendant le défi quotidien et l'Assaut Inversé.

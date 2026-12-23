@@ -150,7 +150,7 @@ test('a new run opens on wave 31 with the announced loadout, and a checkpoint re
   const { engine, storage, pact, TOWER_TYPES } = start({ posts: [{ id: 'xyra', sector: 0 }] });
   assert.equal(engine.wave, 31);
   assert.equal(engine.gameplayPhase, 'preparation');
-  assert.equal(engine.coins, pact.loadout.coins);
+  assert.equal(engine.coins, pact.loadout.coins + pact.loadout.fourFrontsCoins);
   assert.equal(engine.level, pact.loadout.level);
   assert.equal(engine.citadel.hp, engine.citadel.maxHp);
   assert.ok(pact.campaign.description.includes(String(pact.loadout.coins)));

@@ -2996,6 +2996,10 @@ class GameEngine {
   showCommanderComms(eventKey, customLine = '') {
     const panel = document.getElementById('comms-transmission');
     if (!panel) return;
+    // Téléphone : toujours au-dessus des commandes de combat, une ou deux rangées.
+    const controls = document.getElementById('tactical-controls')?.getBoundingClientRect?.();
+    const phone = window.innerWidth <= 640 && window.innerHeight > window.innerWidth;
+    if (panel.style) panel.style.bottom = phone && controls?.height ? `${Math.round(window.innerHeight - controls.top + 6)}px` : '';
     const hero = this.selectedHero || HERO_CLASSES.aria;
     const heroVoices = {
       aria: { deploy: 'Boucliers Aegis synchronisés. Aucune brèche ne passera.', overdrive: 'Formation serrée ! Puissance maximale sur Haven !', wave_clear: 'Périmètre intact. Consolidons nos lignes.' },

@@ -17,7 +17,8 @@
   const GOLD = '#fbbf24';
   const PALE = '#fff7c2';
   const RED = '#fb7185';
-  const LOADOUT = Object.freeze({ coins: 1500, level: 18, heroWeaponLevel: 6, otherWeaponLevel: 4, citadelHp: 1.5 });
+  // Tenir quatre portes demande deux fois plus de tours que tenir un seul côté.
+  const LOADOUT = Object.freeze({ coins: 1500, fourFrontsCoins: 450, level: 18, heroWeaponLevel: 6, otherWeaponLevel: 4, citadelHp: 1.5 });
 
   // --- Les dix Trônes, alliées --------------------------------------------
 
@@ -205,7 +206,7 @@
     id: ID,
     name: PACK.actName,
     description: 'Les dix Trônes ralliés et Haven contre L’Architecture Zéro : quinze vagues, trois Générales, puis l’Architecte en quatre phases. '
-      + `Départ à la vague ${FIRST_WAVE} avec ${LOADOUT.coins} Bio-Coins, une Citadelle blindée (+50 %) et un arsenal de niveau ${LOADOUT.level}. `
+      + `Départ à la vague ${FIRST_WAVE} avec ${LOADOUT.coins} Bio-Coins (+${LOADOUT.fourFrontsCoins} sur une carte à quatre fronts), une Citadelle blindée (+50 %) et un arsenal de niveau ${LOADOUT.level}. `
       + 'Placez une ou deux souveraines, puis appelez leurs légions en renfort.',
     firstWave: FIRST_WAVE,
     finalWave: FINAL_WAVE,
@@ -1249,7 +1250,8 @@
     if (!inEpilogue(this)) return result;
     postSovereigns(this, runOf(this));
     // Une reprise écrase ensuite cette dotation par celle du point de contrôle.
-    this.coins = LOADOUT.coins + (this.hasResearch('res_supply_depot') ? 60 : 0);
+    this.coins = LOADOUT.coins + (new Set(this.spawnRoutes.map(route => route.side)).size >= 4 ? LOADOUT.fourFrontsCoins : 0)
+      + (this.hasResearch('res_supply_depot') ? 60 : 0);
     this.citadel.maxHp = Math.round(this.citadel.maxHp * LOADOUT.citadelHp);
     this.citadel.hp = this.citadel.maxHp;
     this.waveStartCitadelHp = this.citadel.hp;
