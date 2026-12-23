@@ -257,14 +257,14 @@
       enemiesCount: 8,
       // Quatre automates, quatre nomades. La bible ne fixait que l’effectif.
       enemies: [
-        { id: 'desert_quartz_scarab', name: 'Scarabée de Quartz' },
-        { id: 'desert_salt_hound', name: 'Lévrier de Sel' },
-        { id: 'desert_floating_pyramidion', name: 'Pyramidion Flottant' },
-        { id: 'desert_obsidian_guard', name: 'Garde d’Obsidienne' },
-        { id: 'desert_dune_dervish', name: 'Derviche des Dunes' },
-        { id: 'desert_reflection_peddler', name: 'Colporteur de Reflets' },
-        { id: 'desert_noon_bearer', name: 'Porteur de Midi' },
-        { id: 'desert_naphtha_gunner', name: 'Bombardier au Naphte' }
+        { id: 'desert_quartz_scarab', name: 'Scarabée de Quartz', borrowsArt: true },
+        { id: 'desert_salt_hound', name: 'Lévrier de Sel', borrowsArt: true },
+        { id: 'desert_floating_pyramidion', name: 'Pyramidion Flottant', borrowsArt: true },
+        { id: 'desert_obsidian_guard', name: 'Garde d’Obsidienne', borrowsArt: true },
+        { id: 'desert_dune_dervish', name: 'Derviche des Dunes', borrowsArt: true },
+        { id: 'desert_reflection_peddler', name: 'Colporteur de Reflets', borrowsArt: true },
+        { id: 'desert_noon_bearer', name: 'Porteur de Midi', borrowsArt: true },
+        { id: 'desert_naphtha_gunner', name: 'Bombardier au Naphte', borrowsArt: true }
       ],
       vnPack: { name: 'Pavillon des Sables', chapters: 6, skins: 4, adultConsentContract: true }
     },

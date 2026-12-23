@@ -36,6 +36,9 @@
     name, x, y, roads, angles: roads.map(road => Math.atan2(ROAD_TARGETS[road][1] - y, ROAD_TARGETS[road][0] - x))
   });
 
+  // Ramène un accessoire à la taille du dessin quand le rayon de tir est plus large que la silhouette.
+  const fitted = (scale, draw) => (ctx, enemy, engine) => { ctx.scale(scale, scale); draw(ctx, enemy, engine); };
+
   const DESERT = {
     id: 'dlc_glass_desert',
     trait: 'desert',
@@ -175,7 +178,7 @@
     enemies: {
       // --- Automates : bronze bleui, verre et sel -----------------------------
       [SCARAB]: {
-        base: 'swarmer', role: 'burrow', color: '#93c5fd', spriteSize: 46, spriteScale: 1.5,
+        base: 'swarmer', role: 'burrow', color: '#93c5fd', spriteSize: 46, spriteScale: 1.35,
         stats: { hp: 78, speed: 74, damage: 6, reward: 4, radius: 15 }, traits: ['ground', 'light'],
         dive: { every: 4.4, seconds: 1.4, pace: 1.35 },
         update(engine, run, enemy, dt, data) {
@@ -187,11 +190,11 @@
           enemy.stealthTimer = Math.max(Number(enemy.stealthTimer) || 0, 0.1);
           return data.dive.pace;
         },
-        art: { from: 'bioforge_scarab', tint: '#2563eb', strength: 0.34, mirror: true, accessory: drawScarabShell },
+        art: { from: 'bioforge_scarab', tint: '#2563eb', strength: 0.34, mirror: true, accessory: fitted(0.9, drawScarabShell) },
         hint: 'S’enterre une seconde et demie : aucune tour ne le vise alors, mais le sol en feu le brûle.'
       },
       [HOUND]: {
-        base: 'runner', role: 'pack', color: '#e2e8f0', spriteSize: 50, spriteScale: 1.5,
+        base: 'runner', role: 'pack', color: '#e2e8f0', spriteSize: 50, spriteScale: 1.45,
         stats: { hp: 118, speed: 84, damage: 9, reward: 6, radius: 15 }, traits: ['ground', 'fast'],
         pack: { radius: 110, each: 0.14, most: 4 },
         update(engine, run, enemy, dt, data) {
@@ -200,7 +203,7 @@
           )).length);
           return 1 + (enemy.dlcPack * data.pack.each);
         },
-        art: { from: 'bioforge_hound', tint: '#f1f5f9', strength: 0.42, mirror: true, accessory: drawHoundMane },
+        art: { from: 'bioforge_hound', tint: '#f1f5f9', strength: 0.42, mirror: true, accessory: fitted(0.97, drawHoundMane) },
         hint: 'Chaque lévrier proche accélère les autres. Cassez la meute, elle ralentit.'
       },
       [PYRAMID]: {
@@ -212,15 +215,15 @@
         hint: 'Volant. Reliés par un fil de lumière, deux pyramidions encaissent moitié moins : isolez-en un.'
       },
       [GUARD]: {
-        base: 'brute', role: 'armored', color: '#a5b4fc', spriteSize: 74, spriteScale: 1.3,
+        base: 'brute', role: 'armored', color: '#a5b4fc', spriteSize: 74, spriteScale: 0.78,
         stats: { hp: 720, speed: 36, damage: 32, reward: 26, radius: 27 },
         shieldRatio: 0.5, armor: 0, breakStun: 1.2, rush: 1.35, laser: 0.25, traits: ['ground', 'heavy'],
-        art: { from: 'quantum_entangled_sentinel', tint: '#312e81', strength: 0.36, mirror: true, trim: [0.04, 0.03], accessory: drawGuardCrest },
+        art: { from: 'quantum_entangled_sentinel', tint: '#312e81', strength: 0.36, mirror: true, trim: [0.04, 0.03], accessory: fitted(0.62, drawGuardCrest) },
         hint: 'Son obsidienne polie renvoie les lasers. Le Mortier Silice la brise plus vite que tout.'
       },
       // --- Nomades : étoffes de terre cuite ---------------------------------------
       [DERVISH]: {
-        base: 'runner', role: 'deflect', color: '#fdba74', spriteSize: 52, spriteScale: 1.5,
+        base: 'runner', role: 'deflect', color: '#fdba74', spriteSize: 52, spriteScale: 1.1,
         stats: { hp: 150, speed: 88, damage: 10, reward: 8, radius: 16 }, traits: ['ground', 'fast'],
         spin: { every: 5, seconds: 2.2, factor: 0.3 },
         update(engine, run, enemy, dt, data) {
@@ -230,11 +233,11 @@
           if (enemy.dlcSpin) enemy.attackAnimationTimer = 0.2;
           return 1;
         },
-        art: { from: 'ash_cinder_dervish', tint: '#ea580c', strength: 0.36, trim: [0.02, 0], accessory: drawDervishSash },
+        art: { from: 'ash_cinder_dervish', tint: '#ea580c', strength: 0.36, trim: [0.02, 0], accessory: fitted(0.74, drawDervishSash) },
         hint: 'En tournoyant, il dévie balles et obus. La lumière passe : lasers, sabre et pouvoirs.'
       },
       [PEDDLER]: {
-        base: 'brute', role: 'peddler', color: '#c4b5fd', spriteSize: 56, spriteScale: 1.55,
+        base: 'brute', role: 'peddler', color: '#c4b5fd', spriteSize: 56, spriteScale: 1.2,
         stats: { hp: 320, speed: 50, damage: 15, reward: 17, radius: 19 },
         cast: { first: 1.5, cooldown: 7.5, windup: 1.5, radius: 125, copies: 3, label: 'REFLETS', ring: '#4f46e5' },
         traits: ['ground', 'support'],
@@ -244,18 +247,18 @@
             .sort((left, right) => right.maxHp - left.maxHp);
           for (let index = 0; index < cast.copies; index++) mirageOf(engine, models[index % (models.length || 1)] || enemy, index);
         },
-        art: { from: 'ash_mirage_weaver', tint: '#7c3aed', strength: 0.24, trim: [0.03, 0.15], accessory: drawPeddlerPack },
+        art: { from: 'ash_mirage_weaver', tint: '#7c3aed', strength: 0.24, trim: [0.03, 0.15], accessory: fitted(0.78, drawPeddlerPack) },
         hint: 'Dédouble ses voisins. Les reflets ne blessent pas, mais vos tours les visent.'
       },
       [BEARER]: {
-        base: 'brute', role: 'dazzle', color: '#fde047', spriteSize: 58, spriteScale: 1.45,
+        base: 'brute', role: 'dazzle', color: '#fde047', spriteSize: 58, spriteScale: 1.1,
         stats: { hp: 360, speed: 46, damage: 16, reward: 19, radius: 20 }, traits: ['ground', 'support'],
         glare: { radius: 145, range: 0.65 },
-        art: { from: 'shadow_black_lamplighter', tint: '#b45309', strength: 0.36, mirror: true, trim: [0.06, 0], accessory: drawNoonLamp },
+        art: { from: 'shadow_black_lamplighter', tint: '#b45309', strength: 0.36, mirror: true, trim: [0.06, 0], accessory: fitted(0.76, drawNoonLamp) },
         hint: 'Sa lampe éblouit : dans son halo, vos tours perdent un tiers de portée. Étourdi, il la baisse.'
       },
       [GUNNER]: {
-        base: 'brute', role: 'naphtha', color: '#fca5a5', spriteSize: 58, spriteScale: 1.45,
+        base: 'brute', role: 'naphtha', color: '#fca5a5', spriteSize: 58, spriteScale: 0.98,
         stats: { hp: 310, speed: 43, damage: 18, reward: 20, radius: 20 },
         cast: { first: 1.5, cooldown: 6.5, windup: 1.7, range: 300, radius: 58, damage: 24, disable: 0, label: 'NAPHTE', fire: 4, burn: 9 },
         traits: ['ground', 'ranged', 'targets_defenses'],
@@ -270,13 +273,13 @@
           });
           return true;
         },
-        art: { from: 'ash_wish_artillerist', tint: '#9f1239', strength: 0.32, mirror: true, accessory: drawGunnerFlask },
+        art: { from: 'ash_wish_artillerist', tint: '#9f1239', strength: 0.32, mirror: true, accessory: fitted(0.7, drawGunnerFlask) },
         hint: 'Incendie la tour la plus chère à portée : elle brûle quatre secondes. Étourdissez-le avant le tir.'
       }
     },
     bosses: {
       miraj_obsidian: {
-        color: '#fb923c', title: 'Danseuse des Deux Lames', size: 112, spriteScale: 1.45, route: 1,
+        color: '#fb923c', title: 'Danseuse des Deux Lames', size: 112, spriteScale: 1.08, route: 1,
         stats: { hp: 10200, speed: 42, damage: 44, reward: 120, radius: 46 },
         rewards: { score: 900, coins: 120, xp: 200, metaCoins: 0 },
         counterplay: 'Elle tire par vos miroirs. Tournez celui qui rougeoie avant le coup : le reflet lui revient.',
@@ -292,7 +295,7 @@
         ]
       },
       ignis_rah: {
-        color: '#fbbf24', title: 'Sultane du Zénith', size: 120, spriteScale: 1.5, route: 3,
+        color: '#fbbf24', title: 'Sultane du Zénith', size: 120, spriteScale: 0.94, route: 3,
         stats: { hp: 12800, speed: 36, damage: 66, reward: 240, radius: 56 },
         rewards: { score: 1600, coins: 200, xp: 300, metaCoins: 0 },
         counterplay: 'Elle change vos tours en verre : un pouvoir lancé dessus les libère. Puis cherchez la vraie Sultane.',
