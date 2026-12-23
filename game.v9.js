@@ -12406,7 +12406,7 @@ class GameEngine {
       const detail = ext.modeType === 'reverse_tower_defense'
         ? `${ext.playableBosses.length} Boss jouables · ${ext.totalSiegeMissions} sièges POV · ${ext.resourceName}`
         : (ext.superiorEnemyFaction
-          ? `Vagues ${ext.wavesRange[0]}–${ext.wavesRange[1]} · ${ext.duoCombos.length} Duos Valkyrie×Trône · ${ext.aftermathVnChapters} chapitres VN`
+          ? `Épilogue, vagues ${ext.wavesRange[0]}–${ext.wavesRange[1]} · ${ext.duoCombos.length} Duos Valkyrie×Trône · ${ext.aftermathVnChapters} chapitres VN`
           : (ext.aerialLegionUnits
             ? `${ext.aerialLegionUnits.length} aériens de légion · ${ext.researchTree.length} recherches Bastion`
             : `${ext.operations.length} Opérations Mémoires · ${ext.synergies.length} synergies actives`));
@@ -12460,6 +12460,7 @@ class GameEngine {
           const dBtn = document.createElement('button');
           dBtn.type = 'button';
           dBtn.className = active ? 'btn-primary' : 'btn-secondary';
+          dBtn.dataset.duo = duo.id;
           dBtn.style.fontSize = '0.72rem';
           dBtn.textContent = active ? `✓ ${duo.name}` : `DUO · ${duo.name}`;
           dBtn.onclick = () => {
