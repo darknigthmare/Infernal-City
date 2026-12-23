@@ -30,11 +30,11 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 12px;
-  border: 1px solid #b45309;
+  border: 1px solid var(--dlc-edge, #b45309);
   border-radius: 10px;
-  background: #1a1408;
+  background: var(--dlc-back, #1a1408);
 }
-.dlc-campaign h4 { margin: 0; font-size: 0.9rem; color: #fde68a; }
+.dlc-campaign h4 { margin: 0; font-size: 0.9rem; color: var(--dlc-title, #fde68a); }
 .dlc-campaign-heroes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .dlc-campaign-hero {
   display: grid;
@@ -47,7 +47,7 @@
   border-radius: 8px;
   cursor: pointer;
 }
-.dlc-campaign-hero:has(input:checked) { border-color: #fbbf24; background: #2a1f0a; }
+.dlc-campaign-hero:has(input:checked) { border-color: var(--dlc-accent, #fbbf24); background: var(--dlc-pick, #2a1f0a); }
 .dlc-campaign-hero:has(input:focus-visible) { outline: 2px solid #38bdf8; outline-offset: 2px; }
 .dlc-campaign-hero strong { display: block; font-size: 0.82rem; color: #f8fafc; }
 .dlc-campaign-hero small { display: block; font-size: 0.75rem; line-height: 1.4; color: #cbd5e1; }
