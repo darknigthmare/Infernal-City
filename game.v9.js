@@ -9345,7 +9345,7 @@ class GameEngine {
     });
 
     const flags = Array.isArray(savedProgress.flags)
-      ? [...new Set(savedProgress.flags.filter(flag => completionFlags.has(flag)))].slice(0, 64)
+      ? [...new Set(savedProgress.flags.filter(flag => completionFlags.has(flag)))].slice(0, 256)
       : [];
     const chapterResults = {};
     if (savedProgress.chapterResults && typeof savedProgress.chapterResults === 'object') {
@@ -9354,7 +9354,7 @@ class GameEngine {
       });
     }
     const appliedEffects = Array.isArray(savedProgress.appliedEffects)
-      ? [...new Set(savedProgress.appliedEffects.filter(token => typeof token === 'string' && token.length <= 160))].slice(0, 256)
+      ? [...new Set(savedProgress.appliedEffects.filter(token => typeof token === 'string' && token.length <= 160))].slice(0, 512)
       : [];
 
     let active = null;

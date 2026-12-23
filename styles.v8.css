@@ -2097,6 +2097,20 @@ button.adult-scene-card:focus-visible {
   font-weight: 700;
 }
 
+/* La réplique est déjà affichée au-dessus : l’annonce vocale ne doit pas recouvrir les boutons. */
+.vn-dialogue-panel:not([hidden]) ~ .vn-status {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vn-chronicle-heading {
+  margin: 14px 0 0;
+  color: #fde68a;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.1rem;
+}
+
 .vn-dialogue-panel {
   position: absolute;
   right: 26px;
