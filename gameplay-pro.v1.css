@@ -1981,10 +1981,33 @@ button.adult-scene-card:focus-visible {
   width: fit-content;
 }
 
+@media (prefers-reduced-motion: reduce) {
   .citadel-danger-vignette,
   .comms-signal i,
   #btn-overdrive:not(:disabled),
   #btn-hero-skill:not(:disabled) {
     animation: none;
   }
+}
+
+/* Barre du haut sur ordinateur : la radio et le bouton du QG cèdent la place
+   aux compteurs, qui restent sur une ligne et entiers. */
+@media (min-width: 1100px) {
+  #hud-header .hud-stat { flex-shrink: 0; white-space: nowrap; }
+  #radio-station-select { width: 132px; min-width: 0; flex: 0 1 132px; }
+  #hud-header .btn-primary-hq { white-space: nowrap; padding-inline: 12px; font-size: 0.72rem; }
+}
+
+/* Écran étroit : l’affinité et le score, sans usage en plein combat, cèdent
+   leur place aux boutons, qui sortaient du cadre. */
+@media (min-width: 1100px) and (max-width: 1399px) {
+  #affinity-hud-stat { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  #hud-score-stat { display: none; }
+}
+
+/* Sur téléphone, un message radio passe au-dessus des commandes de combat. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .comms-transmission { bottom: calc(296px + env(safe-area-inset-bottom)); }
 }

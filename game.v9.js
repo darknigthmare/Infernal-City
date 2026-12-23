@@ -34,7 +34,7 @@ const GAMEPAD_DEADZONE = 0.18;
 const GAMEPAD_CAMERA_SPEED = 520;
 const GAMEPAD_CURSOR_SPEED = 280;
 const SPECIALIST_ENEMY_TYPES = ['flying', 'bulwark', 'artillery', 'splitter'];
-const RADIO_STATIONS = [
+const HAVEN_RADIO_IDS = [
   'synthwave', 'gothic', 'industrial', 'chillwave', 'heavy',
   'celestial', 'abyssal', 'flora', 'desert', 'arctic', 'brass'
 ];
@@ -1549,16 +1549,46 @@ class GameEngine {
     return { x: -offset, y: height / 2 };
   }
 
+  // Terrain assombri dont les bords se fondent dans le décor extérieur au lieu
+  // de s'arrêter net. Calculé une fois par carte.
+  featherGroundPlate(image) {
+    if (this.featheredPlate?.source === image) return this.featheredPlate.canvas;
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    const canvas = document.createElement?.('canvas');
+    const context = canvas?.getContext?.('2d');
+    if (!context?.createLinearGradient) return image;
+    canvas.width = width;
+    canvas.height = height;
+    context.drawImage(image, 0, 0, width, height);
+    context.fillStyle = 'rgba(1, 4, 12, 0.28)';
+    context.fillRect(0, 0, width, height);
+    context.globalCompositeOperation = 'destination-in';
+    [[width, 0, 0.07], [0, height, 0.07]].forEach(([x, y, edge]) => {
+      const fade = context.createLinearGradient(0, 0, x, y);
+      fade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      fade.addColorStop(edge, '#000');
+      fade.addColorStop(1 - edge, '#000');
+      fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      context.fillStyle = fade;
+      context.fillRect(0, 0, width, height);
+    });
+    this.featheredPlate = { source: image, canvas };
+    return canvas;
+  }
+
   syncMissionStatusPosition() {
     const header = document.getElementById('hud-header');
     const status = document.getElementById('mission-status-panel');
     if (!header || !status) return;
     const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
-    status.style.top = `${Math.max(76, headerBottom + 8)}px`;
-    ['tactical-banner', 'boss-hud-bar'].forEach(id => {
-      const overlay = document.getElementById(id);
-      if (overlay) overlay.style.top = status.style.top;
-    });
+    const top = Math.max(76, headerBottom + 8);
+    status.style.top = `${top}px`;
+    const banner = document.getElementById('tactical-banner');
+    if (banner) banner.style.top = `${top}px`;
+    // La barre de boss se range sous les objectifs, jamais par-dessus.
+    const bossBar = document.getElementById('boss-hud-bar');
+    if (bossBar) bossBar.style.top = `${Math.max(top, Math.ceil(status.getBoundingClientRect().bottom) + 6)}px`;
   }
 
   preloadSpriteAsset(src, label) {
@@ -2230,7 +2260,7 @@ class GameEngine {
         if (data.selectedHeroId && HERO_CLASSES[data.selectedHeroId] && HERO_CLASSES[data.selectedHeroId].unlocked !== false) {
           this.selectedHero = HERO_CLASSES[data.selectedHeroId];
         }
-        if (RADIO_STATIONS.includes(data.radioStation)) {
+        if (HAVEN_RADIO_IDS.includes(data.radioStation)) {
           this.preferredRadioStation = data.radioStation;
         }
         audio.isMuted = data.sfxMuted === true;
@@ -11616,12 +11646,13 @@ class GameEngine {
     if (this.isSpriteReady(this.approachTerrainImage)) {
       // Anchor the OpenAI-authored tactical plate to logical world bounds.
       // Its four roads therefore stay aligned on every device and resize.
+      const plate = this.featherGroundPlate(this.approachTerrainImage);
       this.ctx.drawImage(
-        this.approachTerrainImage,
+        plate,
         0,
         0,
-        this.approachTerrainImage.naturalWidth || this.approachTerrainImage.width,
-        this.approachTerrainImage.naturalHeight || this.approachTerrainImage.height,
+        plate.naturalWidth || plate.width,
+        plate.naturalHeight || plate.height,
         approachLeft,
         approachTop,
         approachWidth,
@@ -11631,8 +11662,6 @@ class GameEngine {
         image: this.approachTerrainImage,
         rect: [approachLeft, approachTop, approachWidth, approachHeight]
       };
-      this.ctx.fillStyle = 'rgba(1, 4, 12, 0.28)';
-      this.ctx.fillRect(approachLeft, approachTop, approachWidth, approachHeight);
     }
 
     // Keep the authored layout visible inside the build rectangle. The former
@@ -13420,6 +13449,7 @@ class GameEngine {
       const activeBoss = this.enemies?.find(e => e.isBoss && !e.dead);
       if (activeBoss) {
         bossHudBar.hidden = false;
+        this.syncMissionStatusPosition();
         const bossPhaseNode = document.getElementById('boss-hud-phase');
         const bossNameNode = document.getElementById('boss-hud-name');
         const bossFillNode = document.getElementById('boss-hud-fill');
