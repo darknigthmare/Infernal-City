@@ -37,7 +37,7 @@ function load({ campaignId = ACT, saved = null, dom = {}, without = [] } = {}) {
     }
   });
   SCRIPTS.filter(name => !without.includes(name)).forEach(name => vm.runInContext(read(name), context, { filename: name }));
-  const globals = vm.runInContext('({ GameEngine, GALLERY_ITEMS, ENEMY_SPRITE_DATA, EXPANSION, TOWER_TYPES })', context);
+  const globals = vm.runInContext('({ GameEngine, GALLERY_ITEMS, HERO_CLASSES, ENEMY_SPRITE_DATA, EXPANSION, TOWER_TYPES })', context);
   const engine = new globals.GameEngine();
   engine.canvas = { width: 1200, height: 800, dataset: {} };
   if (!Object.keys(dom).length) engine.updateHUD = () => {};
@@ -442,6 +442,20 @@ test('victory pays once, records the Epilogue and opens the endless mode at 46',
   assert.equal(reloaded.engine.completedCampaignIds.has(ACT), true);
   engine.continueEndlessMode();
   assert.equal(engine.wave, 46);
+});
+
+test('victory, and only victory, opens the Aftermath chapters of the rallied Thrones', () => {
+  const { engine, HERO_CLASSES, window } = start();
+  const { chapters } = window.INFERNAL_VN_AFTERMATH;
+  const locks = () => chapters.map(({ id, hero }) => {
+    const chapter = engine.getVnExpansionChapter(hero, id) && { ...window.INFERNAL_VN_SCENES.heroines[hero].chapters.find(entry => entry.id === id) };
+    return engine.getVnChapterLockReason(HERO_CLASSES[hero], chapter);
+  });
+  Object.values(HERO_CLASSES).forEach(hero => { hero.unlocked = true; if (hero.isAlly || 'allied' in hero) hero.allied = true; });
+  assert.ok(locks().every(reason => /Le Jugement du Zénith/u.test(reason)));
+  engine.configureWave(45);
+  engine.triggerCampaignVictory();
+  assert.equal(locks().filter(Boolean).join(), '');
 });
 
 test('the Citadel can fall: the run ends without completing the Epilogue', () => {
