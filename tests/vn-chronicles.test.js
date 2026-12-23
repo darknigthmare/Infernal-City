@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
 const SAVE_KEY = 'valkyrie_sweeper_save';
-const FILES = ['vn-prequel.v1.js', 'vn-aftermath.v1.js', 'vn-chronicles-runtime.v1.js'];
+const FILES = ['vn-prequel.v1.js', 'vn-aftermath.v1.js', 'vn-dlc.v1.js', 'vn-chronicles-runtime.v1.js'];
 const SCRIPTS = [...read('index.html').matchAll(/<script src="([^"]+)"/gu)].map(match => match[1])
   .filter(name => !/^(audio|atmosphere-gl|graphics-runtime|pwa)/u.test(name));
 
@@ -168,7 +168,7 @@ test('a complete reading of the whole game fits in the save', () => {
   first.engine.saveProgress();
   const { flags, chapterResults } = load(first.saved()).engine.vnSceneProgress;
   assert.equal(flags.length, new Set(first.engine.vnSceneProgress.flags).size);
-  assert.equal(Object.keys(chapterResults).length, 86);
+  assert.equal(Object.keys(chapterResults).length, 122);
 });
 
 test('locks are worded, and open on trust, campaigns and allied Thrones', () => {
@@ -216,10 +216,10 @@ test('chronicles do not count toward the relationship conclusions', () => {
   const { engine, chapters } = load();
   chapters.forEach(chapter => { engine.vnSceneProgress.chapterResults[`${heroIdOf(engine, chapter)}.${chapter.id}`] = 'completed'; });
   assert.equal(engine.getStudioConclusionUnlockState({ id: 'haven-lanterns' }), false);
-  assert.equal(Object.keys(engine.vnSceneProgress.chapterResults).length, 38);
+  assert.equal(Object.keys(engine.vnSceneProgress.chapterResults).length, 74);
 });
 
-test('the three files are wired everywhere the other modules are', () => {
+test('the four files are wired everywhere the other modules are', () => {
   FILES.forEach(name => {
     assert.ok(read('index.html').includes(`<script src="${name}"></script>`));
     assert.ok(read('sw.js').includes(`'./${name}'`));

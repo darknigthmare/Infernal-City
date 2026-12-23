@@ -151,8 +151,9 @@ function buildTables() {
     atlas: table(['Clé', 'Grille', 'Taille (px):', 'FPS:', 'Chemin'], Object.entries(game.COMPANION_FX_SPRITE_DATA).map(([id, sprite]) => [
       code(id), `${sprite.columns}×${sprite.rows}`, sprite.size, sprite.fps, code(sprite.src)
     ])),
-    romans: `- **Corpus :** ${Object.values(window.INFERNAL_VN_SCENES.heroines).reduce((sum, hero) => sum + hero.chapters.length, 0)} longs chapitres, `
-      + `soit trois pour chacune des ${Object.keys(window.INFERNAL_VN_SCENES.heroines).length} héroïnes de Haven, avec expressions, illustrations dédiées et souvenirs persistants sans effet en combat.`,
+    // Les invitées de DLC (`dlc`) ont leurs propres chapitres, décrits au §17.
+    romans: `- **Corpus :** ${Object.values(window.INFERNAL_VN_SCENES.heroines).filter(hero => !hero.dlc).reduce((sum, hero) => sum + hero.chapters.length, 0)} longs chapitres, `
+      + `soit trois pour chacune des ${Object.values(window.INFERNAL_VN_SCENES.heroines).filter(hero => !hero.dlc).length} héroïnes de Haven, avec expressions, illustrations dédiées et souvenirs persistants sans effet en combat.`,
     bruitages: `- **Bruitages :** ${[...read('audio.v8.js').matchAll(/^ {2}(play[A-Z]\w*)\(/gmu)].map(match => code(`${match[1]}()`)).join(', ')}.`,
     radio: table(['ID', 'Station'], [...game.HAVEN_RADIO_IDS].map(id => [
       code(id), new RegExp(`<option value="${id}">([^<]+)<`, 'u').exec(html)?.[1]

@@ -1,0 +1,105 @@
+/* Invitées des DLC : Salon, garde-robe, Studio. Bustes découpés dans leurs planches de combat. */
+.dlc-bust {
+  display: block;
+  flex: none;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 8px;
+  border: 2px solid var(--color-pink);
+  border-radius: 50%;
+  background-color: #0b1020;
+  background-repeat: no-repeat;
+}
+
+.skin-card .dlc-bust {
+  border-color: rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
+
+.dlc-guest-card .relationship-actions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.dlc-guest-card .relationship-copy {
+  min-height: 0;
+  text-align: center;
+}
+
+.dlc-guest-card h3 {
+  color: #ec4899;
+  text-align: center;
+}
+
+.dlc-guest-card [data-action="studio"] {
+  grid-column: 1 / -1;
+}
+
+.dlc-guest-heading,
+.dlc-guest-note {
+  grid-column: 1 / -1;
+  margin: 14px 0 0;
+}
+
+.dlc-guest-heading {
+  color: #fde68a;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.15rem;
+}
+
+.dlc-guest-note {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dlc-campaign-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dlc-campaign-stories p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.dlc-campaign-stories button {
+  min-height: 44px;
+}
+
+.dlc-studio-model {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+}
+
+.dlc-studio-model[hidden] {
+  display: none;
+}
+
+#studio-preview-img.dlc-studio-hidden {
+  visibility: hidden;
+}
+
+/* Une illustration opaque cacherait le décor : elle s’y accroche comme un tirage. */
+.studio-preview-frame[data-ambience^="dlc-"] #studio-preview-img {
+  display: block;
+  width: 74% !important;
+  height: auto;
+  margin: 8% auto;
+}
+
+/* Téléphone : sous le titre, et non par-dessus. */
+@media (max-width: 760px) {
+  .vn-expression-portrait[data-cover="guest"] {
+    top: 142px;
+  }
+}

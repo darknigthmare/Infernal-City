@@ -9472,7 +9472,7 @@ class GameEngine {
     });
 
     const flags = Array.isArray(savedProgress.flags)
-      ? [...new Set(savedProgress.flags.filter(flag => completionFlags.has(flag)))].slice(0, 256)
+      ? [...new Set(savedProgress.flags.filter(flag => completionFlags.has(flag)))].slice(0, 512)
       : [];
     const chapterResults = {};
     if (savedProgress.chapterResults && typeof savedProgress.chapterResults === 'object') {
