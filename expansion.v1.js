@@ -623,7 +623,7 @@
       passive: {
         id: 'lunar_forecast',
         name: 'Prévision Lunaire',
-        description: 'Révèle la composition de la prochaine vague et augmente la portée des défenses contre les ennemis ralentis.',
+        description: 'Augmente de 14 % la portée des défenses contre les ennemis ralentis.',
         modifiers: { revealWavesAhead: 1, rangeVsSlowedMultiplier: 1.14 }
       },
       active: {
@@ -683,7 +683,7 @@
       active: {
         id: 'blood_pact',
         name: 'Pacte de Sang',
-        description: 'Sacrifie une part des points de vie d’une défense pour décupler ses tirs et lui donner du vol de vie.',
+        description: 'Sacrifie une part des points de vie d’une défense pour renforcer ses tirs et lui donner du vol de vie.',
         cooldownMs: 13000,
         targeting: 'defense',
         effect: { defenseHpCostPercent: 0.22, damageMultiplier: 1.75, fireRateMultiplier: 0.65, lifesteal: 0.18, durationMs: 7500 }
@@ -711,7 +711,7 @@
       {
         id: 'vulcan_suppressor',
         name: 'Doctrine Suppressive',
-        description: 'Des rafales larges marquent et ralentissent les unités légères au prix de dégâts directs.',
+        description: 'Des rafales larges ralentissent les cibles touchées au prix de dégâts directs.',
         modifiers: { damageMultiplier: 0.9, fireRateMultiplier: 0.82, rangeMultiplier: 1.2, slowMultiplier: 0.78 },
         traits: ['suppression_mark', 'light_enemy_slow', 'priority_runner']
       }
@@ -743,7 +743,7 @@
       {
         id: 'railgun_hunter',
         name: 'Pylône Chasseur',
-        description: 'Verrouille les unités aériennes ou d’artillerie et accélère après chaque élimination.',
+        description: 'Verrouille les unités aériennes ou d’artillerie, tire plus vite et frappe plus fort élites et Trônes.',
         modifiers: { damageMultiplier: 1.22, fireRateMultiplier: 0.9, rangeMultiplier: 1.18, eliteDamageMultiplier: 1.25 },
         traits: ['priority_flying', 'priority_artillery', 'kill_haste']
       }

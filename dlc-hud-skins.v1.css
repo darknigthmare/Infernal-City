@@ -1,0 +1,208 @@
+/* Habillages d’interface des six DLC — GAME_BIBLE §17.
+   ambiance-runtime.v1.js pose data-dlc-skin sur <body> pendant la campagne du pack, et sur les aperçus du QG.
+   Les modes de contraste renforcé et monochrome restent prioritaires : ils ignorent l’habillage. */
+
+/* Marbre veiné, filets d’or et rosace d’astrolabe. */
+[data-dlc-skin="dlc_astral_cathedral"] {
+  --skin-panel: linear-gradient(180deg, rgba(49, 46, 129, 0.95), rgba(24, 21, 62, 0.97));
+  --skin-solid: #1e1b4b;
+  --skin-line: #f59e0b;
+  --skin-accent: #fcd34d;
+  --skin-second: #7dd3fc;
+  --skin-button: linear-gradient(180deg, #fef3c7, #f59e0b);
+  --skin-button-ink: #1e1b4b;
+  --skin-radius: 4px;
+  --skin-frame: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cg transform=%22rotate(0 45 45)%22%3E%3Cpath d=%22M30 4H60V13H30Z%22 fill=%22%23f1f5f9%22/%3E%3Cpath d=%22M31 12L38 7L44 10L52 5L59 8%22 fill=%22none%22 stroke=%22%23a8b3c4%22 stroke-width=%221%22/%3E%3Cpath d=%22M30 3H60M30 14H60%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-width=%222%22/%3E%3Cpath d=%22M45 4L49 8.5L45 13L41 8.5Z%22 fill=%22%23f59e0b%22/%3E%3Cpath d=%22M4 30V4H30V13H13V30Z%22 fill=%22%23f1f5f9%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%2212%22 fill=%22%231e1b4b%22 stroke=%22%23f59e0b%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M24.0 14.0L17.7 15.5L21.1 21.1L15.5 17.7L14.0 24.0L12.5 17.7L6.9 21.1L10.3 15.5L4.0 14.0L10.3 12.5L6.9 6.9L12.5 10.3L14.0 4.0L15.5 10.3L21.1 6.9L17.7 12.5Z%22 fill=%22%23fcd34d%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%222.6%22 fill=%22%2338bdf8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(90 45 45)%22%3E%3Cpath d=%22M30 4H60V13H30Z%22 fill=%22%23f1f5f9%22/%3E%3Cpath d=%22M31 12L38 7L44 10L52 5L59 8%22 fill=%22none%22 stroke=%22%23a8b3c4%22 stroke-width=%221%22/%3E%3Cpath d=%22M30 3H60M30 14H60%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-width=%222%22/%3E%3Cpath d=%22M45 4L49 8.5L45 13L41 8.5Z%22 fill=%22%23f59e0b%22/%3E%3Cpath d=%22M4 30V4H30V13H13V30Z%22 fill=%22%23f1f5f9%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%2212%22 fill=%22%231e1b4b%22 stroke=%22%23f59e0b%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M24.0 14.0L17.7 15.5L21.1 21.1L15.5 17.7L14.0 24.0L12.5 17.7L6.9 21.1L10.3 15.5L4.0 14.0L10.3 12.5L6.9 6.9L12.5 10.3L14.0 4.0L15.5 10.3L21.1 6.9L17.7 12.5Z%22 fill=%22%23fcd34d%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%222.6%22 fill=%22%2338bdf8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(180 45 45)%22%3E%3Cpath d=%22M30 4H60V13H30Z%22 fill=%22%23f1f5f9%22/%3E%3Cpath d=%22M31 12L38 7L44 10L52 5L59 8%22 fill=%22none%22 stroke=%22%23a8b3c4%22 stroke-width=%221%22/%3E%3Cpath d=%22M30 3H60M30 14H60%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-width=%222%22/%3E%3Cpath d=%22M45 4L49 8.5L45 13L41 8.5Z%22 fill=%22%23f59e0b%22/%3E%3Cpath d=%22M4 30V4H30V13H13V30Z%22 fill=%22%23f1f5f9%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%2212%22 fill=%22%231e1b4b%22 stroke=%22%23f59e0b%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M24.0 14.0L17.7 15.5L21.1 21.1L15.5 17.7L14.0 24.0L12.5 17.7L6.9 21.1L10.3 15.5L4.0 14.0L10.3 12.5L6.9 6.9L12.5 10.3L14.0 4.0L15.5 10.3L21.1 6.9L17.7 12.5Z%22 fill=%22%23fcd34d%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%222.6%22 fill=%22%2338bdf8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(270 45 45)%22%3E%3Cpath d=%22M30 4H60V13H30Z%22 fill=%22%23f1f5f9%22/%3E%3Cpath d=%22M31 12L38 7L44 10L52 5L59 8%22 fill=%22none%22 stroke=%22%23a8b3c4%22 stroke-width=%221%22/%3E%3Cpath d=%22M30 3H60M30 14H60%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-width=%222%22/%3E%3Cpath d=%22M45 4L49 8.5L45 13L41 8.5Z%22 fill=%22%23f59e0b%22/%3E%3Cpath d=%22M4 30V4H30V13H13V30Z%22 fill=%22%23f1f5f9%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%2212%22 fill=%22%231e1b4b%22 stroke=%22%23f59e0b%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M24.0 14.0L17.7 15.5L21.1 21.1L15.5 17.7L14.0 24.0L12.5 17.7L6.9 21.1L10.3 15.5L4.0 14.0L10.3 12.5L6.9 6.9L12.5 10.3L14.0 4.0L15.5 10.3L21.1 6.9L17.7 12.5Z%22 fill=%22%23fcd34d%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%222.6%22 fill=%22%2338bdf8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Houle turquoise, bulles et corail. */
+[data-dlc-skin="dlc_bioluminescent_abyss"] {
+  --skin-panel: linear-gradient(180deg, rgba(4, 47, 46, 0.95), rgba(9, 21, 38, 0.97));
+  --skin-solid: #071f28;
+  --skin-line: #2dd4bf;
+  --skin-accent: #5eead4;
+  --skin-second: #d8b4fe;
+  --skin-button: linear-gradient(180deg, #99f6e4, #2dd4bf);
+  --skin-button-ink: #062426;
+  --skin-radius: 22px;
+  --skin-frame: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cg transform=%22rotate(0 45 45)%22%3E%3Cpath d=%22M30 9Q37.5 1 45 9T60 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M30 15Q37.5 9 45 15T60 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2237.5%22 cy=%2213%22 r=%221.6%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M4 30Q4 4 30 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M12 30Q12 13 30 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224.5%22 fill=%22%23fb7185%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2216%22 cy=%224.5%22 r=%222.4%22 fill=%22%23fda4af%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%224%22 cy=%2217%22 r=%222%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(90 45 45)%22%3E%3Cpath d=%22M30 9Q37.5 1 45 9T60 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M30 15Q37.5 9 45 15T60 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2237.5%22 cy=%2213%22 r=%221.6%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M4 30Q4 4 30 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M12 30Q12 13 30 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224.5%22 fill=%22%23fb7185%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2216%22 cy=%224.5%22 r=%222.4%22 fill=%22%23fda4af%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%224%22 cy=%2217%22 r=%222%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(180 45 45)%22%3E%3Cpath d=%22M30 9Q37.5 1 45 9T60 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M30 15Q37.5 9 45 15T60 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2237.5%22 cy=%2213%22 r=%221.6%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M4 30Q4 4 30 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M12 30Q12 13 30 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224.5%22 fill=%22%23fb7185%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2216%22 cy=%224.5%22 r=%222.4%22 fill=%22%23fda4af%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%224%22 cy=%2217%22 r=%222%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(270 45 45)%22%3E%3Cpath d=%22M30 9Q37.5 1 45 9T60 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M30 15Q37.5 9 45 15T60 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2237.5%22 cy=%2213%22 r=%221.6%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M4 30Q4 4 30 9%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M12 30Q12 13 30 15%22 fill=%22none%22 stroke=%22%23a855f7%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224.5%22 fill=%22%23fb7185%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2216%22 cy=%224.5%22 r=%222.4%22 fill=%22%23fda4af%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%224%22 cy=%2217%22 r=%222%22 fill=%22%2399f6e4%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Fer forgé en coup de fouet, feuilles et roses de ronce. */
+[data-dlc-skin="dlc_art_nouveau_garden"] {
+  --skin-panel: linear-gradient(180deg, rgba(6, 60, 45, 0.96), rgba(4, 28, 22, 0.97));
+  --skin-solid: #06281f;
+  --skin-line: #34d399;
+  --skin-accent: #6ee7b7;
+  --skin-second: #fda4af;
+  --skin-button: linear-gradient(180deg, #a7f3d0, #34d399);
+  --skin-button-ink: #04281c;
+  --skin-radius: 26px 6px;
+  --skin-frame: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cg transform=%22rotate(0 45 45)%22%3E%3Cpath d=%22M30 7C38 1 52 13 60 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M44 7C46 1 53 1 55 3C52 8 48 9 44 7Z%22 fill=%22%2334d399%22/%3E%3Cpath d=%22M41 8C39 14 34 15 32 13C34 9 37 7 41 8Z%22 fill=%22%2310b981%22/%3E%3Cpath d=%22M7 30C1 16 16 1 30 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M14 30C9 18 20 9 24 16C26 21 18 23 18 18%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225.5%22 fill=%22%23e11d48%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%222.2%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(90 45 45)%22%3E%3Cpath d=%22M30 7C38 1 52 13 60 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M44 7C46 1 53 1 55 3C52 8 48 9 44 7Z%22 fill=%22%2334d399%22/%3E%3Cpath d=%22M41 8C39 14 34 15 32 13C34 9 37 7 41 8Z%22 fill=%22%2310b981%22/%3E%3Cpath d=%22M7 30C1 16 16 1 30 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M14 30C9 18 20 9 24 16C26 21 18 23 18 18%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225.5%22 fill=%22%23e11d48%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%222.2%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(180 45 45)%22%3E%3Cpath d=%22M30 7C38 1 52 13 60 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M44 7C46 1 53 1 55 3C52 8 48 9 44 7Z%22 fill=%22%2334d399%22/%3E%3Cpath d=%22M41 8C39 14 34 15 32 13C34 9 37 7 41 8Z%22 fill=%22%2310b981%22/%3E%3Cpath d=%22M7 30C1 16 16 1 30 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M14 30C9 18 20 9 24 16C26 21 18 23 18 18%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225.5%22 fill=%22%23e11d48%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%222.2%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(270 45 45)%22%3E%3Cpath d=%22M30 7C38 1 52 13 60 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M44 7C46 1 53 1 55 3C52 8 48 9 44 7Z%22 fill=%22%2334d399%22/%3E%3Cpath d=%22M41 8C39 14 34 15 32 13C34 9 37 7 41 8Z%22 fill=%22%2310b981%22/%3E%3Cpath d=%22M7 30C1 16 16 1 30 7%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M14 30C9 18 20 9 24 16C26 21 18 23 18 18%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225.5%22 fill=%22%23e11d48%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%222.2%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Frise néo-perse, étoiles à huit branches et lapis. */
+[data-dlc-skin="dlc_glass_desert"] {
+  --skin-panel: linear-gradient(180deg, rgba(41, 30, 24, 0.96), rgba(15, 18, 32, 0.97));
+  --skin-solid: #1c1917;
+  --skin-line: #ea580c;
+  --skin-accent: #fde68a;
+  --skin-second: #93c5fd;
+  --skin-button: linear-gradient(180deg, #fde68a, #fb923c);
+  --skin-button-ink: #27150a;
+  --skin-radius: 2px;
+  --skin-frame: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cg transform=%22rotate(0 45 45)%22%3E%3Cpath d=%22M30 3H60V14H30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M30 14L37.5 4L45 14L52.5 4L60 14Z%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 2.5H60M30 15H60%22 fill=%22none%22 stroke=%22%23ea580c%22 stroke-width=%222%22/%3E%3Cpath d=%22M3 30V3H30V14H14V30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M28.0 14.0L23.1 17.8L23.9 23.9L17.8 23.1L14.0 28.0L10.2 23.1L4.1 23.9L4.9 17.8L0.0 14.0L4.9 10.2L4.1 4.1L10.2 4.9L14.0 0.0L17.8 4.9L23.9 4.1L23.1 10.2Z%22 fill=%22%23ea580c%22/%3E%3Cpath d=%22M24.0 14.0L19.5 16.3L21.1 21.1L16.3 19.5L14.0 24.0L11.7 19.5L6.9 21.1L8.5 16.3L4.0 14.0L8.5 11.7L6.9 6.9L11.7 8.5L14.0 4.0L16.3 8.5L21.1 6.9L19.5 11.7Z%22 fill=%22%23fde68a%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22 fill=%22%231d4ed8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(90 45 45)%22%3E%3Cpath d=%22M30 3H60V14H30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M30 14L37.5 4L45 14L52.5 4L60 14Z%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 2.5H60M30 15H60%22 fill=%22none%22 stroke=%22%23ea580c%22 stroke-width=%222%22/%3E%3Cpath d=%22M3 30V3H30V14H14V30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M28.0 14.0L23.1 17.8L23.9 23.9L17.8 23.1L14.0 28.0L10.2 23.1L4.1 23.9L4.9 17.8L0.0 14.0L4.9 10.2L4.1 4.1L10.2 4.9L14.0 0.0L17.8 4.9L23.9 4.1L23.1 10.2Z%22 fill=%22%23ea580c%22/%3E%3Cpath d=%22M24.0 14.0L19.5 16.3L21.1 21.1L16.3 19.5L14.0 24.0L11.7 19.5L6.9 21.1L8.5 16.3L4.0 14.0L8.5 11.7L6.9 6.9L11.7 8.5L14.0 4.0L16.3 8.5L21.1 6.9L19.5 11.7Z%22 fill=%22%23fde68a%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22 fill=%22%231d4ed8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(180 45 45)%22%3E%3Cpath d=%22M30 3H60V14H30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M30 14L37.5 4L45 14L52.5 4L60 14Z%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 2.5H60M30 15H60%22 fill=%22none%22 stroke=%22%23ea580c%22 stroke-width=%222%22/%3E%3Cpath d=%22M3 30V3H30V14H14V30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M28.0 14.0L23.1 17.8L23.9 23.9L17.8 23.1L14.0 28.0L10.2 23.1L4.1 23.9L4.9 17.8L0.0 14.0L4.9 10.2L4.1 4.1L10.2 4.9L14.0 0.0L17.8 4.9L23.9 4.1L23.1 10.2Z%22 fill=%22%23ea580c%22/%3E%3Cpath d=%22M24.0 14.0L19.5 16.3L21.1 21.1L16.3 19.5L14.0 24.0L11.7 19.5L6.9 21.1L8.5 16.3L4.0 14.0L8.5 11.7L6.9 6.9L11.7 8.5L14.0 4.0L16.3 8.5L21.1 6.9L19.5 11.7Z%22 fill=%22%23fde68a%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22 fill=%22%231d4ed8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(270 45 45)%22%3E%3Cpath d=%22M30 3H60V14H30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M30 14L37.5 4L45 14L52.5 4L60 14Z%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 2.5H60M30 15H60%22 fill=%22none%22 stroke=%22%23ea580c%22 stroke-width=%222%22/%3E%3Cpath d=%22M3 30V3H30V14H14V30Z%22 fill=%22%231d4ed8%22/%3E%3Cpath d=%22M28.0 14.0L23.1 17.8L23.9 23.9L17.8 23.1L14.0 28.0L10.2 23.1L4.1 23.9L4.9 17.8L0.0 14.0L4.9 10.2L4.1 4.1L10.2 4.9L14.0 0.0L17.8 4.9L23.9 4.1L23.1 10.2Z%22 fill=%22%23ea580c%22/%3E%3Cpath d=%22M24.0 14.0L19.5 16.3L21.1 21.1L16.3 19.5L14.0 24.0L11.7 19.5L6.9 21.1L8.5 16.3L4.0 14.0L8.5 11.7L6.9 6.9L11.7 8.5L14.0 4.0L16.3 8.5L21.1 6.9L19.5 11.7Z%22 fill=%22%23fde68a%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22 fill=%22%231d4ed8%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Blocs de béton glacé, joints francs et liseré d’aurore. */
+[data-dlc-skin="dlc_cryo_brutalist"] {
+  --skin-panel: linear-gradient(180deg, rgba(30, 41, 59, 0.97), rgba(15, 23, 42, 0.98));
+  --skin-solid: #172033;
+  --skin-line: #94a3b8;
+  --skin-accent: #86efac;
+  --skin-second: #f0abfc;
+  --skin-button: #e0f2fe;
+  --skin-button-ink: #0f172a;
+  --skin-radius: 0;
+  --skin-frame: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cg transform=%22rotate(0 45 45)%22%3E%3Cpath d=%22M30 1H60V11H30Z%22 fill=%22%2364748b%22/%3E%3Cpath d=%22M30 1H60V4H30Z%22 fill=%22%2394a3b8%22/%3E%3Cpath d=%22M45 1V11%22 fill=%22none%22 stroke=%22%231e293b%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M30 13.5H45%22 fill=%22none%22 stroke=%22%234ade80%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M45 13.5H60%22 fill=%22none%22 stroke=%22%23e879f9%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M1 30V1H30V20H20V30Z%22 fill=%22%23475569%22/%3E%3Cpath d=%22M1 1H30V5H5V30H1Z%22 fill=%22%23cbd5e1%22/%3E%3Cpath d=%22M9 9H18V18H9Z%22 fill=%22%23e0f2fe%22/%3E%3C/g%3E%3Cg transform=%22rotate(90 45 45)%22%3E%3Cpath d=%22M30 1H60V11H30Z%22 fill=%22%2364748b%22/%3E%3Cpath d=%22M30 1H60V4H30Z%22 fill=%22%2394a3b8%22/%3E%3Cpath d=%22M45 1V11%22 fill=%22none%22 stroke=%22%231e293b%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M30 13.5H45%22 fill=%22none%22 stroke=%22%234ade80%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M45 13.5H60%22 fill=%22none%22 stroke=%22%23e879f9%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M1 30V1H30V20H20V30Z%22 fill=%22%23475569%22/%3E%3Cpath d=%22M1 1H30V5H5V30H1Z%22 fill=%22%23cbd5e1%22/%3E%3Cpath d=%22M9 9H18V18H9Z%22 fill=%22%23e0f2fe%22/%3E%3C/g%3E%3Cg transform=%22rotate(180 45 45)%22%3E%3Cpath d=%22M30 1H60V11H30Z%22 fill=%22%2364748b%22/%3E%3Cpath d=%22M30 1H60V4H30Z%22 fill=%22%2394a3b8%22/%3E%3Cpath d=%22M45 1V11%22 fill=%22none%22 stroke=%22%231e293b%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M30 13.5H45%22 fill=%22none%22 stroke=%22%234ade80%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M45 13.5H60%22 fill=%22none%22 stroke=%22%23e879f9%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M1 30V1H30V20H20V30Z%22 fill=%22%23475569%22/%3E%3Cpath d=%22M1 1H30V5H5V30H1Z%22 fill=%22%23cbd5e1%22/%3E%3Cpath d=%22M9 9H18V18H9Z%22 fill=%22%23e0f2fe%22/%3E%3C/g%3E%3Cg transform=%22rotate(270 45 45)%22%3E%3Cpath d=%22M30 1H60V11H30Z%22 fill=%22%2364748b%22/%3E%3Cpath d=%22M30 1H60V4H30Z%22 fill=%22%2394a3b8%22/%3E%3Cpath d=%22M45 1V11%22 fill=%22none%22 stroke=%22%231e293b%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M30 13.5H45%22 fill=%22none%22 stroke=%22%234ade80%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M45 13.5H60%22 fill=%22none%22 stroke=%22%23e879f9%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M1 30V1H30V20H20V30Z%22 fill=%22%23475569%22/%3E%3Cpath d=%22M1 1H30V5H5V30H1Z%22 fill=%22%23cbd5e1%22/%3E%3Cpath d=%22M9 9H18V18H9Z%22 fill=%22%23e0f2fe%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tôle de cuivre rivetée, engrenages de laiton et velours. */
+[data-dlc-skin="dlc_brass_palace"] {
+  --skin-panel: linear-gradient(180deg, rgba(76, 18, 40, 0.96), rgba(30, 13, 22, 0.97));
+  --skin-solid: #2c111d;
+  --skin-line: #d97706;
+  --skin-accent: #fbbf24;
+  --skin-second: #fdba74;
+  --skin-button: linear-gradient(180deg, #fde68a, #d97706);
+  --skin-button-ink: #27121b;
+  --skin-radius: 10px;
+  --skin-frame: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cg transform=%22rotate(0 45 45)%22%3E%3Cpath d=%22M30 3H60V13H30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M30 3.5H60%22 fill=%22none%22 stroke=%22%23fbbf24%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M30 12.6H60%22 fill=%22none%22 stroke=%22%235b2c06%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2237.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2252.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M3 30V3H30V13H13V30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M28.0 14.0L23.9 17.2L25.3 22.2L20.1 22.4L18.3 27.3L14.0 24.4L9.7 27.3L7.9 22.4L2.7 22.2L4.1 17.2L0.0 14.0L4.1 10.8L2.7 5.8L7.9 5.6L9.7 0.7L14.0 3.6L18.3 0.7L20.1 5.6L25.3 5.8L23.9 10.8Z%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%228.5%22 fill=%22%23881337%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223.4%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(90 45 45)%22%3E%3Cpath d=%22M30 3H60V13H30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M30 3.5H60%22 fill=%22none%22 stroke=%22%23fbbf24%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M30 12.6H60%22 fill=%22none%22 stroke=%22%235b2c06%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2237.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2252.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M3 30V3H30V13H13V30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M28.0 14.0L23.9 17.2L25.3 22.2L20.1 22.4L18.3 27.3L14.0 24.4L9.7 27.3L7.9 22.4L2.7 22.2L4.1 17.2L0.0 14.0L4.1 10.8L2.7 5.8L7.9 5.6L9.7 0.7L14.0 3.6L18.3 0.7L20.1 5.6L25.3 5.8L23.9 10.8Z%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%228.5%22 fill=%22%23881337%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223.4%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(180 45 45)%22%3E%3Cpath d=%22M30 3H60V13H30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M30 3.5H60%22 fill=%22none%22 stroke=%22%23fbbf24%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M30 12.6H60%22 fill=%22none%22 stroke=%22%235b2c06%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2237.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2252.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M3 30V3H30V13H13V30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M28.0 14.0L23.9 17.2L25.3 22.2L20.1 22.4L18.3 27.3L14.0 24.4L9.7 27.3L7.9 22.4L2.7 22.2L4.1 17.2L0.0 14.0L4.1 10.8L2.7 5.8L7.9 5.6L9.7 0.7L14.0 3.6L18.3 0.7L20.1 5.6L25.3 5.8L23.9 10.8Z%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%228.5%22 fill=%22%23881337%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223.4%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3Cg transform=%22rotate(270 45 45)%22%3E%3Cpath d=%22M30 3H60V13H30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M30 3.5H60%22 fill=%22none%22 stroke=%22%23fbbf24%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M30 12.6H60%22 fill=%22none%22 stroke=%22%235b2c06%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2237.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2252.5%22 cy=%228%22 r=%222%22 fill=%22%23fde68a%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Cpath d=%22M3 30V3H30V13H13V30Z%22 fill=%22%23b45309%22/%3E%3Cpath d=%22M28.0 14.0L23.9 17.2L25.3 22.2L20.1 22.4L18.3 27.3L14.0 24.4L9.7 27.3L7.9 22.4L2.7 22.2L4.1 17.2L0.0 14.0L4.1 10.8L2.7 5.8L7.9 5.6L9.7 0.7L14.0 3.6L18.3 0.7L20.1 5.6L25.3 5.8L23.9 10.8Z%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%228.5%22 fill=%22%23881337%22 stroke=%22none%22 stroke-width=%220%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%223.4%22 fill=%22%23fbbf24%22 stroke=%22none%22 stroke-width=%220%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body[data-dlc-skin]:not(.contrast-high, .contrast-mono, [data-contrast="high"], [data-contrast="mono"]) {
+  --color-cyan: var(--skin-accent);
+  --color-cyan-glow: transparent;
+  --color-primary: var(--skin-accent);
+  --color-primary-glow: transparent;
+  --bg-panel: var(--skin-solid);
+  --bg-card: var(--skin-solid);
+  --border-cyan: var(--skin-line);
+  --border-neon: var(--skin-line);
+  --text-muted: #cbd5e1;
+
+  /* Les alertes (bannière, barre de boss, radio du QG) gardent leur couleur de gravité. */
+  :is(#hud-header, #hud-deck, #hud-build-bar, #mission-status-panel, .modal-box) {
+    border-color: var(--skin-line);
+    border-radius: var(--skin-radius);
+    background: var(--skin-panel);
+  }
+
+  :is(.boss-hud-bar, .tactical-banner, .comms-transmission) {
+    background: var(--skin-panel);
+  }
+
+  /* Cadre peint par-dessus les consoles : leurs dimensions ne bougent pas. */
+  :is(#hud-header, #hud-deck)::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 15px solid transparent;
+    border-image: var(--skin-frame) 30 / 15px / 0 round;
+    pointer-events: none;
+  }
+
+  .modal-box {
+    border: 16px solid transparent;
+    border-image: var(--skin-frame) 30 / 16px / 0 round;
+    background-clip: padding-box;
+  }
+
+  :is(.btn-primary, .btn-primary-hq) {
+    background: var(--skin-button);
+    color: var(--skin-button-ink);
+    text-shadow: none;
+  }
+
+  .btn-secondary {
+    border-color: var(--skin-line);
+    background: rgba(2, 6, 15, 0.55);
+  }
+
+  #radio-station-select {
+    border-color: var(--skin-line);
+    background: rgba(2, 6, 15, 0.7);
+    color: var(--skin-accent);
+  }
+
+  .modal-title,
+  .hud-brand strong,
+  .comms-callsign {
+    color: var(--skin-accent) !important;
+  }
+
+  .modal-subtitle,
+  .section-eyebrow {
+    color: var(--skin-second);
+  }
+}
+
+/* Aperçu dans l’écran des extensions. */
+.dlc-skin-preview {
+  margin: auto 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.dlc-skin-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  padding: 4px 8px;
+  border: 14px solid transparent;
+  border-image: var(--skin-frame) 30 / 14px / 0 round;
+  background: var(--skin-panel) padding-box;
+}
+
+.dlc-skin-sample span {
+  display: grid;
+  gap: 2px;
+}
+
+.dlc-skin-sample small {
+  color: var(--skin-second);
+  font-size: 0.72rem;
+}
+
+.dlc-skin-sample b {
+  color: var(--skin-accent);
+  font: 800 1.1rem/1 var(--font-tech);
+}
+
+.dlc-skin-sample i {
+  width: 74px;
+  height: 8px;
+  border: 1px solid var(--skin-line);
+  background: linear-gradient(90deg, var(--skin-accent) 72%, transparent 72%);
+}
+
+.dlc-skin-sample em {
+  padding: 8px 10px;
+  border-radius: min(var(--skin-radius), 8px);
+  background: var(--skin-button);
+  color: var(--skin-button-ink);
+  font: 800 0.76rem/1.1 var(--font-tech);
+  text-align: center;
+}
+
+.dlc-skin-preview figcaption {
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.dlc-card:not(:has(.dlc-campaign)) .dlc-skin-preview figcaption::after {
+  content: ' Campagne pas encore jouable.';
+}

@@ -2,7 +2,7 @@
 
 // Review whitelist: --qa review.json, where review.json contains
 // { approved: [{ key, sha256 }], rejected: [key, ...] }.
-// Optional --scales scales.json contains { assets: [{ key, sha256, drawScale }] }.
+// Optional --scales scales.json contains { assets: [{ key, sha256, drawScale, drawAnchor? }] }.
 // Scale measurements never approve artwork, and apply only to their exact hash.
 // No image bytes are transformed. Presence never implies visual approval.
 const fs = require('node:fs');
@@ -26,6 +26,10 @@ for (const entry of scaleReview.assets || []) {
   if (!entry || typeof entry.key !== 'string' || !/^[a-f0-9]{64}$/.test(entry.sha256 || '')
     || !Number.isFinite(entry.drawScale) || entry.drawScale < 0.5 || entry.drawScale > 2.5) {
     throw new Error('Every scale measurement requires a key, exact SHA-256 and finite drawScale between 0.5 and 2.5.');
+  }
+  if (entry.drawAnchor !== undefined && !(Array.isArray(entry.drawAnchor) && entry.drawAnchor.length === 4
+    && entry.drawAnchor.every(value => Number.isFinite(value) && Math.abs(value) < 0.5))) {
+    throw new Error(`drawAnchor requires four finite cell fractions below 0.5: ${entry.key}`);
   }
   if (measuredScales.has(entry.key)) throw new Error(`Duplicate scale measurement: ${entry.key}`);
   measuredScales.set(entry.key, entry);
@@ -87,13 +91,15 @@ for (const [key, spec] of Object.entries(registry.assets)) {
   const drawScale = !spec.preparedOnly && (!spec.usage || spec.usage === 'combat')
     && Number.isFinite(requestedScale) && requestedScale >= 0.5 && requestedScale <= 2.5
     ? requestedScale : 1;
+  const drawAnchor = measured ? measured.drawAnchor
+    : (prior[key]?.sha256 === sha256 && prior[key]?.drawScaleSha256 === sha256 ? prior[key].drawAnchor : undefined);
   const reviewed = !rejected.has(key) && (reviewedHashes.has(key)
     || (qa.replace !== true && prior[key]?.approved === true && prior[key].sha256 === sha256));
   const entry = { key, src: spec.src, width, height, columns: spec.columns, rows: spec.rows,
     states: spec.states, frameCount: spec.columns * spec.rows, bytes: bytes.length, sha256,
     sequenceFrames: spec.sequenceFrames || null, fps: spec.fps, preparedOnly: spec.preparedOnly === true,
     usage: spec.usage || 'combat',
-    drawScale, drawScaleSha256: sha256,
+    drawScale, drawScaleSha256: sha256, ...(drawAnchor ? { drawAnchor } : {}),
     approved: reviewed, source: 'built-in image_gen', nativeBytesPreserved: true };
   present.push(entry);
   if (reviewed) approved[key] = entry;
