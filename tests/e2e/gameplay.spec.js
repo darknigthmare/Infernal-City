@@ -566,6 +566,33 @@ test('DLC Abysses : lancer la campagne, poser la Tour Sonar, puis fermer un sas 
   await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.dlcRun.locks[1].closed)).toBeGreaterThan(0);
 });
 
+test('DLC Jardin, Désert, Arctique et Palais : chaque campagne se lance et ses deux cartes tournent', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await beginCampaign(page);
+  for (const id of ['ashen_garden', 'glass_desert', 'cryo_bastion', 'brass_palace']) {
+    await page.locator('#btn-open-hq').click();
+    const panel = page.locator(`[data-dlc-campaign="${id}"]`);
+    if (!await panel.isVisible()) await page.locator('#btn-dlc-hub-toggle').click();
+    await panel.getByRole('button', { name: /^LANCER LA CAMPAGNE/u }).click();
+    await page.locator('#btn-cinematic-continue').click();
+    await page.locator('#btn-launch-wave').click();
+    const first = await page.evaluate(() => window.__INFERNAL_CITY_GAME__.worldLayout.id);
+    const state = await page.evaluate(async () => {
+      const game = window.__INFERNAL_CITY_GAME__;
+      game.restoreRunCheckpoint({ ...game.createRunCheckpoint(), nextWave: 10, completedWave: 9 });
+      game.isPaused = false;
+      game.launchPreparedWave();
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      return { campaign: game.activeCampaignId, wave: game.wave, layout: game.worldLayout.id, enemies: game.enemies.length, clock: game.runElapsedSeconds };
+    });
+    expect(state).toMatchObject({ campaign: id, wave: 10 });
+    expect(state.layout).not.toBe(first);
+    expect(state.enemies).toBeGreaterThan(0);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('Tutoriel : le panneau reste compact et laisse les commandes accessibles', async ({ page }) => {
   await page.goto('/');
   await page.locator('#btn-enter-adult').click();

@@ -1,9 +1,11 @@
 # Infernal City: Valkyrie Sweeper
 
-## Épilogue, Abysses, Opérations et cohérence — 23 décembre 2026
+## Épilogue, six DLC, Opérations et cohérence — 23 décembre 2026
 
 - **Épilogue — Le Jugement du Zénith** (`eclipse-pact-runtime.v1.js`) : vagues 31 à 45 après l'Acte III et le ralliement des dix Trônes. Douze unités, trois Générales, L'Architecte Zéro en quatre phases, souveraines postées et légions en renfort (touches R et T).
-- **DLC-02 Abysses Bioluminescents** (`dlc-abyss-runtime.v1.js`), sur un socle commun aux six DLC (`dlc-campaign-core.v1.js`, mode d'emploi en tête de fichier). Équilibrage : `node scripts/simulate-dlc.cjs <campagne> 40`.
+- **Les six DLC sont jouables** : dix vagues, deux cartes à mécanique propre, deux héroïnes, huit ennemis, deux boss, deux tourelles et une arme chacun. Socle commun : `dlc-campaign-core.v1.js` (mode d'emploi en tête de fichier) ; un fichier `dlc-<nom>-runtime.v1.js` par campagne. Équilibrage : `node scripts/simulate-dlc.cjs <campagne> 40`.
+- **Chapitres de DLC** (`vn-dlc.v1.js`, `vn-guests-runtime.v1.js`) : 36 chapitres, 24 tenues (teintes du sprite existant) et 12 ambiances de Studio, gagnés en campagne.
+- **Tour Infinitum** : dès l'étage 21, chaque étage franchi répare les tours et le rempart.
 - **Opérations Mémoires, Journal de Guerre, Apex et Ruée des Trônes** (`memory-ops-runtime.v1.js`, `war-journal-runtime.v1.js`, `horizon-runtime.v1.js`).
 - **Récit** : 18 chapitres d'avant-siège et 20 chapitres Aftermath (`vn-prequel.v1.js`, `vn-aftermath.v1.js`), non explicites et sans effet militaire.
 - **Audio** : musique à couches suivant le combat, onze radios distinctes, voix de synthèse du navigateur sous-titrées (réglables dans les Paramètres).
