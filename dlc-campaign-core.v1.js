@@ -56,7 +56,7 @@
 //                 un étourdissement l’interrompt.
 //   art           pour une unité SANS dessin : { from: 'brute' } emprunte la planche d’une unité de base ou de légion,
 //                 { like: 'enemies/<id>' } celle d’un autre DLC ; tint (couleur), strength (0 à 1),
-//                 mirror (dessin tourné vers la gauche), trim (bas de case à effacer, 0 à 1 ; demande une teinte),
+//                 mirror (dessin tourné vers la gauche), trim ([côtés, bas] de case à effacer, 0 à 1 ; demande une teinte),
 //                 accessory(ctx, enemy, engine) dessine par-dessus, centré, tourné vers la marche,
 //                 10 unités = le rayon de l’ennemi. Sans `art`, la planche `enemies/<id>` est utilisée.
 //   bosses        { [id]: { color, title, size, spriteScale, route, stats, rewards, counterplay, patterns: [3], signatures: [3] } }.
@@ -1290,10 +1290,13 @@
     ctx.fillStyle = data.dlcTint;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.globalAlpha = 1;
-    // Certaines planches débordent sur la case du dessous.
-    for (let row = 0; data.dlcTrim && row < data.rows; row++) {
-      const cell = canvas.height / data.rows;
-      ctx.clearRect(0, (row + 1 - data.dlcTrim) * cell, canvas.width, data.dlcTrim * cell);
+    // Certaines planches débordent sur la case voisine.
+    if (data.dlcTrim) {
+      const [side, bottom] = data.dlcTrim;
+      const width = canvas.width / data.columns;
+      const height = canvas.height / data.rows;
+      for (let column = 0; column <= data.columns; column++) ctx.clearRect((column - side) * width, 0, side * 2 * width, canvas.height);
+      for (let row = 1; row <= data.rows; row++) ctx.clearRect(0, (row - bottom) * height, canvas.width, bottom * height);
     }
     canvas.complete = true;
     tints.set(data.dlcId, canvas);
