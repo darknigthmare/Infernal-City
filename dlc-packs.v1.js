@@ -149,12 +149,16 @@
       ],
       weapon: { id: 'seraphic_ray', name: 'Rayon Séraphique', evolution: 'Chœur de Supernova' },
       enemiesCount: 8,
-      // Individual names authored in GAME_BIBLE §17.1. Combat stats are not yet authored.
+      // Individual names authored in GAME_BIBLE §17.1. borrowsArt : planche de légion teintée, aucune image dédiée.
       enemies: [
         { id: 'astral_cherub_automaton', name: 'Chérubin Automaton' },
         { id: 'astral_censer_bearer', name: 'Porte-Encensoir' },
         { id: 'astral_alabaster_golem', name: 'Golem d’Albâtre' },
-        { id: 'astral_siege_pendulum', name: 'Pendulier de Siège' }
+        { id: 'astral_siege_pendulum', name: 'Pendulier de Siège' },
+        { id: 'astral_glass_penitent', name: 'Pénitent de Vitrail', borrowsArt: true },
+        { id: 'astral_hour_courier', name: 'Coureur des Heures', borrowsArt: true },
+        { id: 'astral_candle_bearer', name: 'Porte-Cierge', borrowsArt: true },
+        { id: 'astral_gilded_gargoyle', name: 'Gargouille Dorée', borrowsArt: true }
       ],
       vnPack: { name: 'Sanctuaire Solaire', chapters: 6, skins: 4, adultConsentContract: true }
     },
@@ -189,7 +193,11 @@
         { id: 'abyss_armored_nautilus', name: 'Nautile Blindé' },
         { id: 'abyss_emp_jellyfish', name: 'Méduse EMP' },
         { id: 'abyss_stealth_ray', name: 'Raie Furtive' },
-        { id: 'abyss_drill_crab', name: 'Crabe Foreur' }
+        { id: 'abyss_drill_crab', name: 'Crabe Foreur' },
+        { id: 'abyss_volt_eel', name: 'Anguille Voltaïque', borrowsArt: true },
+        { id: 'abyss_mine_urchin', name: 'Oursin-Mine', borrowsArt: true },
+        { id: 'abyss_lure_angler', name: 'Baudroie au Leurre', borrowsArt: true },
+        { id: 'abyss_pistol_shrimp', name: 'Crevette-Pistolet', borrowsArt: true }
       ],
       vnPack: { name: 'Observatoire Sous-Marin', chapters: 6, skins: 4, adultConsentContract: true }
     },
@@ -295,6 +303,16 @@
       ],
       weapon: { id: 'cryo_laser', name: 'Faisceau Cryo-Laser', evolution: 'Couronne Boréale' },
       enemiesCount: 8,
+      enemies: [
+        { id: 'arctic_rime_hound', name: 'Molosse de Givre', borrowsArt: true },
+        { id: 'arctic_plow_ram', name: 'Bélier Brise-Glace', borrowsArt: true },
+        { id: 'arctic_frost_drone', name: 'Drone Givreur', borrowsArt: true },
+        { id: 'arctic_thermal_sapper', name: 'Sapeur Thermique', borrowsArt: true },
+        { id: 'arctic_ice_revenant', name: 'Gisant des Glaces', borrowsArt: true },
+        { id: 'arctic_glacier_howitzer', name: 'Obusier Glaciaire', borrowsArt: true },
+        { id: 'arctic_aurora_moth', name: 'Phalène d’Aurore', borrowsArt: true },
+        { id: 'arctic_walking_monolith', name: 'Monolithe Marcheur', borrowsArt: true }
+      ],
       vnPack: { name: 'Chalet Boréal & Sources Chaudes', chapters: 6, skins: 4, adultConsentContract: true }
     },
     {
