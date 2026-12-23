@@ -4,16 +4,17 @@
   const base = global.INFERNAL_CITY_EXPANSION;
   if (!base || global.INFERNAL_CITY_CAMPAIGN_CONTENT) return;
 
+  // Two waves per Throne, in the order of the boss schedule (even waves).
   const waveNames = [
+    'Les Forges de Xyra', 'Le Creuset de Xyra',
+    'La Procession d’Ossuary', 'La Crypte d’Ossuary',
+    'Les Voiles de Nhal’Zara', 'Le Néant de Nhal’Zara',
+    'Les Cendres d’Astarra', 'Le Brasier d’Astarra',
+    'Les Voiles d’Umbrael', 'L’Éclipse d’Umbrael',
+    'Les Miasmes de Pestifera', 'La Cour de Pestifera',
+    'La Marée de Vexara', 'Le Dernier Pavillon de Vexara',
     'Les Griffes de Kali-X', 'Le Duel de Kali-X',
-    'Cendres de Morwen', 'Le Sabbat de Morwen',
-    'Les Forges de Vharra', 'Le Creuset de Vharra',
-    'Procession de Nekrata', 'L’Ossuaire de Nekrata',
-    'Voiles de Seraphyne', 'Le Vide de Seraphyne',
     'La Cour de Malika', 'Le Verdict de Malika',
-    'Les Marionnettes de Mircalla', 'La Maison de Mircalla',
-    'La Chasse de Skadi', 'Le Fimbul de Skadi',
-    'Le Jardin de Lilith', 'L’Éden de Lilith',
     'Les Ombres de Noctis', 'La Nuit de Noctis'
   ];
   const legacyEnemyCycles = [

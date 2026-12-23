@@ -40,7 +40,7 @@
   // Libellé court du HUD, puis règle complète annoncée à l’ouverture de la vague.
   const LABELS = {
     acid_rain: k => [`Acide · armure −${percent(WEATHER.armor * k)}`, `Pluie acide : armures, auras et boucliers ennemis −${percent(WEATHER.armor * k)}`],
-    ion_storm: k => [`Ionique · [Q] +${percent(WEATHER.recharge * k)}`, `Tempête ionique : recharge [Q] +${percent(WEATHER.recharge * k)}, défenses à longue portée −${percent(WEATHER.longRange * k)}`],
+    ion_storm: k => [`Ionique · [E] +${percent(WEATHER.recharge * k)}`, `Tempête ionique : recharge [E] +${percent(WEATHER.recharge * k)}, défenses à longue portée −${percent(WEATHER.longRange * k)}`],
     infernal_fog: k => [`Brume · courtes +${percent(WEATHER.shortDamage * k)}`, `Brume infernale : radar réduit, défenses à courte portée +${percent(WEATHER.shortDamage * k)} de dégâts`]
   };
 

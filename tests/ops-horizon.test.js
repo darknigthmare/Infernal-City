@@ -217,6 +217,59 @@ test('le Journal contient 24 archives de 80 à 140 mots, toutes ouvrables par le
   assert.equal(loaded.saved().warJournal.unlocked.length, 24);
 });
 
+test('chaque tour thermique réelle déclenche ses combos, même en mouvements réduits', () => {
+  const loaded = load();
+  const { engine, TOWER_TYPES } = loaded;
+  const thermal = Object.values(TOWER_TYPES).filter(tower => ['plasma', 'fire', 'drone'].includes(tower.type)).map(tower => tower.id);
+  assert.deepEqual(thermal.sort(), ['flame_trap', 'laser_drone', 'plasma_mortar']);
+  stage(engine);
+  const dealt = (id, status) => {
+    const enemy = { x: 0, y: 0, hp: 1e6, maxHp: 1e6, radius: 9, traits: [], type: 'swarmer', ...status };
+    engine.damageEnemyFromDefense(engine.createPlacedDefense(TOWER_TYPES[id], 300, 300), enemy, 100);
+    return { enemy, amount: 1e6 - enemy.hp };
+  };
+  thermal.forEach(id => {
+    close(dealt(id, { slowTimer: 2 }).amount / dealt(id, {}).amount, 1.35, id);
+    const corroded = dealt('bio_siphon', {}).enemy;
+    const before = corroded.hp;
+    engine.damageEnemyFromDefense(engine.createPlacedDefense(TOWER_TYPES[id], 300, 300), corroded, 100);
+    assert.equal(corroded.lastSynergyId, 'embrasement_toxique', id);
+    assert.ok(corroded.hp < before);
+  });
+  assert.equal(engine.prefersReducedMotion, true);
+  const reacted = dealt('plasma_mortar', { slowTimer: 99 }).enemy;
+  Object.assign(engine, { waveActive: true, waveSpawnQueue: [{ type: 'swarmer', routeIndex: 0, atMs: 1e9 }] });
+  engine.update(1.5);
+  reacted.lastSynergyId = null;
+  engine.damageEnemyFromDefense(engine.createPlacedDefense(TOWER_TYPES.plasma_mortar, 300, 300), reacted, 100);
+  assert.equal(reacted.lastSynergyId, 'choc_thermique', 'le délai entre deux combos s’écoule');
+});
+
+test('les mutateurs lourds et spécialistes touchent les rangs de légion', () => {
+  const { engine, EXPANSION } = load();
+  const spawned = (type, modifiers) => {
+    stage(engine, modifiers && { id: 'essai', name: 'essai', modifiers });
+    return engine.spawnEnemy(type, 0);
+  };
+  ['bioforge_carapace', 'infernal_gehenna_guard', 'brute'].forEach(type => {
+    close(spawned(type, { heavyHpMultiplier: 1.55 }).maxHp / spawned(type).maxHp, 1.55, type);
+    const enemy = spawned(type, { heavyDirectDamageMultiplier: 0.5 });
+    const reference = spawned(type);
+    Object.assign(enemy, { hp: 1e6, shield: 0, legionBaseArmor: 0 });
+    Object.assign(reference, { hp: 1e6, shield: 0, legionBaseArmor: 0 });
+    stage(engine); engine.damageEnemy(reference, 100);
+    stage(engine, { id: 'essai', modifiers: { heavyDirectDamageMultiplier: 0.5 } }); engine.damageEnemy(enemy, 100);
+    close((1e6 - enemy.hp) / (1e6 - reference.hp), 0.5, type);
+  });
+  ['bioforge_broodmother', 'bioforge_carapace', 'air_void_manta'].forEach(type => {
+    close(spawned(type, { specialistHpMultiplier: 1.2 }).maxHp / spawned(type).maxHp, 1.2, type);
+  });
+  close(spawned('bioforge_scarab', { heavyHpMultiplier: 1.55, specialistHpMultiplier: 1.2 }).maxHp, spawned('bioforge_scarab').maxHp, 'les simples troupes restent intactes');
+  stage(engine, { id: 'essai', modifiers: { heavyCountMultiplier: 1.4 } });
+  assert.ok(EXPANSION.enemyDefinitions.bioforge_carapace);
+  assert.equal(engine.getAdjustedWaveGroupCount({ type: 'bioforge_carapace', count: 10 }), 14);
+});
+
 test('les compteurs du Journal suivent les combos et les victimes, pas l’Assaut Inversé', () => {
   const { engine } = load();
   stage(engine);
@@ -253,7 +306,7 @@ test('la météo suit la bible, sauf pendant le défi quotidien', () => {
   const label = { style: {} };
   nodes['hud-weather-txt'] = label;
   engine.updateHUD();
-  assert.match(label.textContent, /\[Q\] \+20\s%/u);
+  assert.match(label.textContent, /\[E\] \+20\s%/u);
   engine.dailyChallenge = { rules: {} };
   close(engine.getWeatherAbilityRecharge(), 1.15, 'défi inchangé');
   engine.dailyChallenge = null;

@@ -115,7 +115,7 @@ test('overdrive selects its row and reduced motion freezes projectiles without a
 
 test('actual elemental reactions retain their damage and cooldown while identifying each animation', () => {
   const cases = [
-    ['choc_thermique', 'flame', { slowTimer: 2 }, 135],
+    ['choc_thermique', 'fire', { slowTimer: 2 }, 135],
     ['tempete_magnetique', 'tesla', { gravityPulledUntil: 4 }, 130],
     ['embrasement_toxique', 'plasma', { bioCorrodedUntil: 4 }, 125]
   ];

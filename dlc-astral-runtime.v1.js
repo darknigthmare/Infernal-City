@@ -1878,7 +1878,7 @@
       const text = el('span');
       text.append(
         el('strong', '', `${hero.name}, ${hero.age} ans`),
-        el('small', '', `[Q] ${hero.ability} : ${pack.heroes[hero.id].abilityDesc}`),
+        el('small', '', `[E] ${hero.ability} : ${pack.heroes[hero.id].abilityDesc}`),
         el('small', '', `${hero.ultimate} : ${pack.heroes[hero.id].ultimateDesc}`)
       );
       option.append(input, text);

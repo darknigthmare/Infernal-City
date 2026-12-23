@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Infernal City: Valkyrie Sweeper</title>
-  <meta name="description" content="Défendez Haven dans un roguelite cyber-gothique réservé aux adultes, avec 20 défenses, des alliances libres et des relations sensuelles consensuelles.">
+  <meta name="description" content="Défendez Haven dans un roguelite cyber-gothique réservé aux adultes, avec plus de 20 défenses, des alliances libres et des relations sensuelles consensuelles.">
   <meta name="theme-color" content="#07090e">
   <meta name="color-scheme" content="dark">
   <meta name="rating" content="adult">
@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="dlc-art.v1.css">
   <link rel="stylesheet" href="gameplay-pro.v1.css">
   <link rel="stylesheet" href="reverse-assault.v1.css">
+  <link rel="stylesheet" href="dlc-hud-skins.v1.css">
   <link rel="stylesheet" href="memory-ops.v1.css">
 </head>
 <body>
@@ -72,9 +73,9 @@
         </div>
 
         <div class="save-warning" id="save-warning" role="alert" hidden>
-          <span id="save-warning-message">La sauvegarde locale est illisible ou indisponible. Exportez un backup si celui-ci est proposé, ou réinitialisez les données d’Infernal City.</span>
+          <span id="save-warning-message">La sauvegarde locale est illisible ou indisponible. Exportez une copie de secours si elle est proposée, ou réinitialisez les données d’Infernal City.</span>
           <div class="save-warning-actions">
-            <button class="btn-secondary" id="btn-backup-save" type="button" hidden>EXPORTER LE BACKUP BRUT</button>
+            <button class="btn-secondary" id="btn-backup-save" type="button" hidden>EXPORTER LA COPIE DE SECOURS</button>
             <button class="btn-secondary" id="btn-reset-save" type="button">RÉINITIALISER LA SAUVEGARDE</button>
           </div>
         </div>
@@ -153,9 +154,9 @@
         </section>
 
         <ol class="briefing-steps">
-          <li><strong>Observer & construire</strong><span>Faites glisser le terrain ou utilisez WASD pour déplacer la caméra, zoomez avec la molette, le pincement ou les boutons − / CADRER / +, puis touchez brièvement pour construire ou gérer une tour.</span></li>
+          <li><strong>Observer & construire</strong><span>Faites glisser le terrain ou utilisez ZQSD pour déplacer la caméra, zoomez avec la molette, le pincement ou les boutons − / CADRER / +, puis touchez brièvement pour construire ou gérer une tour.</span></li>
           <li><strong>Évoluer</strong><span>Les éliminations donnent de l’XP. Chaque niveau améliore votre arsenal automatique.</span></li>
-          <li><strong>Survivre</strong><span>Bio-Coins = achats du run. Crédits Haven = améliorations permanentes au QG.</span></li>
+          <li><strong>Survivre</strong><span>Bio-Coins = achats de la partie. Crédits Haven = améliorations permanentes au QG.</span></li>
           <li><strong>Déchaîner</strong><span>Remplissez la Frénésie et activez l’Overdrive avec le bouton ou la touche F.</span></li>
         </ol>
 
@@ -344,7 +345,7 @@
       <button class="tactical-control-btn" id="btn-game-speed" type="button" aria-label="Vitesse du jeu : normale" aria-pressed="false">×1</button>
       <button class="tactical-control-btn" id="btn-combat-pause" type="button" aria-label="Mettre le combat en pause" aria-pressed="false">PAUSE</button>
     </div>
-    <p class="sr-only" id="camera-controls-help">Faites glisser le champ de bataille ou utilisez W A S D pour déplacer la caméra. Utilisez la molette de la souris, un pincement à deux doigts, plus, moins, zéro ou les boutons de caméra pour zoomer, dézoomer et cadrer tout le terrain. Un toucher ou clic bref sert à construire et à sélectionner les tours ; utilisez U pour améliorer la défense sous le curseur et X pour revendre la défense sous le curseur.</p>
+    <p class="sr-only" id="camera-controls-help">Faites glisser le champ de bataille ou utilisez Z Q S D (ou W A S D selon le clavier choisi) pour déplacer la caméra. Utilisez la molette de la souris, un pincement à deux doigts, plus, moins, zéro ou les boutons de caméra pour zoomer, dézoomer et cadrer tout le terrain. Un toucher ou clic bref sert à construire et à sélectionner les tours ; utilisez U pour améliorer la défense sous le curseur et X pour revendre la défense sous le curseur.</p>
 
     <div id="short-landscape-notice" class="orientation-notice" role="alert" aria-hidden="true" hidden>
       <span class="orientation-notice-icon" aria-hidden="true">↻</span>
@@ -383,8 +384,8 @@
         <div class="hero-info">
           <span class="hero-name" id="hero-name-txt">Commandante Aria</span>
           <div style="display: flex; gap: 8px;">
-            <button class="hero-skill-btn" id="btn-hero-skill" type="button">
-              [Q] Leurre Bouclier Aegis
+            <button class="hero-skill-btn" id="btn-hero-skill" type="button" title="Touche raccourci : E">
+              [E] Interception Aegis
             </button>
             <button class="btn-overdrive" id="btn-overdrive" type="button" title="Touche raccourci : F">
               OVERDRIVE (F)
@@ -453,7 +454,7 @@
           <button class="hq-card" id="btn-studio-toggle" type="button">
             <div class="hq-card-icon"><img src="assets/icons/hq/studio.png" alt="" decoding="async"></div>
             <h3>Studio Boudoir Néon</h3>
-            <p>Portraits sensuels non nus, dont 20 boudoirs, 60 parenthèses privées et 60 CG Éros Time OpenAI.</p>
+            <p>Portraits sensuels non nus, dont 20 boudoirs, 60 parenthèses privées et 60 CG Éros Time.</p>
           </button>
 
           <button class="hq-card" id="btn-slot-toggle" type="button">
@@ -489,7 +490,7 @@
           <button class="hq-card" id="btn-run-history-toggle" type="button">
             <div class="hq-card-icon" aria-hidden="true"><img src="assets/icons/hq/history.png" alt="" decoding="async"></div>
             <h3>Historique des sorties</h3>
-            <p>Comparez terrains, mutateurs, scores et compositions de vos derniers runs.</p>
+            <p>Comparez terrains, mutateurs, scores et compositions de vos dernières parties.</p>
           </button>
 
           <button class="hq-card" id="btn-settings-toggle" type="button">
@@ -742,7 +743,7 @@
     <div class="modal-overlay" id="boss-recruit-modal">
       <div class="modal-box" style="text-align: center; max-width: 600px;">
         <h2 class="modal-title" style="color: #ec4899;"><img src="assets/icons/ui/harem_crest.png" alt="" width="30" height="30" style="width:30px; height:30px; object-fit:contain; vertical-align:middle; margin-right:8px;" loading="lazy" decoding="async">TRÊVE APRÈS LE DUEL</h2>
-        <p class="modal-subtitle" style="margin-bottom: 15px;">Elle est vaincue, pas soumise. Vous pouvez proposer une alliance entre égales ou la laisser repartir librement.</p>
+        <p class="modal-subtitle" style="margin-bottom: 15px;">Elle est vaincue, pas soumise. Vous pouvez proposer une alliance d’égal à égal ou la laisser repartir librement.</p>
         
         <img id="recruit-boss-img" src="" alt="Boss" style="width: 140px; height: 140px; border-radius: 50%; border: 3px solid #ec4899; object-fit: cover; margin-bottom: 15px;">
         <h3 id="recruit-boss-name" style="color: #fff; margin-bottom: 20px; font-size: 1.4rem;"></h3>
@@ -765,7 +766,7 @@
           <div class="vn-expression-portrait" id="vn-expression-portrait" role="img" aria-label="Expression actuelle de l’héroïne" hidden></div>
 
           <header class="vn-scene-header">
-            <p class="section-eyebrow" id="vn-hero-label">SALON NOCTURNE · VISUAL NOVEL</p>
+            <p class="section-eyebrow" id="vn-hero-label">SALON NOCTURNE · ROMAN VISUEL</p>
             <h2 id="vn-modal-title">Conversations de Haven</h2>
             <p id="vn-chapter-subtitle">Choisissez un chapitre relationnel.</p>
           </header>
@@ -811,7 +812,7 @@
         <div class="run-summary-grid">
           <div><span>Étages</span><strong>100 / 100</strong></div>
           <div><span>Récompense</span><strong id="tower-complete-reward-txt">750 ◆</strong></div>
-          <div><span>Durée du run</span><strong id="tower-complete-time-txt">00:00</strong></div>
+          <div><span>Durée de la partie</span><strong id="tower-complete-time-txt">00:00</strong></div>
           <div><span>Score actuel</span><strong id="tower-complete-score-txt">0</strong></div>
         </div>
         <button class="btn-primary" id="btn-close-tower-complete" type="button">RETOUR À LA CAMPAGNE</button>
@@ -852,10 +853,10 @@
               <div class="upgrade-icon"><img src="assets/icons/towers/aegis_barrier.png" alt="" style="width:36px;height:36px;object-fit:contain;" decoding="async"></div>
               <div class="upgrade-text">
                 <h3>Renforcement de Citadelle</h3>
-                <p>Augmente la santé maximale de la Citadelle de +10 HP, jusqu’au rang 10.</p>
+                <p>Augmente la santé maximale de la Citadelle de +10 PV, jusqu’au rang 10.</p>
               </div>
             </div>
-            <button class="btn-primary" id="buy-hp-btn">50 🪙</button>
+            <button class="btn-primary" id="buy-hp-btn">90 ◆</button>
           </div>
 
           <div class="upgrade-card">
@@ -866,7 +867,7 @@
                 <p>Augmente la vitesse de tir de toutes les tourelles de +2 %, jusqu’au rang 10.</p>
               </div>
             </div>
-            <button class="btn-primary" id="buy-rate-btn">50 🪙</button>
+            <button class="btn-primary" id="buy-rate-btn">110 ◆</button>
           </div>
 
           <div class="upgrade-card">
@@ -877,7 +878,7 @@
                 <p>Augmente de 20 px la portée de collecte des caisses et power-ups, jusqu’au rang 10.</p>
               </div>
             </div>
-            <button class="btn-primary" id="buy-magnet-btn" type="button">75 ◆</button>
+            <button class="btn-primary" id="buy-magnet-btn" type="button">80 ◆</button>
           </div>
         </div>
       </div>
@@ -949,7 +950,7 @@
         <div class="body-route-vn-layout">
           <figure class="body-route-vn-portrait">
             <img id="body-route-vn-img" alt="">
-            <figcaption>Chronologie individuelle, non romantique et sans effet gameplay</figcaption>
+            <figcaption>Chronologie individuelle, non romantique et sans effet en combat</figcaption>
           </figure>
           <section class="body-route-vn-panel" aria-label="Dialogue de la route">
             <div class="body-route-vn-meta">
@@ -1008,7 +1009,7 @@
         <section class="defense-specialization" id="defense-specialization-section" aria-labelledby="defense-specialization-title" hidden>
           <p class="section-eyebrow">ÉVOLUTION DÉFINITIVE</p>
           <h3 id="defense-specialization-title">Choisir une spécialisation</h3>
-          <p id="defense-specialization-help">Ce choix modifie durablement le rôle de cette défense pour le reste du run.</p>
+          <p id="defense-specialization-help">Ce choix modifie durablement le rôle de cette défense pour le reste de la partie.</p>
           <div id="defense-specialization-options" class="defense-specialization-options" role="group" aria-describedby="defense-specialization-help">
             <button class="specialization-choice" id="btn-defense-specialization-a" type="button" data-specialization-index="0">
               <strong>Branche A</strong>
@@ -1045,6 +1046,21 @@
             <span>Volume effets <output id="sfx-volume-output" for="sfx-volume">80 %</output></span>
             <input id="sfx-volume" type="range" min="0" max="100" step="5" value="80">
           </label>
+          <label for="voice-mode">
+            <span>Voix de synthèse</span>
+            <select id="voice-mode" aria-describedby="voice-status">
+              <option value="on">Activées</option>
+              <option value="off">Désactivées · sous-titres seuls</option>
+            </select>
+          </label>
+          <label class="range-setting" for="voice-volume">
+            <span>Volume des voix <output id="voice-volume-output" for="voice-volume">80 %</output></span>
+            <input id="voice-volume" type="range" min="0" max="100" step="5" value="80" aria-describedby="voice-status">
+          </label>
+          <div class="voice-setting-note">
+            <p id="voice-status">Voix de l’appareil, sans doublage enregistré. Sous-titres toujours affichés.</p>
+            <button class="btn-secondary" id="btn-voice-test" type="button">ESSAYER UNE RÉPLIQUE</button>
+          </div>
           <label for="contrast-mode">
             <span>Contraste</span>
             <select id="contrast-mode">
@@ -1133,7 +1149,7 @@
       <div class="modal-box run-history-box">
         <button class="btn-close" type="button" aria-label="Fermer l’historique">&times;</button>
         <p class="section-eyebrow">ARCHIVES TACTIQUES</p>
-        <h2 class="modal-title" id="run-history-title"><img src="assets/icons/hq/history.png" alt="" width="30" height="30" style="width:30px; height:30px; object-fit:contain; vertical-align:middle; margin-right:8px;" loading="lazy" decoding="async">HISTORIQUE DES RUNS</h2>
+        <h2 class="modal-title" id="run-history-title"><img src="assets/icons/hq/history.png" alt="" width="30" height="30" style="width:30px; height:30px; object-fit:contain; vertical-align:middle; margin-right:8px;" loading="lazy" decoding="async">HISTORIQUE DES PARTIES</h2>
         <p class="modal-subtitle">Les dix dernières sorties sont conservées localement, sans transmission réseau.</p>
         <div class="run-history-head" aria-hidden="true">
           <span>Date</span><span>Terrain</span><span>Résultat</span><span>Score</span>
@@ -1210,6 +1226,8 @@
 
   </div>
 
+  <div id="voice-subtitle" class="voice-subtitle"><strong></strong><span></span></div>
+
   <script src="audio.v8.js"></script>
   <script src="vn-scenes.v1.js"></script>
   <script src="expansion.v1.js"></script>
@@ -1242,6 +1260,11 @@
   <script src="reverse-assault-runtime.v1.js"></script>
   <script src="act-three-runtime.v1.js"></script>
   <script src="dlc-astral-runtime.v1.js"></script>
+  <script src="voice-runtime.v1.js"></script>
+  <script src="ambiance-runtime.v1.js"></script>
+  <script src="vn-prequel.v1.js"></script>
+  <script src="vn-aftermath.v1.js"></script>
+  <script src="vn-chronicles-runtime.v1.js"></script>
   <script src="war-journal-runtime.v1.js"></script>
   <script src="memory-ops-runtime.v1.js"></script>
   <script src="horizon-runtime.v1.js"></script>
