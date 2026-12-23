@@ -2207,7 +2207,7 @@ class GameEngine {
         if (data.selectedHeroId && HERO_CLASSES[data.selectedHeroId] && HERO_CLASSES[data.selectedHeroId].unlocked !== false) {
           this.selectedHero = HERO_CLASSES[data.selectedHeroId];
         }
-        if (['synthwave', 'gothic', 'industrial', 'chillwave', 'heavy'].includes(data.radioStation)) {
+        if (['synthwave', 'gothic', 'industrial', 'chillwave', 'heavy', 'celestial', 'abyssal', 'flora', 'desert', 'arctic', 'brass'].includes(data.radioStation)) {
           this.preferredRadioStation = data.radioStation;
         }
         audio.isMuted = data.sfxMuted === true;
