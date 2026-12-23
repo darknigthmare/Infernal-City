@@ -640,7 +640,7 @@ test('la Tour monte sans retour avant le palier 10 puis restaure la vague suspen
 
 test('les defenses evoluent jusqu au niveau 3 sans double multiplication des degats', () => {
   const {
-    GameEngine, TOWER_TYPES, DEFENSE_MAX_LEVEL
+    GameEngine, TOWER_TYPES
   } = loadGameModule();
   const engine = createEngine(GameEngine);
   const defense = engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, 200, 200);
@@ -673,7 +673,8 @@ test('les defenses evoluent jusqu au niveau 3 sans double multiplication des deg
 
   const levelThree = engine.upgradeDefense(defense);
   assert.equal(levelThree.ok, true);
-  assert.equal(defense.level, DEFENSE_MAX_LEVEL);
+  assert.equal(defense.level, engine.getDefenseMaxLevel());
+  assert.equal(engine.getDefenseMaxLevel(), 3);
   assert.equal(defense.damage, 43.2);
   assert.equal(defense.range, 317);
   assert.equal(defense.fireRate, 164);
@@ -1164,10 +1165,10 @@ test('la cité se dégrade avec son intégrité et garde un repli sans image', (
   assert.equal(engine.drawCitadelCity(600, 400, 156, 1), false);
 });
 
-test('les douze recherches du Bastion tiennent leur promesse et s’achètent dans l’ordre', () => {
+test('les quatorze recherches du Bastion tiennent leur promesse et s’achètent dans l’ordre', () => {
   const { GameEngine, dlcPacks } = loadGameModule();
   const tree = dlcPacks.freeExpansions.flatMap(pack => pack.researchTree || []);
-  assert.equal(tree.length, 12);
+  assert.equal(tree.length, 14);
   const engine = createEngine(GameEngine);
   engine.saveProgress = () => {};
   engine.metaCoins = 5000;
@@ -3829,4 +3830,43 @@ test('checkpoint et rotation replacent chaque tour dans une position tactique va
     });
     assert.equal(validation.ok, true, `rotation: ${validation.reason}`);
   });
+});
+
+test('les niveaux Prestige se débloquent par la recherche et ajoutent un module passif', () => {
+  const { GameEngine, TOWER_TYPES, DEFENSE_MAX_LEVEL } = loadGameModule();
+  const engine = createEngine(GameEngine);
+  const upgradeTo = level => { while (defense.level < level) assert.equal(engine.upgradeDefense(defense).ok, true); };
+  engine.coins = 100000;
+  engine.dlcResearchUnlocked = [];
+  const defense = engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, 200, 200);
+  engine.placedTowers = [defense];
+  upgradeTo(3);
+  assert.equal(engine.upgradeDefense(defense).reason, 'max', 'sans recherche, le niveau 3 reste le plafond');
+
+  engine.dlcResearchUnlocked = ['res_prestige_iv'];
+  const three = { ...defense };
+  assert.equal(engine.upgradeDefense(defense).requiresModule, false);
+  assert.ok(defense.damage > three.damage && defense.range > three.range && defense.fireRate < three.fireRate);
+  assert.equal(engine.upgradeDefense(defense).reason, 'max');
+  assert.equal(engine.chooseDefensePrestigeModule(defense, 'egide').ok, false, 'module réservé au niveau 5');
+
+  engine.dlcResearchUnlocked.push('res_prestige_v');
+  assert.equal(engine.upgradeDefense(defense).requiresModule, true);
+  assert.equal(defense.level, DEFENSE_MAX_LEVEL);
+  const twin = { ...defense };
+  const base = defense.damage;
+  assert.equal(engine.chooseDefensePrestigeModule(defense, 'surcharge').ok, true);
+  assert.ok(Math.abs(defense.damage - base * 1.18) < 0.02);
+  assert.equal(engine.chooseDefensePrestigeModule(defense, 'egide').ok, false, 'choix définitif');
+
+  engine.placedTowers = [twin];
+  engine.chooseDefensePrestigeModule(twin, 'egide');
+  twin.hp = twin.maxHp / 2;
+  twin.disabledTimer = 1;
+  engine.updatePlacedTowers(0.25);
+  assert.ok(Math.abs(twin.disabledTimer - 0.5) < 1e-9);
+  assert.ok(twin.hp > twin.maxHp / 2);
+
+  engine.dailyChallenge = { id: 'daily' };
+  assert.equal(engine.getDefenseMaxLevel(), 3, 'le défi quotidien reste neutre');
 });

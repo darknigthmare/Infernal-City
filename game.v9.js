@@ -192,7 +192,12 @@ const POWERUP_TYPES = [
   { id: 'frenzy', icon: '🔥', name: 'OVERDRIVE RECHARGE', color: '#ec4899' }
 ];
 
-const DEFENSE_MAX_LEVEL = 3;
+// Levels 4 and 5 are Prestige tiers, each unlocked by its own Bastion research.
+const DEFENSE_MAX_LEVEL = 5;
+const DEFENSE_PRESTIGE_MODULES = [
+  { id: 'surcharge', name: 'Noyau Surchargé', description: '+18 % dégâts et puissance auxiliaire' },
+  { id: 'egide', name: 'Noyau d’Égide', description: 'Répare 3 % de durabilité par seconde, neutralisations deux fois plus courtes' }
+];
 const DEFENSE_SELL_RATIO = 0.6;
 const DEFENSE_PLACEMENT_CLEARANCE = 8;
 const CITADEL_DEFENSE_CLEARANCE = 10;
@@ -203,9 +208,11 @@ const MAX_FLOATING_TEXTS = 240;
 const DEFENSE_LEVEL_STATS = {
   1: { damage: 1, range: 1, fireRate: 1, hp: 1, effect: 1 },
   2: { damage: 1.55, range: 1.1, fireRate: 0.88, hp: 1.45, effect: 1.5 },
-  3: { damage: 2.25, range: 1.2, fireRate: 0.76, hp: 2, effect: 2 }
+  3: { damage: 2.25, range: 1.2, fireRate: 0.76, hp: 2, effect: 2 },
+  4: { damage: 2.9, range: 1.26, fireRate: 0.7, hp: 2.6, effect: 2.3 },
+  5: { damage: 3.6, range: 1.32, fireRate: 0.65, hp: 3.2, effect: 2.6 }
 };
-const DEFENSE_UPGRADE_COST_MULTIPLIERS = { 1: 1.25, 2: 1.75 };
+const DEFENSE_UPGRADE_COST_MULTIPLIERS = { 1: 1.25, 2: 1.75, 3: 2.6, 4: 3.6 };
 const LOOT_CONFIG = { maxCrates: 32, maxPowerups: 32, lifetime: 20 };
 const SPRITE_ATLAS_COLUMNS = 4;
 const SPRITE_ATLAS_ROWS = 4;
@@ -1889,6 +1896,7 @@ class GameEngine {
       const specialization = this.getDefenseSpecializationOptions(defense)
         .find(option => option.id === candidate.specializationId);
       if (specialization && level >= 2) defense.specializationId = specialization.id;
+      if (level >= 5 && DEFENSE_PRESTIGE_MODULES.some(option => option.id === candidate.prestigeModule)) defense.prestigeModule = candidate.prestigeModule;
       this.applyDefenseLevelStats(defense, level);
       defense.investedCost = Math.max(defense.baseCost, Math.min(1000000, Math.floor(Number(candidate.investedCost) || defense.baseCost)));
       defense.hp = Math.max(1, Math.min(defense.maxHp, Number(candidate.hp) || defense.maxHp));
@@ -3912,16 +3920,17 @@ class GameEngine {
     const specialization = this.getDefenseSpecializationOptions(defense)
       .find(option => option.id === defense?.specializationId);
     const modifiers = specialization?.modifiers || {};
+    const surcharge = level >= 5 && defense?.prestigeModule === 'surcharge' ? 1.18 : 1;
     return {
       level,
-      damage: Math.round(baseDamage * levelStats.damage * (Number(modifiers.damageMultiplier) || 1) * (this.hasResearch('res_ballistics') ? 1.06 : 1) * 100) / 100,
+      damage: Math.round(baseDamage * levelStats.damage * surcharge * (Number(modifiers.damageMultiplier) || 1) * (this.hasResearch('res_ballistics') ? 1.06 : 1) * 100) / 100,
       fireRate: baseFireRate > 0
         ? Math.max(70, Math.round(baseFireRate * levelStats.fireRate * (Number(modifiers.fireRateMultiplier) || 1) / (this.hasResearch('res_overclock') ? 1.06 : 1)))
         : 0,
       range: Math.round(baseRange * levelStats.range * (Number(modifiers.rangeMultiplier) || 1) * (this.hasResearch('res_optics') ? 1.06 : 1)),
       maxHp: Math.round(baseMaxHp * levelStats.hp * (Number(modifiers.hpMultiplier) || 1)),
       radius: Math.max(12, Math.round(baseRadius * (Number(modifiers.widthMultiplier) || 1))),
-      effectPower: levelStats.effect * (Number(modifiers.effectMultiplier) || 1)
+      effectPower: Math.round(levelStats.effect * surcharge * (Number(modifiers.effectMultiplier) || 1) * 100) / 100
     };
   }
 
@@ -3989,8 +3998,20 @@ class GameEngine {
     return defense;
   }
 
+  getDefenseMaxLevel() {
+    return this.hasResearch('res_prestige_v') ? 5 : (this.hasResearch('res_prestige_iv') ? 4 : 3);
+  }
+
+  chooseDefensePrestigeModule(defense, moduleId) {
+    const module = DEFENSE_PRESTIGE_MODULES.find(option => option.id === moduleId);
+    if (!module || !defense || defense.level < 5 || defense.prestigeModule) return { ok: false };
+    defense.prestigeModule = module.id;
+    this.applyDefenseLevelStats(defense, defense.level);
+    return { ok: true, module };
+  }
+
   getDefenseUpgradeCost(defense) {
-    if (!defense || defense.level >= DEFENSE_MAX_LEVEL) return null;
+    if (!defense || defense.level >= this.getDefenseMaxLevel()) return null;
     const typeData = TOWER_TYPES[defense.id] || {};
     const baseCost = Number.isFinite(defense.baseCost) ? defense.baseCost : (Number(typeData.cost) || 0);
     return Math.ceil(baseCost * DEFENSE_UPGRADE_COST_MULTIPLIERS[defense.level] * (this.hasResearch('res_field_forge') ? 0.9 : 1));
@@ -4022,6 +4043,7 @@ class GameEngine {
       cost,
       level: defense.level,
       requiresSpecialization: defense.pendingSpecialization,
+      requiresModule: defense.level >= 5 && !defense.prestigeModule,
       specializationOptions
     };
   }
@@ -4073,7 +4095,7 @@ class GameEngine {
     ];
 
     title.textContent = defense.name;
-    levelText.textContent = `Niveau ${defense.level} / ${DEFENSE_MAX_LEVEL}${defense.isStarter ? ' · Défense initiale' : ''}`;
+    levelText.textContent = `Niveau ${defense.level} / ${Math.max(defense.level, this.getDefenseMaxLevel())}${defense.isStarter ? ' · Défense initiale' : ''}`;
     statsContainer.replaceChildren();
     stats.forEach(([label, value]) => {
       const row = document.createElement('div');
@@ -4125,8 +4147,33 @@ class GameEngine {
         });
       }
     }
+    if (defense.level >= 5 && specializationOptions) {
+      const heading = document.createElement('p');
+      const selected = DEFENSE_PRESTIGE_MODULES.find(option => option.id === defense.prestigeModule);
+      heading.textContent = selected ? `Module Prestige : ${selected.name} — ${selected.description}` : 'Choisissez un module Prestige :';
+      specializationOptions.appendChild(heading);
+      if (!selected) {
+        DEFENSE_PRESTIGE_MODULES.forEach(option => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn-secondary';
+          button.dataset.prestigeModule = option.id;
+          button.textContent = `${option.name} — ${option.description}`;
+          button.addEventListener('click', () => {
+            if (!this.chooseDefensePrestigeModule(defense, option.id).ok) return;
+            audio.playTowerUpgrade?.();
+            this.showFeedback(`${defense.name} · ${option.name}`, '#fbbf24');
+            this.renderDefenseManagementModal(defense);
+            this.updateHUD();
+          });
+          specializationOptions.appendChild(button);
+        });
+      }
+    }
     investmentText.textContent = `Valeur investie : ${defense.investedCost} 🪙 · Revente : ${this.getDefenseSellValue(defense)} 🪙`;
-    status.textContent = '';
+    status.textContent = defense.level >= 3 && defense.level < DEFENSE_MAX_LEVEL && defense.level >= this.getDefenseMaxLevel() && !this.dailyChallenge
+      ? `Niveau ${defense.level + 1} : recherche Prestige à débloquer dans les extensions du QG.`
+      : '';
 
     const upgradeCost = this.getDefenseUpgradeCost(defense);
     upgradeButton.disabled = upgradeCost === null || this.coins < upgradeCost;
@@ -4188,6 +4235,12 @@ class GameEngine {
     if (result.requiresSpecialization) {
       this.renderDefenseManagementModal(defense);
       this.announce(`Choisissez une spécialisation pour ${defense.name}.`);
+      return;
+    }
+    if (result.requiresModule) {
+      this.renderDefenseManagementModal(defense);
+      this.announce(`Choisissez un module Prestige pour ${defense.name}.`);
+      document.querySelector('[data-prestige-module]')?.focus?.();
       return;
     }
     this.closeModal('defense-management-modal', false);
@@ -5408,8 +5461,10 @@ class GameEngine {
         t.animationTimer = Math.max(t.animationTimer || 0, 0.12);
         continue;
       }
+      const aegisCore = t.level >= 5 && t.prestigeModule === 'egide';
+      if (aegisCore && t.hp > 0) t.hp = Math.min(t.maxHp, t.hp + t.maxHp * 0.03 * dt);
       if (t.disabledTimer > 0) {
-        t.disabledTimer = Math.max(0, t.disabledTimer - dt);
+        t.disabledTimer = Math.max(0, t.disabledTimer - dt * (aegisCore ? 2 : 1));
         t.animationTimer = Math.max(t.animationTimer || 0, 0.12);
         continue;
       }
@@ -11867,6 +11922,18 @@ class GameEngine {
       }
       if ((tower.level || 1) >= 3) {
         const spin = this.prefersReducedMotion ? 0 : (this.animationClock * 1.4);
+        if (tower.level >= 4) {
+          // Prestige aura: solid gold at level 4, shifting hue at level 5.
+          this.ctx.beginPath();
+          this.ctx.arc(tower.x, tower.y, tierRadius + 8, 0, Math.PI * 2);
+          this.ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+          this.ctx.fill();
+          this.ctx.lineWidth = tower.level >= 5 ? 3 : 2;
+          this.ctx.strokeStyle = tower.level >= 5
+            ? `hsl(${this.prefersReducedMotion ? 45 : Math.round(this.animationClock * 70) % 360}, 95%, 66%)`
+            : 'rgba(253, 224, 71, 0.9)';
+          this.ctx.stroke();
+        }
         this.ctx.strokeStyle = 'rgba(245, 158, 11, 0.82)';
         this.ctx.lineWidth = 2.2;
         this.ctx.beginPath();
@@ -11918,7 +11985,7 @@ class GameEngine {
       this.ctx.font = `bold ${this.getReadableWorldSize(9, 9)}px Rajdhani`;
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
-      this.ctx.fillStyle = '#67e8f9';
+      this.ctx.fillStyle = tower.level >= 4 ? '#fde047' : '#67e8f9';
       this.ctx.fillText(`L${tower.level}`, tower.x + (visualSize * 0.3), tower.y + (visualSize * 0.3));
     }
   }

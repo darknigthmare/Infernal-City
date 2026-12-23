@@ -62,7 +62,9 @@
         { id: 'res_supply_depot', branch: 'Logistique', requires: null, name: 'Dépôt Avancé', cost: 45, bonus: '+60 Bio-Coins au départ' },
         { id: 'res_salvage', branch: 'Logistique', requires: 'res_supply_depot', name: 'Ferrailleurs de Haven', cost: 70, bonus: 'Revente à 70 % au lieu de 60 %' },
         { id: 'res_field_forge', branch: 'Logistique', requires: 'res_salvage', name: 'Forge de Campagne', cost: 110, bonus: '−10 % coût des améliorations' },
-        { id: 'res_frenzy_core', branch: 'Logistique', requires: 'res_field_forge', name: 'Noyau de Frénésie', cost: 150, bonus: '+15 % charge d’Overdrive' }
+        { id: 'res_frenzy_core', branch: 'Logistique', requires: 'res_field_forge', name: 'Noyau de Frénésie', cost: 150, bonus: '+15 % charge d’Overdrive' },
+        { id: 'res_prestige_iv', branch: 'Prestige', requires: null, name: 'Maîtrise Prestige IV', cost: 300, bonus: 'Défenses améliorables au niveau 4, aura dorée' },
+        { id: 'res_prestige_v', branch: 'Prestige', requires: 'res_prestige_iv', name: 'Maîtrise Prestige V', cost: 500, bonus: 'Niveau 5, aura chromatique et second module passif' }
       ],
       weatherStates: ['clear', 'acid_rain', 'ion_storm', 'infernal_fog'],
       newMutatorsCount: 12
