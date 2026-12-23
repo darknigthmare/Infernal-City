@@ -501,6 +501,23 @@ test('un ennemi étourdi en boucle finit par avancer, en campagne comme sans fin
   assert.equal(free(), 0);
 });
 
+test('dès l’étage 21, un étage franchi répare tours et rempart ; pas avant', () => {
+  const { engine, mutators } = load();
+  const after = floor => {
+    engine.configureWave(floor, { towerMode: true, mutator: mutators[0], mutators: [mutators[0]] });
+    engine.launchPreparedWave();
+    engine.placedTowers = [{ hp: 10, maxHp: 100 }, { hp: 0, maxHp: 100 }];
+    engine.citadel.maxHp = 1000;
+    engine.citadel.hp = 100;
+    engine.waveActive = true;
+    engine.waveRewardClaimed = false;
+    engine.completeWave();
+    return [engine.placedTowers[0].hp, engine.placedTowers[1].hp, engine.citadel.hp];
+  };
+  assert.deepEqual(after(22), [45, 0, 220]);
+  assert.deepEqual(after(12), [10, 0, 100]);
+});
+
 test('la reprise de la Tour reçoit une dotation qui suit l’étage, une seule fois', () => {
   const { engine, mutators } = load();
   engine.coins = 220;

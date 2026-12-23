@@ -394,8 +394,25 @@
 @media (max-height: 500px) and (orientation: landscape) {
   .tactical-controls {
     /* The compact shell uses a 52px build bar above a 52px hero deck. */
-    bottom: calc(124px + env(safe-area-inset-bottom));
-    width: 280px;
+    top: auto;
+    bottom: calc(118px + env(safe-area-inset-bottom));
+    transform: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: 168px;
+    padding: 4px;
+  }
+
+  .tactical-controls :is(.tactical-phase, .launch-wave-btn) {
+    grid-column: 1 / -1;
+  }
+
+  .tactical-phase {
+    padding: 0 4px;
+  }
+
+  .tactical-control-btn {
+    min-height: 44px;
   }
 
   .tutorial-coach {

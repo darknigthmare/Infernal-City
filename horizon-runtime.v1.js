@@ -390,6 +390,21 @@
     return duration;
   };
 
+  // À partir de l’étage 21, vingt mutateurs rongeaient les défenses sans que rien ne les relève :
+  // chaque étage franchi répare une part des tours et du rempart.
+  const DEEP_REPAIR = Object.freeze({ from: 21, defenses: 0.35, hull: 0.12 });
+  const baseTowerWave = proto.completeWave;
+  proto.completeWave = function completeWithDeepRepair() {
+    const deep = this.isTowerMode && this.waveActive && !this.waveRewardClaimed && this.wave >= DEEP_REPAIR.from;
+    const result = baseTowerWave.call(this);
+    if (!deep || this.isGameOver) return result;
+    for (const unit of this.placedTowers) {
+      if (unit.maxHp > 0 && unit.hp > 0) unit.hp = Math.min(unit.maxHp, unit.hp + (unit.maxHp * DEEP_REPAIR.defenses));
+    }
+    this.citadel.hp = Math.min(this.citadel.maxHp, this.citadel.hp + Math.round(this.citadel.maxHp * DEEP_REPAIR.hull));
+    return result;
+  };
+
   // --- Ruée des Trônes ----------------------------------------------------
 
   const BOSS_IDS = [...(CHARACTER_EXPANSION?.bossIds || []), 'leviathan'];
@@ -536,7 +551,7 @@
     renderRushEntry(this);
     const rule = document.getElementById('tower-supply-txt');
     if (rule) rule.textContent = this.towerFloor > 1
-      ? `Dotation de reprise : +${this.getTowerSupply(this.towerFloor).coins} Bio-Coins, Citadelle +${percent(this.getTowerSupply(this.towerFloor).hull)}.` : '';
+      ? `Dotation de reprise : +${this.getTowerSupply(this.towerFloor).coins} Bio-Coins, Citadelle +${percent(this.getTowerSupply(this.towerFloor).hull)}.${this.towerFloor + 9 >= DEEP_REPAIR.from ? ` Dès l’étage ${DEEP_REPAIR.from}, chaque étage franchi répare vos tours et le rempart.` : ''}` : '';
     return result;
   };
 

@@ -58,7 +58,8 @@
   .eclipse-thrones { grid-template-columns: minmax(0, 1fr); }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .tactical-controls:has(> .eclipse-controls:not([hidden])) { top: auto; transform: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  .tactical-controls:has(> .eclipse-controls:not([hidden])) { width: 280px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tactical-controls:has(> .eclipse-controls:not([hidden])) .launch-wave-btn { grid-column: auto; }
   .tactical-controls:has(> .eclipse-controls:not([hidden])) .tactical-phase { grid-column: 1 / -1; padding: 0 4px; }
   .tactical-controls:has(> .eclipse-controls:not([hidden])) .tactical-control-btn { min-height: 44px; padding: 4px; font-size: 0.6rem; }
   .eclipse-controls { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
