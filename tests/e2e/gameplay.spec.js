@@ -450,6 +450,50 @@ test('Acte III : verrouillé par défaut, puis lancé à la vague 21 après les 
   await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
 });
 
+test('Épilogue : verrouillé, puis les dix Trônes ralliés ouvrent la vague 31, ses souveraines et ses renforts', async ({ page }) => {
+  await openBriefing(page);
+  const option = page.locator('#campaign-select option[value="zenith_judgement"]');
+  await expect(option).toHaveJSProperty('disabled', true);
+  await expect(option).toContainText('Terminez l’Acte III');
+
+  await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    game.completedCampaignIds.add('four_gates').add('ten_thrones').add('abyss_fall');
+    ['ossuary', 'nhalzara', 'astarra', 'umbrael', 'pestifera', 'vexara', 'kalix', 'malika', 'noctis'].forEach(id => game.rallyThrone(id));
+    game.saveProgress();
+  });
+  await openBriefing(page);
+  await expect(option).toContainText('9/10');
+  await page.locator('#btn-briefing-eclipse').click();
+  await page.locator('[data-throne="xyra"]').click();
+  await page.locator('#btn-recruit-yes').click();
+  const table = page.locator('#eclipse-table-modal');
+  await expect(table).toHaveClass(/active/);
+  await expect(table.locator('.eclipse-throne[aria-pressed="true"]')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(table).not.toHaveClass(/active/);
+  await expect(option).toHaveJSProperty('disabled', false);
+
+  await page.locator('#guided-tutorial-toggle').uncheck();
+  await page.locator('#campaign-select').selectOption('zenith_judgement');
+  await expect(page.locator('#campaign-objective')).toContainText('Vague 45');
+  await page.locator('#btn-start-campaign').click();
+  await expect(page.locator('#cinematic-title')).toHaveText('Le Jugement du Zénith');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 31');
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('COMBAT · VAGUE 31');
+  const call = page.locator('#btn-eclipse-call');
+  await expect(call).toHaveAttribute('aria-disabled', 'false', { timeout: 20000 });
+  const box = await call.boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await call.click();
+  expect(await page.evaluate(() => {
+    const { eclipseRun } = window.__INFERNAL_CITY_GAME__;
+    return [eclipseRun.sovereigns.length, eclipseRun.squads.length > 0, eclipseRun.cooldown > 30];
+  })).toEqual([2, true, true]);
+});
+
 test('DLC Cathédrale Astrale : lancer la campagne depuis le hub, poser ses tours et combattre', async ({ page }) => {
   await beginCampaign(page);
   await page.locator('#btn-open-hq').click();

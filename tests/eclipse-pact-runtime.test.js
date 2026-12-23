@@ -444,11 +444,13 @@ test('victory pays once, records the Epilogue and opens the endless mode at 46',
   assert.equal(engine.wave, 46);
 });
 
-test('the Citadel can fall: defeat ends the run without completing it', () => {
+test('the Citadel can fall: the run ends without completing the Epilogue', () => {
   const { engine } = arena();
+  let defeats = 0;
+  engine.triggerGameOver = () => { defeats++; };
   engine.damageCitadel(engine.citadel.hp + 1);
   engine.update(0.03);
-  assert.equal(engine.isGameOver, true);
+  assert.equal(defeats, 1);
   assert.equal(engine.completedCampaignIds.has(ACT), false);
 });
 

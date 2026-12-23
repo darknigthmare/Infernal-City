@@ -66,34 +66,34 @@
 
   // base : l’unité du jeu dont elle hérite l’échelle de vague, la difficulté et les mutateurs.
   const UNITS = Object.freeze([
-    { id: 'zenith_drone', name: 'Prisme Veilleur', base: 'swarmer', role: 'link', size: 62, stats: { hp: 275, speed: 78, damage: 6, reward: 1, radius: 13 },
+    { id: 'zenith_drone', name: 'Prisme Veilleur', base: 'swarmer', role: 'link', size: 62, stats: { hp: 300, speed: 78, damage: 6, reward: 1, radius: 13 },
       behaviour: 'Relié à deux voisins, il encaisse 35 % de moins.', counter: 'Dispersez l’essaim : dégâts de zone, recul.' },
-    { id: 'zenith_lancer', name: 'Lancière d’Aube', base: 'runner', role: 'charge', size: 72, stats: { hp: 580, speed: 88, damage: 14, reward: 2, radius: 15 },
+    { id: 'zenith_lancer', name: 'Lancière d’Aube', base: 'runner', role: 'charge', size: 72, stats: { hp: 640, speed: 88, damage: 14, reward: 2, radius: 15 },
       behaviour: 'S’arrête, vise, puis charge en ligne.', counter: 'Un étourdissement pendant la visée annule la charge.' },
-    { id: 'zenith_bastion', name: 'Rempart d’Ivoire', base: 'brute', role: 'guard', size: 80, radius: 115, stats: { hp: 2870, speed: 40, damage: 32, reward: 8, radius: 25 },
+    { id: 'zenith_bastion', name: 'Rempart d’Ivoire', base: 'brute', role: 'guard', size: 80, radius: 115, stats: { hp: 3155, speed: 40, damage: 32, reward: 8, radius: 25 },
       behaviour: 'Prend sur lui la moitié des dégâts de la troupe proche.', counter: 'Tuez-le d’abord, ou étourdissez-le.' },
-    { id: 'zenith_weaver', name: 'Tisseuse de Lumière', base: 'brute', role: 'heal', size: 76, stats: { hp: 1505, speed: 46, damage: 14, reward: 6, radius: 20 },
+    { id: 'zenith_weaver', name: 'Tisseuse de Lumière', base: 'brute', role: 'heal', size: 76, stats: { hp: 1655, speed: 46, damage: 14, reward: 6, radius: 20 },
       cast: { first: 2, cooldown: 3.2, windup: 1.1, range: 230, heal: 0.24 },
       behaviour: 'Recoud l’alliée la plus blessée à portée.', counter: 'Coupez le fil : un étourdissement rompt le soin.' },
-    { id: 'zenith_eraser', name: 'Effaceuse', base: 'brute', role: 'silence', size: 80, stats: { hp: 1365, speed: 48, damage: 18, reward: 7, radius: 18 },
+    { id: 'zenith_eraser', name: 'Effaceuse', base: 'brute', role: 'silence', size: 80, stats: { hp: 1500, speed: 48, damage: 18, reward: 7, radius: 18 },
       cast: { first: 1.5, cooldown: 5.4, windup: 1.5, range: 300, radius: 58, disable: 2.8 },
       behaviour: 'Annonce un cercle, puis éteint les tours prises dedans.', counter: 'Étourdissez-la pendant le cercle.' },
-    { id: 'zenith_fractal', name: 'Fractale', base: 'brute', role: 'split', size: 78, stats: { hp: 1645, speed: 56, damage: 20, reward: 6, radius: 21 },
+    { id: 'zenith_fractal', name: 'Fractale', base: 'brute', role: 'split', size: 78, stats: { hp: 1810, speed: 56, damage: 20, reward: 6, radius: 21 },
       behaviour: 'Se brise en trois Prismes à sa mort.', counter: 'Gardez une défense de zone derrière la première ligne.' },
-    { id: 'zenith_phaser', name: 'Pèlerine Blanche', base: 'runner', role: 'phase', size: 72, stats: { hp: 735, speed: 104, damage: 13, reward: 3, radius: 15 },
+    { id: 'zenith_phaser', name: 'Pèlerine Blanche', base: 'runner', role: 'phase', size: 72, stats: { hp: 810, speed: 104, damage: 13, reward: 3, radius: 15 },
       cast: { cooldown: 2.2, seconds: 1.1 },
       behaviour: 'Disparaît une seconde sur trois : les tours la perdent.', counter: 'Zones au sol, gardes alliées et tirs rapides à sa sortie.' },
-    { id: 'zenith_mortar', name: 'Obusier Céleste', base: 'brute', role: 'siege', size: 82, stats: { hp: 1820, speed: 44, damage: 24, reward: 9, radius: 22 },
+    { id: 'zenith_mortar', name: 'Obusier Céleste', base: 'brute', role: 'siege', size: 82, stats: { hp: 2000, speed: 44, damage: 24, reward: 9, radius: 22 },
       cast: { first: 1, cooldown: 4, windup: 1.6, range: 400, radius: 62, damage: 46, citadel: 13, halt: 400, shots: 3, step: 95 },
       behaviour: 'S’ancre au loin et bombarde ; avance tous les trois tirs.', counter: 'Longue portée, renforts de légion, capacité d’héroïne.' },
-    { id: 'zenith_vigil', name: 'Vigie Ailée', base: 'flying', role: 'fury', size: 74, stats: { hp: 750, speed: 96, damage: 13, reward: 4, radius: 17 },
+    { id: 'zenith_vigil', name: 'Vigie Ailée', base: 'flying', role: 'fury', size: 74, stats: { hp: 825, speed: 96, damage: 13, reward: 4, radius: 17 },
       behaviour: 'Vole ; sous la moitié de sa vie, elle fonce.', counter: 'Achevez-la d’une salve plutôt qu’à petit feu.' },
-    { id: 'zenith_anchor', name: 'Ancre des Heures', base: 'brute', role: 'haste', size: 78, radius: 150, stats: { hp: 2100, speed: 44, damage: 18, reward: 8, radius: 23 },
+    { id: 'zenith_anchor', name: 'Ancre des Heures', base: 'brute', role: 'haste', size: 78, radius: 150, stats: { hp: 2310, speed: 44, damage: 18, reward: 8, radius: 23 },
       behaviour: 'Presse la marche de la troupe dans son anneau (+40 %).', counter: 'Éloignez-la de sa colonne, ou étourdissez-la.' },
-    { id: 'zenith_charge', name: 'Charge d’Antimatière', base: 'runner', role: 'bomb', size: 72, stats: { hp: 875, speed: 74, damage: 26, reward: 3, radius: 17 },
+    { id: 'zenith_charge', name: 'Charge d’Antimatière', base: 'runner', role: 'bomb', size: 72, stats: { hp: 965, speed: 74, damage: 26, reward: 3, radius: 17 },
       cast: { windup: 0.8, radius: 96, damage: 44, disable: 1.2, share: 0.9 },
       behaviour: 'Explose après sa mort et blesse tout le monde.', counter: 'Abattez-la au milieu des siens, loin de vos tours.' },
-    { id: 'zenith_mirror', name: 'Miroir Blanc', base: 'brute', role: 'mirror', size: 78, stats: { hp: 1960, speed: 42, damage: 20, reward: 8, radius: 21 },
+    { id: 'zenith_mirror', name: 'Miroir Blanc', base: 'brute', role: 'mirror', size: 78, stats: { hp: 2155, speed: 42, damage: 20, reward: 8, radius: 21 },
       cast: { first: 1.5, cooldown: 4.6, seconds: 1.8, range: 330, radius: 52, windup: 0.8 },
       behaviour: 'Lève sa glace : absorbe tout, puis renvoie sur une tour.', counter: 'Un étourdissement brise la glace et annule le renvoi.' }
   ].map(Object.freeze));
@@ -111,28 +111,28 @@
   });
   const BOSSES = Object.freeze([
     boss('general_equerre', 'Générale Équerre', 'Première Générale · La Mesure', 44, '#fde68a',
-      { hp: 25800, speed: 40, damage: 60, reward: 70, radius: 40 }, { score: 2600, coins: 70, xp: 420, metaCoins: 20 }, 'Tracé Régulateur',
+      { hp: 30950, speed: 40, damage: 60, reward: 70, radius: 40 }, { score: 2600, coins: 70, xp: 420, metaCoins: 20 }, 'Tracé Régulateur',
       'Ses traits visent vos tours les plus chères : gardez de quoi réparer et étourdir.', [
         ['Premier Trait', 1, pattern('aimed', 4, 220, 14, 2200), { kind: 'lattice', cooldown: 6, windup: 1.7, count: 1, width: 24, damage: 40, disable: 1.2 }],
         ['Trait Croisé', 0.66, pattern('aimed', 5, 230, 15, 2100), { kind: 'lattice', cooldown: 6, windup: 1.7, count: 2, width: 24, damage: 42, disable: 1.4 }],
         ['Épure', 0.33, pattern('spiral', 9, 190, 14, 2000), { kind: 'lattice', cooldown: 5.4, windup: 1.6, count: 3, width: 22, damage: 44, disable: 1.4 }]
       ]),
     boss('general_solstice', 'Générale Solstice', 'Deuxième Générale · L’Heure', 51, '#fdba74',
-      { hp: 28200, speed: 38, damage: 64, reward: 80, radius: 42 }, { score: 3000, coins: 75, xp: 460, metaCoins: 24 }, 'Heure Rendue',
+      { hp: 33850, speed: 38, damage: 64, reward: 80, radius: 42 }, { score: 3000, coins: 75, xp: 460, metaCoins: 24 }, 'Heure Rendue',
       'Elle rappelle les mortes là où elles sont tombées : nettoyez ces halos avant la fin du décompte.', [
         ['Midi', 1, pattern('ring', 9, 185, 14, 2300), { kind: 'recall', cooldown: 8, windup: 2, count: 4, hp: 0.5 }],
         ['Heure Rendue', 0.66, pattern('aimed', 5, 225, 16, 2200), { kind: 'recall', cooldown: 8, windup: 2, count: 6, hp: 0.5 }],
         ['Minuit Blanc', 0.33, pattern('spiral', 10, 195, 15, 2000), { kind: 'recall', cooldown: 7, windup: 1.8, count: 7, hp: 0.6 }]
       ]),
     boss('general_nadir', 'Générale Nadir', 'Troisième Générale · Le Contre-Jour', 38, '#c4b5fd',
-      { hp: 30000, speed: 42, damage: 68, reward: 90, radius: 42 }, { score: 3400, coins: 85, xp: 500, metaCoins: 28 }, 'Gardes Liées',
+      { hp: 36000, speed: 42, damage: 68, reward: 90, radius: 42 }, { score: 3400, coins: 85, xp: 500, metaCoins: 28 }, 'Gardes Liées',
       'Tant qu’une garde liée tient, Nadir encaisse à peine. Coupez les liens d’abord.', [
         ['Pénombre', 1, pattern('aimed', 5, 230, 16, 2200), { kind: 'ward', cooldown: 15, windup: 1.2, units: ['zenith_mirror', 'zenith_mirror'] }],
         ['Contre-Jour', 0.66, pattern('ring', 11, 195, 16, 2200), { kind: 'eclipse', cooldown: 7, windup: 1.8, count: 3, radius: 78, damage: 40, disable: 1.8 }],
         ['Totalité', 0.33, pattern('spiral', 11, 200, 16, 2000), { kind: 'ward', cooldown: 14, windup: 1.2, units: ['zenith_bastion', 'zenith_mirror'] }]
       ]),
     boss('architect_zero', PACK.superiorEnemyFaction.finalBoss.name, 'Conscience du Zénith', 60, '#fef3c7',
-      { hp: 58800, speed: 40, damage: 90, reward: 160, radius: 44 }, { score: 6000, coins: 160, xp: 700, metaCoins: 60 }, 'Page Blanche',
+      { hp: 70550, speed: 40, damage: 90, reward: 160, radius: 44 }, { score: 6000, coins: 160, xp: 700, metaCoins: 60 }, 'Page Blanche',
       'Quatre phases, quatre réponses : réparer, répartir vos tours, couper les liens, puis tout donner contre le décompte.', [
         ['Le Plan', 1, pattern('aimed', 5, 230, 16, 2200), { kind: 'lattice', cooldown: 6, windup: 1.7, count: 2, width: 26, damage: 44, disable: 1.4 }],
         ['L’Effacement', 0.75, pattern('ring', 12, 195, 16, 2300), { kind: 'sector', cooldown: 8, windup: 2.6, radius: 470, damage: 22, disable: 3 }],
@@ -355,7 +355,11 @@
     // Les deux premières ralliées prennent un poste ; tout reste modifiable à la Table.
     if (posts.length < 2) posts.push({ id, sector: posts.length ? 2 : 0 });
     this.unlockAchievement('recruiter');
+    // Rafraîchir la liste des campagnes sans toucher au choix de tutoriel déjà fait.
+    const tutorial = document.getElementById('guided-tutorial-toggle');
+    const guided = tutorial?.checked;
     this.syncProgressionBriefing?.();
+    if (tutorial) tutorial.checked = guided;
     this.saveProgress();
     audio.playAbility();
     this.showFeedback(throneById[id].response, GOLD);
@@ -1088,6 +1092,13 @@
       if (!target) return true;
       taken.add(target);
       const gap = distance(target, ally);
+      // Coude à coude, jamais l’une sur l’autre.
+      const crowd = run.squads.find(other => other !== ally && distance(other, ally) < 24);
+      if (crowd) {
+        const away = distance(crowd, ally) < 1 ? run.squads.indexOf(ally) : Math.atan2(ally.y - crowd.y, ally.x - crowd.x);
+        ally.x += Math.cos(away) * 30 * dt;
+        ally.y += Math.sin(away) * 30 * dt;
+      }
       ally.flip = target.x < ally.x;
       const contact = target.radius + 18;
       if (gap > Math.max(contact, ally.reach)) {
@@ -1531,7 +1542,7 @@
         canvas.setAttribute('aria-hidden', 'true');
         canvas.getContext('2d')?.drawImage(sheet, 0, ART.CELL, ART.CELL, ART.CELL, 0, 0, 96, 96);
         item.appendChild(canvas);
-      }
+      } else item.appendChild(el('span', 'zenith-atlas'));
       const text = el('div');
       text.append(el('strong', '', entry.title ? `${entry.name} · ${entry.title}` : entry.name),
         el('p', '', entry.behaviour ? `${entry.behaviour} Contre : ${entry.counter}` : `${entry.phases.map((phase, index) => `Ph.${index + 1} ${phase.name}`).join(' · ')}. ${entry.counterplay}`));
@@ -1762,10 +1773,10 @@
     run.squads.forEach(ally => {
       // Un socle d’or : au premier regard, celle-ci est des nôtres.
       ctx.globalAlpha = 0.9;
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.ellipse(ally.x, ally.y + 15, 17, 8, 0, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(ally.x, ally.y + 12, 14, 6, 0, 0, TAU); ctx.stroke();
       ctx.globalAlpha = 1;
-      if (!drawSprite(engine, ally.type, 0, ally.x, ally.y, 86, { flipX: ally.flip, shadowColor: GOLD, shadowBlur: 6, alpha: Math.min(1, ally.life) })) {
+      if (!drawSprite(engine, ally.type, 0, ally.x, ally.y, engine.getUnitVisualSize(Math.min(60, (ENEMY_SPRITE_DATA[ally.type]?.size || 40) * 1.45), 24), { flipX: ally.flip, shadowColor: GOLD, shadowBlur: 6, alpha: Math.min(1, ally.life) })) {
         ctx.fillStyle = GOLD; circle(ctx, ally.x, ally.y, 11); ctx.fill();
       }
       if (ally.hp < ally.maxHp) {
