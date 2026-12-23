@@ -2,7 +2,7 @@
 
 const CACHE_PREFIX = 'infernal-city-';
 const RELEASE_VERSION = '3.1.0';
-const CACHE_REVISION = 'act3-20261222';
+const CACHE_REVISION = 'astral-20261223';
 const CACHE_NAME = `${CACHE_PREFIX}core-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MEDIA_CACHE_NAME = `${CACHE_PREFIX}media-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MAX_MEDIA_CACHE_ENTRIES = 320;
@@ -49,6 +49,7 @@ const ESSENTIAL_PRECACHE_URLS = [
   './graphics-runtime.v1.js',
   './mini-boss-runtime.v1.js',
   './haven-maps-runtime.v1.js',
+  './saboteurs-runtime.v1.js',
   './reverse-assault-runtime.v1.js',
   './act-three-runtime.v1.js',
   './dlc-astral-runtime.v1.js',

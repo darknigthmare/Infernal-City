@@ -1,10 +1,16 @@
 # Infernal City: Valkyrie Sweeper
 
+## Niveaux Prestige, saboteurs et Cathédrale Astrale — 23 décembre 2026
+
+- **Tourelles niveaux 4 et 5** : débloqués par deux recherches Prestige (300 puis 500 crédits Haven) ; le niveau 5 ajoute un module passif au choix. Plafond au niveau 3 pendant le défi quotidien et l'Assaut Inversé.
+- **Saboteurs et brèches** (`saboteurs-runtime.v1.js`) : cinq saboteurs EMP qui éteignent une tourelle 3 s (la toucher la relance) et une Porteuse de Brèche qui ouvre un mini-portail au bout de 8 s. Absents du défi quotidien, des chasses, de l'Assaut Inversé et du mode sans fin.
+- **DLC-01 Cathédrale Astrale** (`dlc-astral-runtime.v1.js`) : campagne de 10 vagues lancée depuis les extensions du QG, avec deux cartes, deux héroïnes, deux tourelles, une arme, quatre ennemis et deux boss réservés à cette campagne. Point de contrôle et progression séparés. Chapitres VN, station radio et habillage du HUD de ce pack ne sont pas réalisés.
+
 ## Acte III, cartes Haven et recherche du Bastion — 22 décembre 2026
 
 - **Acte III — Chute de l'Abîme** (`act-three-runtime.v1.js`) : campagne des vagues 21 à 30, débloquée par Les Dix Trônes, avec dotation de départ et double Trône aux vagues 25 et 30.
 - **Cartes Haven** (`haven-maps-runtime.v1.js`) : ponts du Port, piliers de la Cathédrale, anneaux du Réacteur, remparts de la Citadelle Intérieure. Mécaniques inactives pendant l'Assaut Inversé. Ce module se charge avant `reverse-assault-runtime.v1.js`.
-- **Recherche du Bastion** : 12 améliorations permanentes en trois branches (`researchTree` dans `dlc-packs.v1.js`), neutres pendant le défi quotidien.
+- **Recherche du Bastion** : améliorations permanentes en branches (`researchTree` dans `dlc-packs.v1.js`), neutres pendant le défi quotidien.
 
 ## Cité, lieutenants et Assaut Inversé — 22 décembre 2026
 

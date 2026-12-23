@@ -483,3 +483,16 @@ test('DLC Cathédrale Astrale : lancer la campagne depuis le hub, poser ses tour
     return [game.activeCampaignId, game.selectedHero.id, game.dlcRun];
   })).toEqual(['four_gates', 'aria', null]);
 });
+
+test('Tutoriel : le panneau reste compact et laisse les commandes accessibles', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#btn-enter-adult').click();
+  await page.locator('#guided-tutorial-toggle').check();
+  await page.locator('#btn-start-campaign').click();
+  const coach = page.locator('#tutorial-coach');
+  await expect(coach).toBeVisible();
+  const box = await coach.boundingBox();
+  expect(box.height).toBeLessThan(150);
+  const deck = await page.locator('#hud-build-bar').boundingBox();
+  expect(box.y + box.height).toBeLessThanOrEqual(deck.y);
+});

@@ -11,7 +11,7 @@
   const TURNING_WAVE = 25;
   const LOCK_TEXT = 'Terminez d’abord Les Dix Trônes';
   // Remplace ce qu’une partie menée depuis la vague 1 aurait accumulé.
-  const LOADOUT = Object.freeze({ coins: 1200, level: 12, heroWeaponLevel: 5, otherWeaponLevel: 3, citadelHp: 1.5 });
+  const LOADOUT = Object.freeze({ coins: 1350, level: 12, heroWeaponLevel: 5, otherWeaponLevel: 3, citadelHp: 1.5 });
   // La seconde souveraine entre pendant que la première occupe encore les défenses.
   const SECOND_THRONE_DELAY_MS = 3000;
 

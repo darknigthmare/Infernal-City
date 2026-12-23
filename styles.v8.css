@@ -2770,6 +2770,11 @@ button[aria-disabled="true"]:not(.build-tower-card) {
   border-left: 1px solid rgba(148, 163, 184, 0.28);
 }
 
+/* The composition is the longest entry by far. */
+#mission-status-panel #mission-next-wave-txt {
+  flex-grow: 3;
+}
+
 #mission-threat-txt {
   border-radius: 5px;
   color: #a7f3d0;

@@ -125,8 +125,11 @@ test('every wave schedules its counted, ordered queue on each map', () => {
       engine.configureWave(wave.number);
       const queue = engine.waveSpawnQueue;
       const lieutenants = queue.filter(entry => entry.type.startsWith('lieutenant_'));
+      // The saboteur runtime adds its own published, counted entries to the authored groups.
+      const threats = window.INFERNAL_CITY_SABOTEURS.schedule[ACT][wave.number] || [];
+      const threatCount = threats.reduce((sum, [, count]) => sum + count, 0);
       assert.equal(engine.waveSpawnTarget, queue.length);
-      assert.equal(queue.length, wave.groups.reduce((sum, group) => sum + group.count, 0) + lieutenants.length + wave.bosses.length);
+      assert.equal(queue.length, wave.groups.reduce((sum, group) => sum + group.count, 0) + lieutenants.length + threatCount + wave.bosses.length);
       assert.deepEqual(plain(lieutenants.map(entry => entry.type)), wave.lieutenant ? [wave.lieutenant] : []);
       const times = queue.map(entry => entry.atMs);
       assert.deepEqual(plain(times), plain(times).sort((left, right) => left - right));

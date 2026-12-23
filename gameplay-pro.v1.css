@@ -286,6 +286,8 @@
 
 .tutorial-coach .btn-text {
   flex: 0 0 auto;
+  width: auto;
+  max-width: 45%;
   min-height: 40px;
 }
 
@@ -356,8 +358,9 @@
 
   .tutorial-coach {
     left: 5px;
-    bottom: calc(172px + env(safe-area-inset-bottom));
-    width: calc(100% - 10px);
+    /* Above the phase controls: the first step asks to tap a card below them. */
+    bottom: calc(296px + env(safe-area-inset-bottom));
+    width: min(420px, calc(100% - 70px));
     padding: 7px 9px;
   }
 
