@@ -561,7 +561,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 <!-- /auto -->
 
 <!-- auto:bruitages -->
-- **Bruitages :** `playShoot()`, `playPlasma()`, `playRailgun()`, `playFlame()`, `playExplosion()`, `playPickup()`, `playAbility()`, `playOverdrive()`, `playNuke()`, `playFreeze()`, `playSlotSpin()`, `playDragonRoar()`, `playHurtVoice()`, `playRelationshipCue()`, `playUiClick()`, `playModalOpen()`, `playModalClose()`, `playTowerPlace()`, `playWaveStart()`, `playWaveClear()`, `playBossAlert()`, `playCommsBeep()`, `playTowerUpgrade()`, `playLevelUp()`, `playVictoryFanfare()`, `playDefeatStinger()`, `playShieldImpact()`, `playCitadelHeal()`, `playBossAttack()`, `playSynergyCombo()`.
+- **Bruitages :** `playShoot()`, `playPlasma()`, `playRailgun()`, `playFlame()`, `playExplosion()`, `playPickup()`, `playAbility()`, `playOverdrive()`, `playNuke()`, `playFreeze()`, `playSlotSpin()`, `playDragonRoar()`, `playHurtVoice()`, `playRelationshipCue()`, `playUiClick()`, `playModalOpen()`, `playModalClose()`, `playTowerPlace()`, `playWaveStart()`, `playWaveClear()`, `playBossAlert()`, `playCommsBeep()`, `playTowerUpgrade()`, `playLevelUp()`, `playVictoryFanfare()`, `playDefeatStinger()`, `playShieldImpact()`, `playCitadelHeal()`, `playBossAttack()`, `playSynergyCombo()`, `playMusicNote()`, `playMusicDrum()`.
 <!-- /auto -->
 
 ---
@@ -569,7 +569,7 @@ Titres au chargement ; plusieurs sont remplacés selon le contexte (victoire, d�
 ## 12. Visual Novel & Romances
 
 <!-- auto:romans -->
-- **Corpus :** 48 longs chapitres, soit trois pour chacune des 16 héroïnes de Haven, avec expressions, illustrations dédiées et souvenirs persistants sans effet en combat.
+- **Corpus :** 86 longs chapitres, soit trois pour chacune des 16 héroïnes de Haven, avec expressions, illustrations dédiées et souvenirs persistants sans effet en combat.
 <!-- /auto -->
 - **Révocation & pause :** disponibles à tout moment sur chaque graphe narratif.
 
