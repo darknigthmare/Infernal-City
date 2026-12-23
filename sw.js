@@ -51,6 +51,7 @@ const ESSENTIAL_PRECACHE_URLS = [
   './haven-maps-runtime.v1.js',
   './reverse-assault-runtime.v1.js',
   './act-three-runtime.v1.js',
+  './dlc-astral-runtime.v1.js',
   './pwa.v4.js',
   './assets/environment/infernal-city-approach-terrain.webp',
   './assets/environment/infernal-city-coastline.webp',

@@ -449,3 +449,37 @@ test('Acte III : verrouillé par défaut, puis lancé à la vague 21 après les 
   await expect(page.locator('#comms-line-txt')).toContainText('les Trônes ont signé un pacte');
   await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
 });
+
+test('DLC Cathédrale Astrale : lancer la campagne depuis le hub, poser ses tours et combattre', async ({ page }) => {
+  await beginCampaign(page);
+  await page.locator('#btn-open-hq').click();
+  await page.locator('#btn-dlc-hub-toggle').click();
+  const panel = page.locator('[data-dlc-campaign="astral_cathedral"]');
+  await expect(panel).toContainText('Réservés à cette campagne');
+  await panel.getByRole('radio', { name: /Béatrice/u }).check();
+  await panel.getByRole('button', { name: 'LANCER LA CAMPAGNE' }).click();
+
+  await expect(page.locator('#cinematic-title')).toHaveText('La Cathédrale qui sonne midi');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#cinematic-modal')).not.toHaveClass(/active/);
+  await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 1');
+  await expect(page.locator('.build-tower-card')).toHaveCount(22);
+  await expect(page.locator('#hero-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
+  await page.locator('.build-tower-card[data-tower-id="solar_organ"]').click();
+  await placeDefenses(page, 1);
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('COMBAT · VAGUE 1');
+  await expect(page.locator('#comms-line-txt')).toContainText('Les cloches sonnent');
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.selectedHero.id, game.worldLayout.id, game.placedTowers[0].id];
+  })).toEqual(['beatrice', 'astral_parvis_solaire', 'solar_organ']);
+
+  // Quitter le pack rend la campagne principale telle qu’elle était.
+  await page.evaluate(() => window.__INFERNAL_CITY_GAME__.openMissionBriefing());
+  expect(await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.activeCampaignId, game.selectedHero.id, game.dlcRun];
+  })).toEqual(['four_gates', 'aria', null]);
+});

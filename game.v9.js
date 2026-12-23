@@ -3797,7 +3797,7 @@ class GameEngine {
       card.setAttribute('aria-label', `${t.name}, coût ${t.cost} Bio-Coins. ${t.desc}`);
       card.setAttribute('aria-pressed', String(isSelected));
       card.tabIndex = isSelected ? 0 : -1;
-      const iconPath = ['assets', 'icons', 'towers', `${t.id}.png`].join('/');
+      const iconPath = t.iconSrc || ['assets', 'icons', 'towers', `${t.id}.png`].join('/');
       card.innerHTML = `<span class="icon" aria-hidden="true"><img src="${iconPath}" alt="" decoding="async"></span><span class="tower-name">${t.name}</span><span class="cost">${t.cost}🪙</span>`;
       card.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -13398,7 +13398,7 @@ class GameEngine {
         const icon = document.createElement('div');
         icon.className = 'icon';
         const iconImg = document.createElement('img');
-        iconImg.src = ['assets', 'icons', 'weapons', `${wp.id}.png`].join('/');
+        iconImg.src = WEAPONS_DATA[wp.id]?.iconSrc || ['assets', 'icons', 'weapons', `${wp.id}.png`].join('/');
         iconImg.alt = '';
         iconImg.decoding = 'async';
         icon.appendChild(iconImg);
