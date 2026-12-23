@@ -925,7 +925,9 @@
     wave: (index + 1) * 2,
     bossId,
     routePolicy: index % 2 === 0 ? 'primary' : 'farthest',
-    deterministic: true
+    deterministic: true,
+    // The first Thrones meet a bare opening arsenal: their health ramps up to full by wave 10.
+    hpMultiplier: [0.5, 0.6, 0.75, 0.9][index] || 1
   }));
 
   const tenThronesCampaign = {
@@ -937,6 +939,9 @@
     deterministic: true,
     seedPolicy: 'infernal-city.ten-thrones.v1',
     bossSchedule,
+    // The city plate is twice as wide as the keep these volleys were written for, so it
+    // catches whole fans of bullets: each one only counts for half.
+    citadelVolleyMultiplier: 0.5,
     completionRewards: {
       score: 12000,
       metaCoins: 500,

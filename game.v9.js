@@ -3258,7 +3258,7 @@ class GameEngine {
     if (this.canvas) {
       this.canvas.tabIndex = 0;
       this.canvas.setAttribute('role', 'application');
-      this.canvas.setAttribute('aria-label', 'Champ de bataille. Faites glisser ou utilisez Z Q S D pour déplacer la caméra. Utilisez la molette, un pincement, plus ou moins pour zoomer, et zéro pour tout cadrer. Un clic ou toucher bref construit ou gère une défense. Les flèches déplacent le curseur de construction.');
+      this.canvas.setAttribute('aria-label', 'Champ de bataille. Faites glisser ou utilisez Z Q S D (ou W A S D selon le clavier choisi) pour déplacer la caméra. Utilisez la molette, un pincement, plus ou moins pour zoomer, et zéro pour tout cadrer. Un clic ou toucher bref construit ou gère une défense. Les flèches déplacent le curseur de construction.');
       this.canvas.setAttribute('aria-keyshortcuts', 'B W A S D + - 0');
       this.cameraPointers = new Map();
       this.cameraGesture = null;
@@ -6128,6 +6128,10 @@ class GameEngine {
       damage *= this.getRunModifierProduct('artilleryDamageMultiplier');
     }
     if (Number.isFinite(options.hpMultiplier)) hp *= options.hpMultiplier;
+    if (isBoss && !this.activeBossHuntId && !this.dailyChallenge && !this.isTowerMode && !this.endlessMode) {
+      const scheduled = this.getCampaignDefinition()?.bossSchedule?.find?.(entry => entry.bossId === type && entry.wave === this.wave);
+      hp *= Number(scheduled?.hpMultiplier) || 1;
+    }
     const enemy = {
       x: start.x,
       y: start.y,
@@ -6478,9 +6482,13 @@ class GameEngine {
 
       if (Math.hypot(this.citadel.x - b.x, this.citadel.y - b.y) < this.citadel.radius + b.radius) {
         if (!this.isOverdriveActive && this.invincibleTimer <= 0) {
-          this.damageCitadel(b.damage);
+          const volleyMultiplier = Number.isFinite(b.bossPhase)
+            ? (Number(this.getCampaignDefinition()?.citadelVolleyMultiplier) || 1)
+            : 1;
+          const impact = b.damage * volleyMultiplier;
+          this.damageCitadel(impact);
           audio.playHurtVoice();
-          this.addFloatingText(`-${Math.max(1, Math.round(b.damage))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+          this.addFloatingText(`-${Math.max(1, Math.round(impact))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
           this.updateHUD();
         }
         this.enemyBullets.splice(i, 1);
@@ -6622,7 +6630,10 @@ class GameEngine {
         label: 'AURA DE BRAISE'
       });
       result.affected = 1;
-    } else if (definition.id === 'umbrael' && (trigger === 'phase' || boss.patternIndex % 2 === 1)) {
+    } else if (definition.id === 'umbrael' && (trigger === 'phase'
+      || (boss.patternIndex % 2 === 1 && !(boss.stealthTimer > 0) && !(boss.veilCooldown > 0)))) {
+      // The veil always lifts for a few seconds: she must stay hittable between two volleys.
+      boss.veilCooldown = 3.4;
       boss.stealthTimer = Math.max(Number(boss.stealthTimer) || 0, 1.8 + (phase * 0.65));
       boss.markedTimer = 0;
       result.affected = 1;
@@ -6632,7 +6643,7 @@ class GameEngine {
           x: defense.x,
           y: defense.y,
           radius: 72 + (phase * 9),
-          damage: 9 + (phase * 4),
+          damage: 6 + (phase * 2),
           life: 5.5 + index,
           tickTimer: 0,
           color: boss.color,
@@ -6774,6 +6785,8 @@ class GameEngine {
       }
       if (e.stealthTimer > 0) {
         e.stealthTimer = Math.max(0, e.stealthTimer - dt);
+      } else if (e.veilCooldown > 0) {
+        e.veilCooldown = Math.max(0, e.veilCooldown - dt);
       }
       if (e.ccImmunityTimer > 0) e.ccImmunityTimer = Math.max(0, e.ccImmunityTimer - dt);
       if (e.stunTimer > 0) {
@@ -7185,6 +7198,9 @@ class GameEngine {
   }
 
   updateBossHazards(dt) {
+    this.placedTowers.forEach(defense => {
+      if (defense.hazardGraceTimer > 0) defense.hazardGraceTimer -= dt;
+    });
     for (let index = this.bossHazards.length - 1; index >= 0; index--) {
       const hazard = this.bossHazards[index];
       hazard.life -= dt;
@@ -7194,6 +7210,9 @@ class GameEngine {
         this.placedTowers.slice().forEach(defense => {
           if (Math.hypot(defense.x - hazard.x, defense.y - hazard.y) > hazard.radius + defense.radius) return;
           if (defense.ultimateInvulnerableTimer > 0) return;
+          // Overlapping zones do not stack: a dense battery is worn down, not erased.
+          if (defense.hazardGraceTimer > 0) return;
+          defense.hazardGraceTimer = 0.55;
           defense.hp -= hazard.damage;
           this.addFloatingText(
             `${hazard.label || 'MIASME'} -${hazard.damage}`,

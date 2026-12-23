@@ -139,3 +139,40 @@ test('coherence: the shell speaks French and never shows HP or build jargon', ()
   const text = html.replace(/<[^>]+>/gu, ' ');
   [/\bHP\b/u, /\bruns?\b/iu, /backup/iu, /gameplay/iu].forEach(term => assert.doesNotMatch(text, term));
 });
+
+test('balance: Umbrael always stays hittable between two veils', () => {
+  const { engine } = load();
+  const definition = engine.getBossDefinition('umbrael');
+  const boss = unit({ type: 'umbrael', isBoss: true, patternIndex: 0 });
+  let visible = 0;
+  for (let time = 0; time < 40; time += 0.1) {
+    if (Math.round(time * 10) % 11 === 0) { boss.patternIndex++; engine.applyBossSignature(boss, definition, 3, 'pattern'); }
+    if (boss.stealthTimer > 0) boss.stealthTimer = Math.max(0, boss.stealthTimer - 0.1);
+    else { visible += 0.1; boss.veilCooldown = Math.max(0, (boss.veilCooldown || 0) - 0.1); }
+  }
+  assert.ok(visible > 14, `visible ${visible.toFixed(1)} s out of 40`);
+});
+
+test('balance: overlapping boss zones wear a defense down once per tick', () => {
+  const { engine, TOWER_TYPES } = load();
+  const defense = engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, 300, 300);
+  engine.placedTowers = [defense];
+  const before = defense.hp;
+  engine.bossHazards = Array.from({ length: 4 }, () => ({ x: 300, y: 300, radius: 80, damage: 10, life: 5, tickTimer: 0.6, color: '#fff' }));
+  engine.updateBossHazards(0.016);
+  assert.equal(defense.hp, before - 10);
+});
+
+test('balance: Dix Trônes softens boss volleys and its first Thrones, other campaigns do not', () => {
+  const { engine } = load();
+  const hit = campaignId => {
+    engine.activeCampaignId = campaignId;
+    engine.citadel.hp = engine.citadel.maxHp = 500;
+    engine.enemyBullets = [{ x: engine.citadel.x, y: engine.citadel.y, vx: 0, vy: 0, damage: 20, radius: 8, bossPhase: 1, color: '#fff' }];
+    engine.updateEnemyBullets(0.016);
+    return 500 - engine.citadel.hp;
+  };
+  assert.equal(hit('ten_thrones') * 2, hit(null));
+  const ramp = engine.getCampaignDefinition('ten_thrones').bossSchedule.map(entry => entry.hpMultiplier);
+  assert.deepEqual([...ramp], [0.5, 0.6, 0.75, 0.9, 1, 1, 1, 1, 1, 1]);
+});
