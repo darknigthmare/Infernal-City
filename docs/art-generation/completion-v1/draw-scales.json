@@ -7,6 +7,12 @@
       "key": "heroes/aria",
       "sha256": "f416ad41b9080d1d38d0dae65552d15c38766923dcda0ff93ef4fc6474fe0876",
       "drawScale": 1.1143,
+      "drawAnchor": [
+        -0.0075,
+        -0.0012,
+        0.0486,
+        0.0036
+      ],
       "old": {
         "src": "assets/animations/smooth/hero-smooth-01.png",
         "sha256": "282ea75d03fcce4053d2bb5a43119c540d97e80fb2ec9e59fa52969064756417",
@@ -48,6 +54,12 @@
       "key": "heroes/kira",
       "sha256": "177b1238c1960e02b7d163d71c27ebc3ce7abf595d0eb85313807e308b3bd5cb",
       "drawScale": 1.3267,
+      "drawAnchor": [
+        0.0199,
+        -0.0016,
+        0.2014,
+        -0.0355
+      ],
       "old": {
         "src": "assets/animations/smooth/hero-smooth-01.png",
         "sha256": "282ea75d03fcce4053d2bb5a43119c540d97e80fb2ec9e59fa52969064756417",
@@ -89,6 +101,12 @@
       "key": "heroes/rin",
       "sha256": "18c00c4ada9b2bb0943c947eb3b691863e86a5803f4bbc38f08dbbe824724b98",
       "drawScale": 1.0979,
+      "drawAnchor": [
+        0.0001,
+        0.0005,
+        0.0463,
+        -0.0049
+      ],
       "old": {
         "src": "assets/animations/smooth/hero-smooth-01.png",
         "sha256": "282ea75d03fcce4053d2bb5a43119c540d97e80fb2ec9e59fa52969064756417",
@@ -130,6 +148,12 @@
       "key": "heroes/selene",
       "sha256": "4769e085b75874ecd0be128f4e8b7c3c732aaf52d5d2933d9aa78d0e267223ad",
       "drawScale": 0.9097,
+      "drawAnchor": [
+        0.0463,
+        -0.0018,
+        -0.0012,
+        -0.0028
+      ],
       "old": {
         "src": "assets/animations/smooth/hero-smooth-01.png",
         "sha256": "282ea75d03fcce4053d2bb5a43119c540d97e80fb2ec9e59fa52969064756417",
@@ -171,6 +195,12 @@
       "key": "heroes/vespera",
       "sha256": "90b641834b6f49e2d893cccdb0f0a55c619b120bc05e123f944c81f79202eb14",
       "drawScale": 0.9376,
+      "drawAnchor": [
+        0.0199,
+        0.0016,
+        0.0598,
+        0.0003
+      ],
       "old": {
         "src": "assets/animations/smooth/hero-smooth-02.png",
         "sha256": "2b82c9800c74de2d08843598251232e9f69754b689e361c1a913fafb02a408a6",
@@ -212,6 +242,12 @@
       "key": "heroes/carmilla",
       "sha256": "60ed8bf0ce3cfd5d57c2be7dd7ee8c754ed8450193df4f3d89f4763eecfd0359",
       "drawScale": 0.9318,
+      "drawAnchor": [
+        -0.0007,
+        -0.0001,
+        0.0008,
+        0.0006
+      ],
       "old": {
         "src": "assets/animations/smooth/hero-smooth-02.png",
         "sha256": "2b82c9800c74de2d08843598251232e9f69754b689e361c1a913fafb02a408a6",
@@ -1237,6 +1273,12 @@
       "key": "enemies/bioforge_scarab",
       "sha256": "6e611c1857d120a11924cbe54d65033866edfc24ed306f0ba0adbadace964548",
       "drawScale": 1.1128,
+      "drawAnchor": [
+        0.0316,
+        0.0005,
+        0.0279,
+        -0.0019
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/bioforge_scarab.webp",
         "sha256": "d2cc792c9e02d94a3f11fda54d73866b0cb55f2af54159be2e3270b0a098b788",
@@ -1278,6 +1320,12 @@
       "key": "enemies/bioforge_hound",
       "sha256": "c57c97698b21e15f9a2fc39222b048eba7d82f0a4998e85fb82050c6b0bb42da",
       "drawScale": 1.0237,
+      "drawAnchor": [
+        0.0339,
+        0.0012,
+        -0.0292,
+        -0.001
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/bioforge_hound.webp",
         "sha256": "f4b8c3b10ada9f3ad51138d7b7d1b98017b65558d948ead9546854023369086c",
@@ -1319,6 +1367,12 @@
       "key": "enemies/bioforge_stitcher",
       "sha256": "d3440cdba49816b7b7f32d88e551017696b2f88346f823f4e1879c9a5803688c",
       "drawScale": 1.3908,
+      "drawAnchor": [
+        0.0782,
+        -0.021,
+        0.0507,
+        -0.0223
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/bioforge_stitcher.webp",
         "sha256": "705615d8afb9339c903b14eff2bab95335458a3c1816f35e6b3be7abc22b38c5",
@@ -1360,6 +1414,12 @@
       "key": "enemies/bioforge_carapace",
       "sha256": "759d793a0b54e2c936709a3d045c471a3a72eb6897f6764732be946d28b3d945",
       "drawScale": 1.1976,
+      "drawAnchor": [
+        0.0554,
+        -0.0072,
+        0.0274,
+        -0.0064
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/bioforge_carapace.webp",
         "sha256": "d2453747881f1c50a516a252e7e1565d814089c32b4e0cf4cbd0fdf2b4e4ca4b",
@@ -1401,6 +1461,12 @@
       "key": "enemies/bioforge_broodmother",
       "sha256": "54a861a7df2ebc363080ddab140f1945056210d7328e14af78a7745bfaefc2a5",
       "drawScale": 1.4437,
+      "drawAnchor": [
+        0.0008,
+        -0.0021,
+        0.019,
+        -0.001
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/bioforge_broodmother.webp",
         "sha256": "477db264f891c28b985c20f61705a5c54649a689e9f056f1af23632679698f67",
@@ -1442,6 +1508,12 @@
       "key": "enemies/ossuary_bone_thrall",
       "sha256": "300a139458d512b439fb9a0239a760800faff568104d1ee4e24c52959f477e9f",
       "drawScale": 1.4363,
+      "drawAnchor": [
+        0.155,
+        -0.0484,
+        0.0554,
+        -0.0173
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ossuary_bone_thrall.webp",
         "sha256": "076a222c3b71c31665c55a3e5f87a6d7f5db1f80664004bd0f389ea0167120b5",
@@ -1483,6 +1555,12 @@
       "key": "enemies/ossuary_spine_archer",
       "sha256": "cefe4a1642ed3ad05a11002542f5d056b785b03d0438d9e67bd8ebe7a3e9c15a",
       "drawScale": 1.3859,
+      "drawAnchor": [
+        0.0502,
+        -0.0081,
+        0.0499,
+        -0.0084
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ossuary_spine_archer.webp",
         "sha256": "2ceebb06219928c3b7848783cc80c62121d4ce1226cf368aca9819800c9eb9a6",
@@ -1524,6 +1602,12 @@
       "key": "enemies/ossuary_funeral_chantress",
       "sha256": "13bcf12664a2c1ef55fd0abc0dab6c34dd1ce930d135929b1706fd10db440a1f",
       "drawScale": 1.5235,
+      "drawAnchor": [
+        0.0783,
+        -0.0056,
+        0.0221,
+        0.0061
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ossuary_funeral_chantress.webp",
         "sha256": "49a8b1eb81bb644370e21ae9d1eaa71180d1206aeb396b14bac2c5a4a8f47cf1",
@@ -1565,6 +1649,12 @@
       "key": "enemies/ossuary_sarcophagus_knight",
       "sha256": "626ddaf72d22830b22cde8ba2427e61dccf1788621d111eeb5d7b1134b05361f",
       "drawScale": 1.4263,
+      "drawAnchor": [
+        0.1094,
+        -0.023,
+        0.0598,
+        -0.0134
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ossuary_sarcophagus_knight.webp",
         "sha256": "711f9ba321f3e4d329cb84c440327dbe08b8b2b7f05ae411c363238f8b99bb72",
@@ -1606,6 +1696,12 @@
       "key": "enemies/ossuary_grave_architect",
       "sha256": "5879babd3b2bcbbbaf34c59b50b0d6eaa8af14893a248524a1075c6161d4e022",
       "drawScale": 1.5027,
+      "drawAnchor": [
+        0.0748,
+        -0.0022,
+        0.0307,
+        -0.0014
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ossuary_grave_architect.webp",
         "sha256": "df632afa569f62727ed04c58500b697345766499d9ad1fab9aca4672ffcd21d9",
@@ -1647,6 +1743,12 @@
       "key": "enemies/void_mote",
       "sha256": "323d5d05d3aa6f044e1363a32ef6022ebc0c2957c9213ca322228da6896fbaca",
       "drawScale": 1.3395,
+      "drawAnchor": [
+        0.0223,
+        0.0,
+        0.0136,
+        -0.0087
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/void_mote.webp",
         "sha256": "c00f639b206a1f630c6d714da0945c2229c906b111b46d24b699b2678616a54d",
@@ -1688,6 +1790,12 @@
       "key": "enemies/void_phasewalker",
       "sha256": "723bfbbad7a5b17108ffcc2d759321bd5eb9906fb9c5138c19cfd21409739b1e",
       "drawScale": 1.5025,
+      "drawAnchor": [
+        0.0842,
+        -0.0151,
+        0.0031,
+        -0.0054
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/void_phasewalker.webp",
         "sha256": "c255208e60deaae35738ada46c93f1afdbfe37b15e765ea771d507ac5c29b4f3",
@@ -1729,6 +1837,12 @@
       "key": "enemies/void_nullifier",
       "sha256": "6a42d257d1bf7052a131504598625a8bb57612a5a9afe78a298e89e5fc483e26",
       "drawScale": 1.5704,
+      "drawAnchor": [
+        0.0961,
+        -0.026,
+        0.0294,
+        -0.0326
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/void_nullifier.webp",
         "sha256": "ddab561018c898a55b9ca9113486bd4c7ccd2c19472bb6cd78df9196b230db05",
@@ -1770,6 +1884,12 @@
       "key": "enemies/void_gravity_maw",
       "sha256": "c7f44c408f44d7f27dd0bd2f01c7837d901988143362ab0109fd7b0a81849c56",
       "drawScale": 1.6706,
+      "drawAnchor": [
+        0.1463,
+        -0.0359,
+        0.0859,
+        -0.0637
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/void_gravity_maw.webp",
         "sha256": "28c5a2c1f1f7e99f1ae626f9b298071ea3169537fcf08b2b6bdcab89cecbfac0",
@@ -1811,6 +1931,12 @@
       "key": "enemies/void_horizon_oracle",
       "sha256": "85001a5da2648246da41790f74d6d00c6a770b11467c1a68b8c74d370b8001d5",
       "drawScale": 1.6663,
+      "drawAnchor": [
+        0.0948,
+        -0.0003,
+        0.0469,
+        -0.0069
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/void_horizon_oracle.webp",
         "sha256": "ef37ad0e908e1f6d4c9497eec2b866a591796e275f0bf079819e77c8fba9b71f",
@@ -1852,6 +1978,12 @@
       "key": "enemies/infernal_ember_imp",
       "sha256": "0947d960a9a3c1b7cf2a877a806b05744a13aca5efff89f330afb6ff9f8b39c6",
       "drawScale": 1.1217,
+      "drawAnchor": [
+        0.0849,
+        -0.0203,
+        0.0329,
+        -0.0091
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/infernal_ember_imp.webp",
         "sha256": "318a125356a0d27475ba9085a65d01f074f14a27c154cd5a80b53903334882a2",
@@ -1893,6 +2025,12 @@
       "key": "enemies/infernal_cinder_hound",
       "sha256": "5961473ada87f009fa87abb53898e3e3116692941bc8013e7f9939b58b841bcf",
       "drawScale": 1.191,
+      "drawAnchor": [
+        0.0317,
+        -0.0006,
+        0.038,
+        -0.0003
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/infernal_cinder_hound.webp",
         "sha256": "f068b48d629c459a6b634feac65e79312d3389e292f5c880be90822688e564c3",
@@ -1934,6 +2072,12 @@
       "key": "enemies/infernal_brazier_flagellant",
       "sha256": "e5b185420217b8f11b599b1f06f856f38ddcdef98f1056b03576944eaf6fbbbb",
       "drawScale": 1.1661,
+      "drawAnchor": [
+        0.0598,
+        -0.0072,
+        0.0467,
+        -0.0184
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/infernal_brazier_flagellant.webp",
         "sha256": "76008587c29ea3853a8856a37693ec4f511e36883d2a6d36ba8f7ac96d5d98ad",
@@ -1975,6 +2119,12 @@
       "key": "enemies/infernal_gehenna_guard",
       "sha256": "05a7e190244e788a6689ee4c38d21be1f9845ffda26af3bdc6cd84ea6fa25545",
       "drawScale": 1.3885,
+      "drawAnchor": [
+        0.074,
+        -0.0031,
+        0.0119,
+        -0.0008
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/infernal_gehenna_guard.webp",
         "sha256": "c542d1b71086db0985519eb4dc8ec7c2ded80c931d1ded19c1392394f7fcbd0c",
@@ -2016,6 +2166,12 @@
       "key": "enemies/infernal_brimstone_magus",
       "sha256": "12872d3be89467076baa35b14ac79ed22efb8e132ff5708ecf862ddba3825fe8",
       "drawScale": 1.2909,
+      "drawAnchor": [
+        0.0878,
+        -0.0061,
+        0.0287,
+        -0.0011
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/infernal_brimstone_magus.webp",
         "sha256": "9b9f2f8b4b9f9d10c16687719e785f5ae0258b31b9fc5d1007c59abb7616df18",
@@ -2057,6 +2213,12 @@
       "key": "enemies/shadow_shardling",
       "sha256": "b01fcfd06f1f34909e6e5df6943932424d79a0c0c547611db9762ad709e5cc7d",
       "drawScale": 1.4465,
+      "drawAnchor": [
+        0.0463,
+        -0.0096,
+        0.068,
+        0.0006
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/shadow_shardling.webp",
         "sha256": "54ceedb65cff7276dc98c6e0d2a0d868c4ccee977916e6a3cc64bfc2ca1852c0",
@@ -2098,6 +2260,12 @@
       "key": "enemies/shadow_blinkblade",
       "sha256": "a2cc2a2a8b0ea694a3357b9beb8e4af12009c1e8baa7b183da64620179edc08c",
       "drawScale": 1.8892,
+      "drawAnchor": [
+        0.104,
+        -0.0287,
+        0.0889,
+        -0.032
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/shadow_blinkblade.webp",
         "sha256": "f4942aa057debafdb6d35f41571e0ea469d0e6c3ad465060cb06f39528a3d748",
@@ -2139,6 +2307,12 @@
       "key": "enemies/shadow_veil_specter",
       "sha256": "4f1fff6bd626012e750ff41e2e90762d9d2d828ebd2fa5ab51552042f0555faf",
       "drawScale": 1.5923,
+      "drawAnchor": [
+        0.1779,
+        -0.0217,
+        0.0661,
+        -0.0114
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/shadow_veil_specter.webp",
         "sha256": "c0e258a7bf181d9a46e1a13fce70a4f72042f6444159a682d1417fc29d75c3c6",
@@ -2180,6 +2354,12 @@
       "key": "enemies/shadow_black_lamplighter",
       "sha256": "46e0fb31c9aa449cc8a03251db6dc10c2cb4deca6a98837f6d078db21a08e781",
       "drawScale": 1.4259,
+      "drawAnchor": [
+        0.2341,
+        -0.0593,
+        0.1213,
+        -0.0631
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/shadow_black_lamplighter.webp",
         "sha256": "95d07b0c31df62aac7ff2fc441c6d7bdc8d96b5873b2fc6c8ea9e48039dbc94a",
@@ -2221,6 +2401,12 @@
       "key": "enemies/shadow_eclipse_sniper",
       "sha256": "95e16eafd4e397d1708ee970d229ab7831ecb4ef24e190aca82667db2d02011b",
       "drawScale": 1.6887,
+      "drawAnchor": [
+        0.0784,
+        -0.001,
+        0.0372,
+        -0.002
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/shadow_eclipse_sniper.webp",
         "sha256": "1f19899e632c9a58b5ebf81eb23983d7a1d2aa078331b5ddefb7fe72fa5c08b3",
@@ -2262,6 +2448,12 @@
       "key": "enemies/plague_miasma_rat",
       "sha256": "34feaa485d2cfa061753daeba71816b07ca70cd349cc434594b235cf25bffd0e",
       "drawScale": 1.396,
+      "drawAnchor": [
+        0.0264,
+        -0.0007,
+        0.0452,
+        -0.0016
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/plague_miasma_rat.webp",
         "sha256": "fbed2ba419e00774afb7c50b987c28c9e1ff4e1bdbd7f876ba9b1b24fe4f46c4",
@@ -2303,6 +2495,12 @@
       "key": "enemies/plague_pustule_bearer",
       "sha256": "06df2989f2f18cfca0ddff93fc19be0f1f54951c74a149ac5096b751177ffe6b",
       "drawScale": 1.4188,
+      "drawAnchor": [
+        0.0018,
+        -0.0009,
+        0.0356,
+        -0.0027
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/plague_pustule_bearer.webp",
         "sha256": "2e7da24df195571dea421d23cb03779cfa9ee594282e5f64e94b1040c71e6887",
@@ -2344,6 +2542,12 @@
       "key": "enemies/plague_septic_surgeon",
       "sha256": "a33376b68636144fb694d991f70a65a0994c0ea3578902ac7bc4a4719baf4abf",
       "drawScale": 1.7679,
+      "drawAnchor": [
+        0.0348,
+        -0.0021,
+        0.0447,
+        -0.0015
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/plague_septic_surgeon.webp",
         "sha256": "8229575d2d4a111c5782316a15bdbb2f50d93b6007ec496606b7a8bae8f670e6",
@@ -2385,6 +2589,12 @@
       "key": "enemies/plague_fungal_colossus",
       "sha256": "e719767d4cb9b20cc08280b68674421d58c62e2b7fdc7d38d134265fb6e8c6f7",
       "drawScale": 1.6169,
+      "drawAnchor": [
+        0.0187,
+        0.0006,
+        0.0258,
+        -0.0002
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/plague_fungal_colossus.webp",
         "sha256": "39a840683cff6bcda4e0f690431c61d56c05f0010fb82ec413f15398b6962cfd",
@@ -2426,6 +2636,12 @@
       "key": "enemies/plague_canker_sower",
       "sha256": "97bff2ad693ac22bc2fa624c22e3288879499723013d731c9eda229a7501b96d",
       "drawScale": 1.5193,
+      "drawAnchor": [
+        0.0329,
+        0.0011,
+        0.023,
+        -0.0024
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/plague_canker_sower.webp",
         "sha256": "61d8cb8147e6e6390939fc68946615cab2de4c2de6cbbc6f15a4baae1025a038",
@@ -2467,6 +2683,12 @@
       "key": "enemies/dreadtide_drowned_deckhand",
       "sha256": "d625a180a1077ba55aa91baaf2a3f4f83627563ca3883bae91de41af8ece5503",
       "drawScale": 1.0141,
+      "drawAnchor": [
+        -0.0142,
+        0.0029,
+        0.0079,
+        -0.0048
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/dreadtide_drowned_deckhand.webp",
         "sha256": "04e484ad2463469c8c09e1344a6dc0c0029f5a0bf71012b237c235a2ba8f4b8b",
@@ -2508,6 +2730,12 @@
       "key": "enemies/dreadtide_reef_cutlass",
       "sha256": "058e7c4064d8d50bc5c6170f11ca326f04ea0f645155e5b217deead8fc8184cc",
       "drawScale": 1.3677,
+      "drawAnchor": [
+        0.0162,
+        0.002,
+        0.0082,
+        -0.0087
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/dreadtide_reef_cutlass.webp",
         "sha256": "b3fe10d8f7fdda816688738d3e00c628623b227bdb6d9cdd69c83b906cda60b5",
@@ -2549,6 +2777,12 @@
       "key": "enemies/dreadtide_abyss_harpooner",
       "sha256": "e89065e1bab068a5ddb3c453be99452f5bdb292b6a4b1fa0d6253b54b0237238",
       "drawScale": 1.1694,
+      "drawAnchor": [
+        0.0291,
+        0.0008,
+        0.0179,
+        -0.0044
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/dreadtide_abyss_harpooner.webp",
         "sha256": "b22d1bf317fe889ce8632f34f280b8c42fefdb45f2f625ae9619c66243187bc8",
@@ -2590,6 +2824,12 @@
       "key": "enemies/dreadtide_coral_bulwark",
       "sha256": "148376555e86f4bab99df7dba7da5aad28e06c182f42af5be3695d2891021cd3",
       "drawScale": 1.2301,
+      "drawAnchor": [
+        0.0134,
+        0.0015,
+        -0.0115,
+        -0.0048
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/dreadtide_coral_bulwark.webp",
         "sha256": "94f74466d30aab930af0707efe60bb19541c29598e5e38f48b52e1bd4f5e027c",
@@ -2631,6 +2871,12 @@
       "key": "enemies/dreadtide_ghost_cannoneer",
       "sha256": "4d72ff8a35ea30b2a0e7ef3383b1ebefc59a4a55affc7c0a5bacdcb80ed2831c",
       "drawScale": 1.4967,
+      "drawAnchor": [
+        0.0117,
+        0.0005,
+        0.0077,
+        -0.001
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/dreadtide_ghost_cannoneer.webp",
         "sha256": "72ffcf06ee0919aae3a1bdff79f8fe48312d51d93089a1bce3bbc3ae8199125b",
@@ -2672,6 +2918,12 @@
       "key": "enemies/quantum_qubit_drone",
       "sha256": "c0a16ae1615d56932a47eeb31c36c08c990c965ea177cff75cdb184653bc911c",
       "drawScale": 1.2399,
+      "drawAnchor": [
+        0.1001,
+        -0.015,
+        0.0173,
+        0.0001
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/quantum_qubit_drone.webp",
         "sha256": "2ec66821b74ac7afe4b40b65c198c8c585112302f0ca5c7b96b7872d9a1bd36f",
@@ -2713,6 +2965,12 @@
       "key": "enemies/quantum_lag_runner",
       "sha256": "27aee4c8ef126c695ad27244ca7d899bfa4c997ca41933085e62dd3ff07de67e",
       "drawScale": 1.3444,
+      "drawAnchor": [
+        0.0852,
+        -0.0106,
+        0.0488,
+        -0.0205
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/quantum_lag_runner.webp",
         "sha256": "aba2ca39ab067721891dc986d4287a59174c6a80bde96c31fcbc8f41870af5fb",
@@ -2754,6 +3012,12 @@
       "key": "enemies/quantum_chronal_jammer",
       "sha256": "773031b08a2237ddb617db1ad14748b87f4abe43fe219a6ed6dfb61680719ec3",
       "drawScale": 1.6706,
+      "drawAnchor": [
+        0.0183,
+        -0.0004,
+        0.0228,
+        -0.0091
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/quantum_chronal_jammer.webp",
         "sha256": "d1cebe8b75632dd54b64912ae24f0e46f91e9c2e7c7b482402b8bbfe13f527e2",
@@ -2795,6 +3059,12 @@
       "key": "enemies/quantum_entangled_sentinel",
       "sha256": "df325f499cf087b27feceae279df07fa7127d07d54435322eb7fe08f26efa98c",
       "drawScale": 1.3523,
+      "drawAnchor": [
+        0.0864,
+        -0.0158,
+        0.0416,
+        -0.0159
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/quantum_entangled_sentinel.webp",
         "sha256": "704bff0389bb2d5bf597d804e32b5b8e2115693b9dde6a2c4b639f114bfa8bfb",
@@ -2836,6 +3106,12 @@
       "key": "enemies/quantum_paradox_markswoman",
       "sha256": "0fe4c2d4ec4120320da34378979ce272cd0eec00913cca5b5ae00277f556fa7c",
       "drawScale": 1.5847,
+      "drawAnchor": [
+        0.075,
+        -0.0003,
+        0.0456,
+        -0.0018
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/quantum_paradox_markswoman.webp",
         "sha256": "8c74cb8191b4a647397b66b6a5868a936ba3900e17c387499b368bd1bce785b2",
@@ -2877,6 +3153,12 @@
       "key": "enemies/ash_ember_wisp",
       "sha256": "0968babfafaa4edaaad56ab6c526b02b32e669b617a09583f5dc33bab71aa37b",
       "drawScale": 1.2295,
+      "drawAnchor": [
+        0.0489,
+        -0.0042,
+        0.0173,
+        -0.001
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ash_ember_wisp.webp",
         "sha256": "f88fa1bc367ae4441ba766e236787141e052d28e4d7638295ace948f2234bc35",
@@ -2918,6 +3200,12 @@
       "key": "enemies/ash_cinder_dervish",
       "sha256": "a413f8815894d3040cbb1dda50b97f84844e8c7502526bc7eb7b808c756ca563",
       "drawScale": 1.5936,
+      "drawAnchor": [
+        0.0189,
+        0.002,
+        0.0151,
+        -0.0063
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ash_cinder_dervish.webp",
         "sha256": "d63a7605e43321e497beb226c90011aac6d2a620841d003172d8e4d345e84150",
@@ -2959,6 +3247,12 @@
       "key": "enemies/ash_mirage_weaver",
       "sha256": "2c8406457481fe3ad7f1ee6f02abea5beebc70fba7177d956a7154f19f1c5a10",
       "drawScale": 1.4215,
+      "drawAnchor": [
+        0.0484,
+        -0.0007,
+        0.0071,
+        0.0003
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ash_mirage_weaver.webp",
         "sha256": "8038a0094fd47debb6b28be0536b43dd693e2667a7d3668b989c17cb45c8e8e9",
@@ -3000,6 +3294,12 @@
       "key": "enemies/ash_censer_ifrit",
       "sha256": "3d91833969a54a0db38f6d122d5e378c8d1c3420edccc4e6b061a7a5b1a7a476",
       "drawScale": 1.3715,
+      "drawAnchor": [
+        0.0336,
+        -0.0024,
+        0.0657,
+        -0.0011
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ash_censer_ifrit.webp",
         "sha256": "35087c7ad39c3ef13bc53a373c4bb70dc2ee8e491792985faa0d949daab8f4e2",
@@ -3041,6 +3341,12 @@
       "key": "enemies/ash_wish_artillerist",
       "sha256": "0569c6f2c22bc95b696fd0012c34f2c6bb73ed961d29586d3cd3cc59fc9a3a9a",
       "drawScale": 1.2254,
+      "drawAnchor": [
+        0.0365,
+        0.0002,
+        0.0341,
+        -0.0031
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/ash_wish_artillerist.webp",
         "sha256": "7c721b3b3987776d83db7504ab9a70ca1ec41de90bf47d12375282f02fb51aeb",
@@ -3082,6 +3388,12 @@
       "key": "enemies/nightmare_dream_claw",
       "sha256": "8366b819ba2b8630cd6a10436e9dd71c2a5e710f2930994bd687437a768d712f",
       "drawScale": 0.9484,
+      "drawAnchor": [
+        0.0109,
+        -0.0001,
+        -0.0005,
+        -0.0027
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/nightmare_dream_claw.webp",
         "sha256": "5583fc995a54bbdfe19c0115a22608ad4fbc4fef8523d75533309eb9bc84d3ae",
@@ -3123,6 +3435,12 @@
       "key": "enemies/nightmare_screaming_sleepwalker",
       "sha256": "14e28256607e7bdcc444ff53934d1a62eb38338f2dd883f16a194040d3988293",
       "drawScale": 1.0475,
+      "drawAnchor": [
+        0.0479,
+        -0.0017,
+        0.0146,
+        -0.0004
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/nightmare_screaming_sleepwalker.webp",
         "sha256": "dd68319c0a0fb928cf67f243ee6da27ca7d5a5e19c3ed3ac444216d7d6a48fdd",
@@ -3164,6 +3482,12 @@
       "key": "enemies/nightmare_hypnosis_weaver",
       "sha256": "83458cbd5a0299f239049bb9f30776162ae02d4c28a0e2182b04f4110ac45891",
       "drawScale": 1.3761,
+      "drawAnchor": [
+        0.0905,
+        -0.0221,
+        0.02,
+        -0.0043
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/nightmare_hypnosis_weaver.webp",
         "sha256": "cbb20ed09449b6cbc0b94e21ba34f82fc77e5f59ff5f41ea1033e2716ce21833",
@@ -3205,6 +3529,12 @@
       "key": "enemies/nightmare_dream_eater",
       "sha256": "406c72eab69363c30e292b4b309ce14a4f277c7bfc18a97d1be4a85573f0fc13",
       "drawScale": 1.1567,
+      "drawAnchor": [
+        0.0295,
+        -0.0055,
+        0.0109,
+        0.0004
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/nightmare_dream_eater.webp",
         "sha256": "7669a1e72b56be5d53273dc8f12f7037ff93ef1d25f33129d671e2b54148e3f3",
@@ -3246,6 +3576,12 @@
       "key": "enemies/nightmare_bell_toll",
       "sha256": "f94818b1469f2ffd6f7c0cc44d517cc802bec6e1c4b3812b7eb80b3ff8a47776",
       "drawScale": 1.2352,
+      "drawAnchor": [
+        0.0793,
+        -0.0017,
+        -0.0055,
+        -0.0043
+      ],
       "old": {
         "src": "assets/animations/enemy-legions/enemies/nightmare_bell_toll.webp",
         "sha256": "5cd4bef31430ec38264750189d0c212177081dd089c79c180ad5975bb2fd6170",
@@ -3287,6 +3623,12 @@
       "key": "enemies/flying",
       "sha256": "5038d185fc259f568dfc1abb8a953be474684b9877c189508af8a8fd95e45957",
       "drawScale": 1.3834,
+      "drawAnchor": [
+        0.0193,
+        -0.003,
+        0.0494,
+        -0.005
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-specialist-smooth.png",
         "sha256": "e0eee96caac37f1cb61ae9cb559cd41dc5e7138ac45346ccf41a85f6c06bb4ba",
@@ -3328,6 +3670,12 @@
       "key": "enemies/bulwark",
       "sha256": "8f75c27f206573b49e796d04ca5cd0d2f40efce2150c35c5cf1b799a0d92eb90",
       "drawScale": 1.363,
+      "drawAnchor": [
+        0.0348,
+        0.0023,
+        0.0219,
+        -0.0032
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-specialist-smooth.png",
         "sha256": "e0eee96caac37f1cb61ae9cb559cd41dc5e7138ac45346ccf41a85f6c06bb4ba",
@@ -3369,6 +3717,12 @@
       "key": "enemies/artillery",
       "sha256": "71cc2c4b3665ebc3636ac6ae50831442dec6903202c62ce17fed10c507f65f9f",
       "drawScale": 1.2993,
+      "drawAnchor": [
+        0.0191,
+        0.0001,
+        0.0002,
+        0.001
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-specialist-smooth.png",
         "sha256": "e0eee96caac37f1cb61ae9cb559cd41dc5e7138ac45346ccf41a85f6c06bb4ba",
@@ -3410,6 +3764,12 @@
       "key": "enemies/splitter",
       "sha256": "468cbf031c662b568b4358c976450c450349ff719d84f910bd544a8cef4d4cf2",
       "drawScale": 1.2013,
+      "drawAnchor": [
+        0.0572,
+        -0.0022,
+        0.0328,
+        -0.0039
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-specialist-smooth.png",
         "sha256": "e0eee96caac37f1cb61ae9cb559cd41dc5e7138ac45346ccf41a85f6c06bb4ba",
@@ -3451,6 +3811,12 @@
       "key": "enemies/swarmer",
       "sha256": "5274005fa438a685002cedf00efe9f3e9c136dd6e204a1292b1c203b2cb9af99",
       "drawScale": 1.0462,
+      "drawAnchor": [
+        -0.0011,
+        0.0024,
+        -0.0031,
+        0.0042
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-smooth-01.png",
         "sha256": "f0a484fbc03ff33ec0de6af6d28525d8ccdb2d3b65d61cb97778e0a2e529d85c",
@@ -3492,6 +3858,12 @@
       "key": "enemies/runner",
       "sha256": "8d440c2f8162b9a6072ba19a690aaacf57b13bd4e25c51885c240f483206543c",
       "drawScale": 1.1918,
+      "drawAnchor": [
+        0.0205,
+        -0.0021,
+        0.0401,
+        -0.0013
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-smooth-01.png",
         "sha256": "f0a484fbc03ff33ec0de6af6d28525d8ccdb2d3b65d61cb97778e0a2e529d85c",
@@ -3533,6 +3905,12 @@
       "key": "enemies/brute",
       "sha256": "a6ec7f25d8f0f0b98c1d3c9b3ae7094b475455573af474b3ef4ac7c8e386582a",
       "drawScale": 1.0581,
+      "drawAnchor": [
+        -0.0026,
+        0.0017,
+        0.0006,
+        -0.0023
+      ],
       "old": {
         "src": "assets/animations/smooth/enemy-smooth-01.png",
         "sha256": "f0a484fbc03ff33ec0de6af6d28525d8ccdb2d3b65d61cb97778e0a2e529d85c",
@@ -3574,6 +3952,12 @@
       "key": "towers/vulcan_turret",
       "sha256": "5d22973f310bde9355fb1f430fa9d97ab955d19f80d674d45fe6d382d97c29a3",
       "drawScale": 0.995,
+      "drawAnchor": [
+        0.0556,
+        -0.0127,
+        0.0497,
+        -0.0078
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-01.png",
         "sha256": "4bc11ab207d5de2756504a0a951cb91b31954acfd18c385380d71e5b08c4c081",
@@ -3615,6 +3999,12 @@
       "key": "towers/plasma_mortar",
       "sha256": "db9620601542b6113997543ba97093671c1f4abd457bc0fbd36024df6213f243",
       "drawScale": 0.9797,
+      "drawAnchor": [
+        0.1436,
+        -0.0248,
+        0.0987,
+        -0.0295
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-01.png",
         "sha256": "4bc11ab207d5de2756504a0a951cb91b31954acfd18c385380d71e5b08c4c081",
@@ -3656,6 +4046,12 @@
       "key": "towers/railgun_pylon",
       "sha256": "090ee910d85ec5f0f5fd0866ce0dc15c78bc6402aa913f0d2f8ca6c1acbe18a6",
       "drawScale": 0.9749,
+      "drawAnchor": [
+        0.0872,
+        -0.0047,
+        0.1277,
+        -0.0189
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-01.png",
         "sha256": "4bc11ab207d5de2756504a0a951cb91b31954acfd18c385380d71e5b08c4c081",
@@ -3697,6 +4093,12 @@
       "key": "towers/flame_trap",
       "sha256": "55685b4e90ffa952c4f047ad423e49e21e49cd67eae60bd53c24276cd7930946",
       "drawScale": 1.6267,
+      "drawAnchor": [
+        0.1564,
+        -0.0417,
+        0.1429,
+        -0.0214
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-01.png",
         "sha256": "4bc11ab207d5de2756504a0a951cb91b31954acfd18c385380d71e5b08c4c081",
@@ -3738,6 +4140,12 @@
       "key": "towers/tesla_spire",
       "sha256": "2734dddc16ff81fd8c431caeb81bbd03cea6ebf363cb180c45d90d9290bcc30e",
       "drawScale": 1.5197,
+      "drawAnchor": [
+        0.2111,
+        -0.032,
+        0.1804,
+        -0.0349
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-02.png",
         "sha256": "819ecbb288c9ec87819f47519dc0dbc3d92b3413d458aed05df928bf3af9cc1d",
@@ -3779,6 +4187,12 @@
       "key": "towers/cryo_cannon",
       "sha256": "1c75f32effbba57b4556d1b77578672afbf8fc5dbcd2a33e4cf2e2cbf56e6c07",
       "drawScale": 0.9827,
+      "drawAnchor": [
+        0.0231,
+        0.0008,
+        0.1414,
+        0.0007
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-02.png",
         "sha256": "819ecbb288c9ec87819f47519dc0dbc3d92b3413d458aed05df928bf3af9cc1d",
@@ -3820,6 +4234,12 @@
       "key": "towers/acid_trap",
       "sha256": "27b88882a0cb44e86f2c7fbc3706f005b38eb21e746c60e2ce988a7d743f1183",
       "drawScale": 0.9744,
+      "drawAnchor": [
+        0.148,
+        -0.0387,
+        0.335,
+        -0.083
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-02.png",
         "sha256": "819ecbb288c9ec87819f47519dc0dbc3d92b3413d458aed05df928bf3af9cc1d",
@@ -3861,6 +4281,12 @@
       "key": "towers/laser_drone",
       "sha256": "b822af60082194b64e0475817d95ef922a9468c198bdf62d79a41e350c268dd5",
       "drawScale": 0.8098,
+      "drawAnchor": [
+        0.0584,
+        -0.0009,
+        0.1038,
+        -0.0177
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-02.png",
         "sha256": "819ecbb288c9ec87819f47519dc0dbc3d92b3413d458aed05df928bf3af9cc1d",
@@ -3902,6 +4328,12 @@
       "key": "towers/landmine",
       "sha256": "17cac4b191bf62df5111be5f20a03f78e46661e58c9ccddd831756358f58a6dc",
       "drawScale": 1.7402,
+      "drawAnchor": [
+        0.0458,
+        -0.0125,
+        0.1184,
+        -0.0465
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-03.png",
         "sha256": "ff54f40ab840f5784d58a5a6c06b990befdaeb872de2e42991d78b2a42ca25d4",
@@ -3943,6 +4375,12 @@
       "key": "towers/aegis_barrier",
       "sha256": "873bdc8ae2d9ee33410cd3202ee5fc79c16de16d22509323918612ff5d7242f5",
       "drawScale": 1.1452,
+      "drawAnchor": [
+        0.0883,
+        -0.0051,
+        0.1132,
+        -0.0062
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-03.png",
         "sha256": "ff54f40ab840f5784d58a5a6c06b990befdaeb872de2e42991d78b2a42ca25d4",
@@ -3984,6 +4422,12 @@
       "key": "towers/gravity_well",
       "sha256": "31810ac58558dc8a395f16908a7a58a5556a3fd3146dc411eccc3ad02532dce5",
       "drawScale": 1.3586,
+      "drawAnchor": [
+        0.2043,
+        -0.0537,
+        0.23,
+        -0.0575
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-03.png",
         "sha256": "ff54f40ab840f5784d58a5a6c06b990befdaeb872de2e42991d78b2a42ca25d4",
@@ -4025,6 +4469,12 @@
       "key": "towers/missile_pod",
       "sha256": "befc6e65e5ec4269bf5779a045b8a16c8492c7a6615c4c849f69d966d6052ddf",
       "drawScale": 1.1851,
+      "drawAnchor": [
+        0.0456,
+        -0.0019,
+        0.1249,
+        -0.0033
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-03.png",
         "sha256": "ff54f40ab840f5784d58a5a6c06b990befdaeb872de2e42991d78b2a42ca25d4",
@@ -4066,6 +4516,12 @@
       "key": "towers/bio_siphon",
       "sha256": "d8a9b535a752d0bc0e5519a80cb3f618812949e910dc36d77b3aa6be7fcd978e",
       "drawScale": 1.4985,
+      "drawAnchor": [
+        0.1282,
+        -0.0329,
+        0.1555,
+        -0.0474
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-04.png",
         "sha256": "26243ee83a01b7b2f633071353ab61c6d0ee01272330a80e42a2cd6ebfcd505c",
@@ -4107,6 +4563,12 @@
       "key": "towers/magnet_drone",
       "sha256": "3397842201532f495534245f37bd9dcc3d3a0cb28a39b5cf28b0aab6c0fc38fd",
       "drawScale": 1.1766,
+      "drawAnchor": [
+        0.0563,
+        0.0007,
+        0.1203,
+        -0.0016
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-04.png",
         "sha256": "26243ee83a01b7b2f633071353ab61c6d0ee01272330a80e42a2cd6ebfcd505c",
@@ -4148,6 +4610,12 @@
       "key": "towers/sawblade_turret",
       "sha256": "7d0514690fa9226e5d3a566b78b759ba8f6c95d99220855021ce4e8921f13392",
       "drawScale": 0.9561,
+      "drawAnchor": [
+        0.0684,
+        -0.008,
+        0.1141,
+        -0.0131
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-04.png",
         "sha256": "26243ee83a01b7b2f633071353ab61c6d0ee01272330a80e42a2cd6ebfcd505c",
@@ -4189,6 +4657,12 @@
       "key": "towers/emp_tower",
       "sha256": "8b2ec9eb37f273c1ada4497f0d60abd839bc6f410bea872307059e63928f984b",
       "drawScale": 0.97,
+      "drawAnchor": [
+        0.1361,
+        -0.0132,
+        0.1418,
+        -0.0403
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-04.png",
         "sha256": "26243ee83a01b7b2f633071353ab61c6d0ee01272330a80e42a2cd6ebfcd505c",
@@ -4230,6 +4704,12 @@
       "key": "towers/orbital_beam",
       "sha256": "a131d14c036f294ae223c8614b77efa93cc5dee4017a5dba749551b5727a57d0",
       "drawScale": 0.9879,
+      "drawAnchor": [
+        0.2331,
+        0.0016,
+        0.0731,
+        -0.0045
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-05.png",
         "sha256": "4e28aa6ba7113da5bbda6f1e0e4be3747b45e6278022d0ccbf97b37c7a426836",
@@ -4271,6 +4751,12 @@
       "key": "towers/napalm_mine",
       "sha256": "e475555bfca97ab510b569827790c158cefa55f2fe7a2e1026da572541341f79",
       "drawScale": 1.4407,
+      "drawAnchor": [
+        0.1009,
+        -0.025,
+        0.1707,
+        -0.049
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-05.png",
         "sha256": "4e28aa6ba7113da5bbda6f1e0e4be3747b45e6278022d0ccbf97b37c7a426836",
@@ -4312,6 +4798,12 @@
       "key": "towers/blood_shrine",
       "sha256": "3f5172e9c2d5e40476f5e9e85e18a10be8e1581156c9d4d6148066223d272bb7",
       "drawScale": 1.8463,
+      "drawAnchor": [
+        0.2187,
+        -0.0608,
+        0.1933,
+        -0.058
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-05.png",
         "sha256": "4e28aa6ba7113da5bbda6f1e0e4be3747b45e6278022d0ccbf97b37c7a426836",
@@ -4353,6 +4845,12 @@
       "key": "towers/sonic_cannon",
       "sha256": "5269d7867952b502bd61c62c5add89e7edeaaddde2e4c21576264a5d8c9e15ed",
       "drawScale": 1.2974,
+      "drawAnchor": [
+        0.0279,
+        0.0015,
+        0.0719,
+        0.0002
+      ],
       "old": {
         "src": "assets/animations/smooth/tower-smooth-05.png",
         "sha256": "4e28aa6ba7113da5bbda6f1e0e4be3747b45e6278022d0ccbf97b37c7a426836",

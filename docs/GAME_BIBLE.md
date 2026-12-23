@@ -354,7 +354,25 @@ Total de fichiers d’assets recensés dans `assets/` : **592**.
 - **Haven :** nom de la Citadelle et de l’organisation humaine.
 - **Bio-Coins (`🪙`) :** monnaie tactique de partie uniquement.
 - **Crédits Haven (`◆`) :** méta-monnaie persistante.
-- **Règle d’échelle visuelle :** Citadelle (~230 px) > Portes de spawn (132 px) > Boss (72–88 px) > Héroïne sur piédestal (62 px) > Tourelles (42–52 px) > Ennemis standards (26–36 px).
+- **Règle d’échelle visuelle** (pixels du monde ; « silhouette » = plus grand côté réellement peint, mesuré au navigateur en 1440 × 900 ; verrouillée par `tests/scale.test.js`). La Citadelle n’est jamais réduite.
+
+| Élément | Cellule | Silhouette |
+|:---|:---:|:---:|
+| Citadelle (dix cartes) | 312–320 de diamètre de jeu | ~332 |
+| Porte de spawn | 132 | — |
+| Léviathan | 188 | 136 |
+| Dix Trônes, Hellwarden | 114–154 | 86–121 |
+| Mini-boss (lieutenants) | 90 | 72–81 |
+| Porteuse de brèche | 57 | 57 |
+| Rangs lourds de légion | 50–61 | 38–58 |
+| Tourelles, niveaux 1 à 5 | 30–44 | 19–39 |
+| Héroïne sur le parvis | 42 | 32–36 |
+| Saboteurs | 38–54 | 22–44 |
+| Aériens | 37 | 29–32 |
+| Ennemis légers et standards | 23–52 | 13–43 |
+
+  Sur téléphone, des tailles minimales de lisibilité agrandissent les petites unités (tourelles 39–73, ennemis 20–58) ; l’héroïne y reste sous la taille d’un mini-boss.
+- **Règle d’orientation :** les défenses sont peintes de trois quarts et posées sur leur socle : elles ne pivotent jamais, elles se retournent vers leur cible. Seuls le Swarmer, le Runner et le Léviathan, vus de dessus, tournent.
 - **Règle 18+ :** toute nouvelle héroïne ou scène doit afficher explicitement un âge adulte (`27+`) et rester strictement optionnelle, consensuelle et sans effet gameplay.
 
 ---

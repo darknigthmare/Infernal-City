@@ -26,7 +26,8 @@ const CITADEL_AUTHORED_RADIUS = 76;
 const MIN_TOWER_SCREEN_SIZE = 30;
 const MIN_ENEMY_SCREEN_SIZE = 14;
 const MIN_BOSS_SCREEN_SIZE = 46;
-const MIN_HERO_SCREEN_SIZE = 46;
+// Below the boss floor: on a phone the commander must not outgrow the mini-bosses.
+const MIN_HERO_SCREEN_SIZE = 34;
 const SPAWN_GATE_WORLD_SIZE = 132;
 const SPAWN_GATE_SECTORS = ['north', 'east', 'south', 'west'];
 const GAMEPAD_DEADZONE = 0.18;
@@ -238,27 +239,29 @@ const VN_NARRATIVE_CGS = {
 
 // OpenAI-authored defense atlases. Every row is one defense and every column
 // is a gameplay phase: idle, charge, fire and recoil/cooldown.
+// Defenses are painted in three-quarter view, standing on their base: they never
+// spin. `aims` is the side the barrel points to in the artwork (1 right, -1 left).
 const TOWER_SPRITE_DATA = {
-  vulcan_turret: { src: 'assets/animations/towers/tower-atlas-01.png', row: 0, size: 56, rotate: true },
-  plasma_mortar: { src: 'assets/animations/towers/tower-atlas-01.png', row: 1, size: 58, rotate: true },
-  railgun_pylon: { src: 'assets/animations/towers/tower-atlas-01.png', row: 2, size: 58, rotate: true },
+  vulcan_turret: { src: 'assets/animations/towers/tower-atlas-01.png', row: 0, size: 56, rotate: false, aims: -1 },
+  plasma_mortar: { src: 'assets/animations/towers/tower-atlas-01.png', row: 1, size: 58, rotate: false },
+  railgun_pylon: { src: 'assets/animations/towers/tower-atlas-01.png', row: 2, size: 58, rotate: false, aims: 1 },
   flame_trap: { src: 'assets/animations/towers/tower-atlas-01.png', row: 3, size: 48, rotate: false },
   tesla_spire: { src: 'assets/animations/towers/tower-atlas-02.png', row: 0, size: 58, rotate: false, ambient: true },
-  cryo_cannon: { src: 'assets/animations/towers/tower-atlas-02.png', row: 1, size: 58, rotate: true },
+  cryo_cannon: { src: 'assets/animations/towers/tower-atlas-02.png', row: 1, size: 58, rotate: false, aims: 1 },
   acid_trap: { src: 'assets/animations/towers/tower-atlas-02.png', row: 2, size: 48, rotate: false, ambient: true },
-  laser_drone: { src: 'assets/animations/towers/tower-atlas-02.png', row: 3, size: 54, rotate: true },
+  laser_drone: { src: 'assets/animations/towers/tower-atlas-02.png', row: 3, size: 54, rotate: false, aims: 1 },
   landmine: { src: 'assets/animations/towers/tower-atlas-03.png', row: 0, size: 44, rotate: false },
   aegis_barrier: { src: 'assets/animations/towers/tower-atlas-03.png', row: 1, size: 64, rotate: false, ambient: true },
   gravity_well: { src: 'assets/animations/towers/tower-atlas-03.png', row: 2, size: 58, rotate: false, ambient: true },
-  missile_pod: { src: 'assets/animations/towers/tower-atlas-03.png', row: 3, size: 58, rotate: true },
-  bio_siphon: { src: 'assets/animations/towers/tower-atlas-04.png', row: 0, size: 56, rotate: true },
+  missile_pod: { src: 'assets/animations/towers/tower-atlas-03.png', row: 3, size: 58, rotate: false, aims: 1 },
+  bio_siphon: { src: 'assets/animations/towers/tower-atlas-04.png', row: 0, size: 56, rotate: false },
   magnet_drone: { src: 'assets/animations/towers/tower-atlas-04.png', row: 1, size: 54, rotate: false, ambient: true },
-  sawblade_turret: { src: 'assets/animations/towers/tower-atlas-04.png', row: 2, size: 58, rotate: true },
+  sawblade_turret: { src: 'assets/animations/towers/tower-atlas-04.png', row: 2, size: 58, rotate: false },
   emp_tower: { src: 'assets/animations/towers/tower-atlas-04.png', row: 3, size: 58, rotate: false, ambient: true },
-  orbital_beam: { src: 'assets/animations/towers/tower-atlas-05.png', row: 0, size: 64, rotate: true },
+  orbital_beam: { src: 'assets/animations/towers/tower-atlas-05.png', row: 0, size: 64, rotate: false },
   napalm_mine: { src: 'assets/animations/towers/tower-atlas-05.png', row: 1, size: 46, rotate: false },
   blood_shrine: { src: 'assets/animations/towers/tower-atlas-05.png', row: 2, size: 62, rotate: false, ambient: true },
-  sonic_cannon: { src: 'assets/animations/towers/tower-atlas-05.png', row: 3, size: 58, rotate: true }
+  sonic_cannon: { src: 'assets/animations/towers/tower-atlas-05.png', row: 3, size: 58, rotate: false, aims: 1 }
 };
 
 // OpenAI-generated enemy animation rows. Collision radii remain gameplay-driven
@@ -11891,18 +11894,23 @@ class GameEngine {
     });
   }
 
+  isTowerMirrored(tower) {
+    const aims = TOWER_SPRITE_DATA[tower?.id]?.aims;
+    return Boolean(aims) && Math.cos(tower.facingAngle || 0) * aims < -0.02;
+  }
+
   drawTower(tower, options = {}) {
     const spriteData = TOWER_SPRITE_DATA[tower.id];
     const sprite = this.towerSpriteImages[tower.id];
     const frame = spriteData ? this.getTowerAnimationFrame(tower, spriteData) : 0;
-    const rotation = spriteData?.rotate ? (tower.facingAngle || 0) : undefined;
+    const facingAngle = tower.facingAngle || 0;
     const visualSize = this.getUnitVisualSize(spriteData?.size || tower.radius * 2, MIN_TOWER_SCREEN_SIZE);
     const tierRadius = Math.max(tower.radius + 4, visualSize * 0.44);
-    const recoilDist = (!this.prefersReducedMotion && tower.animationTimer > 0.16 && spriteData?.rotate)
+    const recoilDist = (!this.prefersReducedMotion && tower.animationTimer > 0.16 && spriteData?.aims)
       ? Math.sin(((tower.animationTimer - 0.16) / 0.18) * Math.PI) * 3.5
       : 0;
-    const drawX = tower.x - (Math.cos(rotation || 0) * recoilDist);
-    const drawY = tower.y - (Math.sin(rotation || 0) * recoilDist);
+    const drawX = tower.x - (Math.cos(facingAngle) * recoilDist);
+    const drawY = tower.y - (Math.sin(facingAngle) * recoilDist);
 
     this.ctx.save();
     this.ctx.beginPath();
@@ -11960,7 +11968,7 @@ class GameEngine {
       drawY,
       visualSize,
       {
-        rotation,
+        flipX: this.isTowerMirrored(tower),
         smoothFrame: this.getSmoothTowerFrame(tower, spriteData),
         shadowColor: tower.level >= 3 ? '#f59e0b' : '#00f0ff',
         shadowBlur: tower.level >= 3 ? 13 : 8
@@ -11986,7 +11994,7 @@ class GameEngine {
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
       this.ctx.fillStyle = tower.level >= 4 ? '#fde047' : '#67e8f9';
-      this.ctx.fillText(`L${tower.level}`, tower.x + (visualSize * 0.3), tower.y + (visualSize * 0.3));
+      this.ctx.fillText(`N${tower.level}`, tower.x + (visualSize * 0.3), tower.y + (visualSize * 0.3));
     }
   }
 
@@ -12199,8 +12207,8 @@ class GameEngine {
 
     if (enemy.hp < enemy.maxHp) {
       const healthWidth = this.getReadableWorldSize(
-        enemy.isBoss ? Math.min(96, visualSize * 0.68) : 40,
-        enemy.isBoss ? 72 : 34
+        enemy.isBoss ? Math.min(96, visualSize * 0.68) : Math.max(22, Math.min(44, visualSize * 0.8)),
+        enemy.isBoss ? 72 : 22
       );
       const healthHeight = this.getReadableWorldSize(5, 4);
       const healthY = enemy.y - visualRadius - this.getReadableWorldSize(12, 8);
@@ -13404,7 +13412,7 @@ class GameEngine {
         icon.appendChild(iconImg);
         const level = document.createElement('div');
         level.className = 'lvl';
-        level.textContent = wp.isEvolved ? 'MAX' : `L${wp.level}`;
+        level.textContent = wp.isEvolved ? 'MAX' : `N${wp.level}`;
         card.append(icon, level);
         container.appendChild(card);
       }
