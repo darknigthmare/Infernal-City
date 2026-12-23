@@ -3575,6 +3575,16 @@ class GameEngine {
         this.triggerOverdrive();
         return;
       }
+      // E, not Q: the default ZQSD layout already pans the camera with Q.
+      if (!activeModal && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'e' || e.key === 'E')) {
+        e.preventDefault();
+        if (this.activeHeroTargeting) this.cancelHeroAbilityTargeting();
+        else {
+          this.triggerHeroAbility();
+          if (this.activeHeroTargeting) this.canvas?.focus?.({ preventScroll: true });
+        }
+        return;
+      }
 
       if (!activeModal && document.activeElement === this.canvas) {
         if (e.key === 'u' || e.key === 'U') {
@@ -3615,6 +3625,10 @@ class GameEngine {
           else if (e.key === 'ArrowDown') this.buildCursor.y += step;
           else if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
+            if (this.activeHeroTargeting) {
+              this.executeHeroAbilityAt(this.buildCursor.x, this.buildCursor.y);
+              return;
+            }
             const existingDefense = this.findPlacedDefenseAt(this.buildCursor.x, this.buildCursor.y);
             if (existingDefense) {
               this.openDefenseManagementModal(existingDefense);
@@ -10369,7 +10383,7 @@ class GameEngine {
     const heroName = document.getElementById('hero-name-txt');
     if (heroName) heroName.textContent = this.selectedHero.name;
     const btnSkill = document.getElementById('btn-hero-skill');
-    if (btnSkill) btnSkill.textContent = `[Q] ${this.selectedHero.abilityName}`;
+    if (btnSkill) btnSkill.textContent = `[E] ${this.selectedHero.abilityName}`;
     this.updateHUD();
   }
 
@@ -13361,7 +13375,7 @@ class GameEngine {
       const wLabels = {
         clear: ['Nominal', '#38bdf8'],
         acid_rain: ['Pluie Acide', '#34d399'],
-        ion_storm: ['Ionique · [Q]+15%', '#67e8f9'],
+        ion_storm: ['Ionique · [E]+15%', '#67e8f9'],
         infernal_fog: ['Brume Infernale', '#f59e0b']
       };
       const [label, col] = wLabels[wState] || wLabels.clear;
@@ -13433,7 +13447,7 @@ class GameEngine {
       const reserve = this.selectedHero.id === 'carmilla'
         ? Math.round(Number(this.carmillaStoredCharge) || 0)
         : 0;
-      heroSkillButton.textContent = `[Q] ${this.selectedHero.abilityName}${reserve > 0 ? ` · RÉSERVE ${reserve}` : ''}`;
+      heroSkillButton.textContent = `[E] ${this.selectedHero.abilityName}${reserve > 0 ? ` · RÉSERVE ${reserve}` : ''}`;
       heroSkillButton.classList.toggle('is-ready', this.abilityCooldownTimer <= 0);
       heroSkillButton.dataset.storedCharge = String(reserve);
       if (reserve > 0 && this.abilityCooldownTimer <= 0) {

@@ -57,7 +57,7 @@ Muettes dans la Tour, le Défi quotidien, le mode sans fin et les chasses.
 
 ## 3. Personnages Jouables — Les Valkyries Adultes
 
-La compétence active se lance par son bouton, l’ultime (Overdrive) par `F` ou son bouton quand la jauge est pleine.
+La compétence active se lance par `E` ou son bouton (puis un point du terrain), l’ultime (Overdrive) par `F` ou son bouton quand la jauge est pleine.
 
 ### 3.1 Garde d’origine (6 héroïnes historiques)
 <!-- auto:heroines-origine -->
@@ -240,7 +240,7 @@ PV à la vague 1, avant la hausse de 10 % par vague.
 <!-- /auto -->
 
 ### 5.5 Saboteurs EMP (`saboteurs-runtime.v1.js`)
-PV à la vague 1. La Porteuse de Brèche, décrite en §15.3, ouvre un portail si elle n’est pas interceptée.
+PV à la vague 1. La Porteuse de Brèche, plus lourde, ouvre un portail si elle n’est pas interceptée.
 
 <!-- auto:saboteurs -->
 | ID | Nom | PV | Vitesse | Dégâts | Contre-jeu |
@@ -349,7 +349,7 @@ Réservées à la Cathédrale Astrale :
 
 ### 7.1 Modes disponibles
 - **Les Quatre Portes :** 15 vagues, Léviathan final.
-- **Les Dix Trônes :** 20 vagues déterministes, un Trône toutes les deux vagues.
+- **Les Dix Trônes :** 20 vagues déterministes, un Trône toutes les deux vagues ; s’ouvre après une victoire de campagne.
 - **Acte III — Chute de l’Abîme :** vagues 21 à 30, après les Dix Trônes, avec arsenal de départ fourni.
 - **Chasses :** affronter de nouveau, seule, une souveraine déjà vaincue.
 - **Défi quotidien :** arsenal déterministe du jour garantissant les rôles direct, antiaérien et utilitaire.
@@ -436,7 +436,9 @@ Le Cauchemar néon s’ouvre après une victoire en Siège standard.
 ## 9. Interface Diégétique, Modales & Contrôles
 
 ### 9.1 Raccourcis clavier & accessibilité
+- `E` : armer ou annuler la compétence active, puis `Entrée` ou un clic pour viser. `Q` reste à la caméra en ZQSD ; les mentions `[Q]` des sections 15 à 17 désignent cette compétence.
 - `F` : déclencher l’ultime (Overdrive).
+- `P` : pause.
 - `B` : aller à la carte de défense sélectionnée.
 - `Z Q S D` (ou `W A S D`, ou flèches selon le réglage) : déplacer la caméra quand le champ de bataille a le focus ; `+`, `-` et `0` : zoom et recadrage.
 - Flèches puis `Entrée` : viser, construire ou ouvrir une défense. `U` / `X` : améliorer / vendre celle sous le curseur.

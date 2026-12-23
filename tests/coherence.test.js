@@ -176,3 +176,11 @@ test('balance: Dix Trônes softens boss volleys and its first Thrones, other cam
   const ramp = engine.getCampaignDefinition('ten_thrones').bossSchedule.map(entry => entry.hpMultiplier);
   assert.deepEqual([...ramp], [0.5, 0.6, 0.75, 0.9, 1, 1, 1, 1, 1, 1]);
 });
+
+test('coherence: the skill button advertises a key that really arms the skill', () => {
+  const game = read('game.v9.js');
+  const advertised = [...`${game}${read('index.html')}`.matchAll(/\[([A-Z])\](?: \$\{this\.selectedHero|\+| Interception)/gu)].map(match => match[1]);
+  assert.ok(advertised.length >= 4);
+  assert.deepEqual([...new Set(advertised)], ['E']);
+  assert.match(game, /e\.key === 'e' \|\| e\.key === 'E'\)\) \{[\s\S]{0,200}this\.triggerHeroAbility\(\)/u);
+});
