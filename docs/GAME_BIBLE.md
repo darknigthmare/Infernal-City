@@ -119,7 +119,7 @@ Atlas : `assets/characters/heroines/<slug>-atlas-v1.png`.
 | `vexara` | **Vexara Dreadtide** | Amirale de l’Abîme | 402 | 14 | 8500 × 0,5 | Bordée de l’Abîme | 1. Bordée Maudite · 2. Marée des Noyées · 3. Dernier Pavillon |
 | `kalix` | **Kali-X** | Dominatrice Quantique | 289 | 16 | 8200 × 0,75 | Distorsion Kali | 1. Calcul de Chasse · 2. Temps Fractionné · 3. Singularité Kali |
 | `malika` | **Malika Ash-Djinn** | Sultane des Cendres | 904 | 18 | 9100 × 0,7 | Palais des Mirages | 1. Mirage de Cendre · 2. Palais Incendié · 3. Souhait de Ruine |
-| `noctis` | **Madame Noctis** | Tisseuse de Cauchemars | 777 | 20 | 10500 | Emprise Nocturne | 1. Premier Songe · 2. Sommeil de Haven · 3. Nuit Éternelle |
+| `noctis` | **Madame Noctis** | Tisseuse de Cauchemars | 777 | 20 | 10500 × 0,85 | Emprise Nocturne | 1. Premier Songe · 2. Sommeil de Haven · 3. Nuit Éternelle |
 <!-- /auto -->
 
 ### 4.1 Déroulé des vingt vagues

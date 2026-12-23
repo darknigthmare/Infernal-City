@@ -8,7 +8,7 @@
 - **Récit** : 18 chapitres d'avant-siège et 20 chapitres Aftermath (`vn-prequel.v1.js`, `vn-aftermath.v1.js`), non explicites et sans effet militaire.
 - **Audio** : musique à couches suivant le combat, onze radios distinctes, voix de synthèse du navigateur sous-titrées (réglables dans les Paramètres).
 - **Compétence active : touche E**, puis Entrée pour viser (Q déplace la caméra).
-- **Les Dix Trônes** : 400 Bio-Coins supplémentaires au départ, salves de boss réduites, Citadelle réparée de 15 % après chaque Trône.
+- **Les Dix Trônes** : 400 Bio-Coins supplémentaires au départ, salves de boss réduites, Citadelle réparée de 25 % après chaque Trône.
 - Les tableaux de la bible (§1 à 14) sont générés par `node scripts/build-bible-tables.cjs` ; `tests/bible.test.js` signale toute dérive.
 
 ## Niveaux Prestige, saboteurs et Cathédrale Astrale — 23 décembre 2026

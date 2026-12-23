@@ -172,9 +172,9 @@ test('balance: Dix Trônes softens boss volleys and its first Thrones, other cam
     engine.updateEnemyBullets(0.016);
     return 500 - engine.citadel.hp;
   };
-  assert.ok(Math.abs(hit('ten_thrones') - (hit(null) * 0.3)) < 1e-6);
+  assert.ok(Math.abs(hit('ten_thrones') - (hit(null) * 0.24)) < 1e-6);
   const ramp = engine.getCampaignDefinition('ten_thrones').bossSchedule.map(entry => entry.hpMultiplier);
-  assert.deepEqual([...ramp], [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 1]);
+  assert.deepEqual([...ramp], [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 0.85]);
 
   engine.startNewGame({ campaignId: 'ten_thrones' });
   assert.equal(engine.coins, 620);
@@ -182,7 +182,7 @@ test('balance: Dix Trônes softens boss volleys and its first Thrones, other cam
   engine.waveActive = true;
   engine.citadel.hp = 100;
   engine.completeWave();
-  assert.ok(engine.citadel.hp >= 100 + (engine.citadel.maxHp * 0.15));
+  assert.ok(engine.citadel.hp >= 100 + (engine.citadel.maxHp * 0.25));
   engine.startNewGame({ campaignId: 'four_gates' });
   assert.equal(engine.coins, 220);
 });

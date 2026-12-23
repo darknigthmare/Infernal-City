@@ -928,7 +928,7 @@
     deterministic: true,
     // The first Thrones meet a bare opening arsenal, so their health ramps up. Umbrael,
     // Vexara and Malika hide or flatten the defenses: at full health their duels last too long.
-    hpMultiplier: [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 1][index] || 1
+    hpMultiplier: [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 0.85][index] || 1
   }));
 
   const tenThronesCampaign = {
@@ -942,11 +942,11 @@
     bossSchedule,
     // The city plate is twice as wide as the keep these volleys were written for, so it
     // catches whole fans of bullets, and no defense can intercept them.
-    citadelVolleyMultiplier: 0.3,
+    citadelVolleyMultiplier: 0.24,
     // Opened by winning the Four Gates: Haven starts with a veteran's reserves and
     // uses the respite after each fallen Throne to patch its hull.
     openingCoins: 400,
-    throneRepairRatio: 0.15,
+    throneRepairRatio: 0.25,
     completionRewards: {
       score: 12000,
       metaCoins: 500,

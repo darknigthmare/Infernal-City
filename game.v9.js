@@ -6854,7 +6854,8 @@ class GameEngine {
         e.convertedTimer -= dt;
         e.convertedAttackTimer = Math.max(0, (e.convertedAttackTimer || 0) - dt);
         const hostile = this.enemies
-          .filter(candidate => candidate !== e && !candidate.dead && candidate.convertedTimer <= 0)
+          .filter(candidate => candidate !== e && !candidate.dead && !(candidate.convertedTimer > 0)
+            && Math.hypot(candidate.x - e.x, candidate.y - e.y) <= 260)
           .sort((left, right) => (
             Math.hypot(left.x - e.x, left.y - e.y) - Math.hypot(right.x - e.x, right.y - e.y)
           ))[0];

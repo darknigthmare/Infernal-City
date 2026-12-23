@@ -544,3 +544,17 @@ test('six tenues de service se gagnent par les mémoires et se portent sans touc
   engine.applyHeroSkin(HERO_CLASSES.aria, 'default');
   assert.deepEqual(saved().serviceOutfits, []);
 });
+
+test('une unité convertie frappe l’ennemi voisin, pas un allié ni une cible lointaine', () => {
+  const { engine } = load();
+  stage(engine);
+  const [turned, near, far] = [0, 60, 900].map(offset => {
+    const enemy = engine.spawnEnemy('brute', 0);
+    return Object.assign(enemy, { x: 100 + offset, y: 100, speed: 0 });
+  });
+  Object.assign(turned, { convertedTimer: 5, convertedAttackTimer: 0 });
+  const before = [turned.hp, near.hp, far.hp];
+  engine.updateEnemies(0.05);
+  assert.ok(near.hp < before[1]);
+  assert.deepEqual([turned.hp, far.hp], [before[0], before[2]]);
+});
