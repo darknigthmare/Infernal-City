@@ -25,7 +25,7 @@ function loadGame() {
     .forEach(name => vm.runInContext(read(name), context, { filename: name }));
   const globals = vm.runInContext(`({
     TOWER_TYPES, HERO_CLASSES, WEAPONS_DATA, DIFFICULTY_DATA, CAMPAIGN_STORY_DISPATCHES,
-    COMPANION_FX_SPRITE_DATA, RADIO_STATIONS, engine: new GameEngine()
+    COMPANION_FX_SPRITE_DATA, HAVEN_RADIO_IDS, engine: new GameEngine()
   })`, context);
   return { ...globals, window };
 }
@@ -154,7 +154,7 @@ function buildTables() {
     romans: `- **Corpus :** ${Object.values(window.INFERNAL_VN_SCENES.heroines).reduce((sum, hero) => sum + hero.chapters.length, 0)} longs chapitres, `
       + `soit trois pour chacune des ${Object.keys(window.INFERNAL_VN_SCENES.heroines).length} héroïnes de Haven, avec expressions, illustrations dédiées et souvenirs persistants sans effet en combat.`,
     bruitages: `- **Bruitages :** ${[...read('audio.v8.js').matchAll(/^ {2}(play[A-Z]\w*)\(/gmu)].map(match => code(`${match[1]}()`)).join(', ')}.`,
-    radio: table(['ID', 'Station'], [...game.RADIO_STATIONS].map(id => [
+    radio: table(['ID', 'Station'], [...game.HAVEN_RADIO_IDS].map(id => [
       code(id), new RegExp(`<option value="${id}">([^<]+)<`, 'u').exec(html)?.[1]
     ]))
   };
