@@ -140,7 +140,20 @@
     ['siege_moon', 'Lune de Siège', 'L’artillerie tire plus vite, les projectiles hostiles sont plus lents.', 3, { artilleryFireRateMultiplier: 0.72, hostileProjectileSpeedMultiplier: 0.82 }],
     ['last_bastion', 'Dernier Bastion', 'Les barrières sont renforcées, les autres défenses sont plus fragiles.', 2, { barrierHpMultiplier: 1.6, defenseHpMultiplier: 0.88 }],
     ['wild_magic', 'Magie Sauvage', 'Les effets de contrôle durent plus longtemps mais les boss récupèrent plus vite.', 3, { controlDurationMultiplier: 1.28, bossControlResistanceMultiplier: 0.55 }],
-    ['coin_eclipse', 'Éclipse Monétaire', 'Moins de Bio-Coins, davantage de Crédits aux paliers.', 2, { coinRewardMultiplier: 0.76, milestoneMetaMultiplier: 1.5 }]
+    ['coin_eclipse', 'Éclipse Monétaire', 'Moins de Bio-Coins, davantage de Crédits aux paliers.', 2, { coinRewardMultiplier: 0.76, milestoneMetaMultiplier: 1.5 }],
+    // Extension « Horizon Aérien & Météo de Siège » : horizon-runtime.v1.js applique ces règles.
+    ['acid_monsoon', 'Mousson Acide', 'Pluie acide permanente : armures ennemies −15 %, vos défenses perdent 1 PV par seconde.', 2, { forcedWeather: 'acid_rain', weatherCorrosionPerSecond: 1 }],
+    ['ion_tempest', 'Tempête Captive', 'Tempête ionique permanente : la foudre coupe une défense 2 s toutes les 9 s.', 3, { forcedWeather: 'ion_storm', ionStrikeSeconds: 9 }],
+    ['pale_mist', 'Brume Pâle', 'Brume infernale permanente : radar réduit, défenses courtes +15 %, volants −10 % de vitesse.', 1, { forcedWeather: 'infernal_fog', flyingSpeedMultiplier: 0.9 }],
+    ['storm_eye', 'Œil du Cyclone', 'Le ciel ne se calme jamais et tous les effets de la météo sont doublés.', 3, { forcedWeather: 'cycle', weatherIntensityMultiplier: 2 }],
+    ['dry_sky', 'Ciel d’Airain', 'Aucune météo. Éliminations +12 % de Bio-Coins, troupes terrestres +6 % de vitesse.', 1, { forcedWeather: 'clear', coinRewardMultiplier: 1.12, groundSpeedMultiplier: 1.06 }],
+    ['headwind', 'Vent Debout', 'Vos projectiles volent 25 % moins vite, les volants 12 % moins vite.', 2, { defenseProjectileSpeedMultiplier: 0.75, flyingSpeedMultiplier: 0.88, aerialRaidShare: 0.12 }],
+    ['air_raid', 'Raid Aérien', 'Un ennemi sur trois arrive par les airs.', 3, { aerialRaidShare: 0.34 }],
+    ['winged_legion', 'Légion Ailée', 'Les volants ont 30 % de santé en plus et rapportent 40 % de plus.', 2, { flyingHpMultiplier: 1.3, flyingRewardMultiplier: 1.4, aerialRaidShare: 0.12 }],
+    ['falling_embers', 'Chute de Braises', 'Un volant abattu s’écrase : 18 dégâts aux défenses proches.', 2, { flyingCrashDamage: 18, aerialRaidShare: 0.12 }],
+    ['jet_stream', 'Courant-Jet', 'Les volants vont 22 % plus vite mais subissent 20 % de dégâts en plus.', 2, { flyingSpeedMultiplier: 1.22, flyingDamageTakenMultiplier: 1.2, aerialRaidShare: 0.12 }],
+    ['sky_wardens', 'Gardiens du Ciel', 'Chaque volant entre avec un bouclier égal à 30 % de sa santé.', 3, { flyingShieldRatio: 0.3, aerialRaidShare: 0.12 }],
+    ['bomber_wing', 'Escadre de Bombardiers', 'Les volants larguent une bombe sur la défense qu’ils survolent toutes les 4 s.', 3, { flyingBombSeconds: 4, aerialRaidShare: 0.12 }]
   ].map(([id, name, description, difficulty, modifiers]) => ({ id, name, description, difficulty, modifiers, tags: ['professional', 'infinitum'] }));
 
   const defenseRoles = {

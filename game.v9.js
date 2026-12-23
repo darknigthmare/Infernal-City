@@ -5100,8 +5100,7 @@ class GameEngine {
     }
 
     if (this.abilityCooldownTimer > 0) {
-      const weatherCdMult = this.getActiveTacticalWeather?.() === 'ion_storm' ? 1.15 : 1.0;
-      this.abilityCooldownTimer -= dt * weatherCdMult;
+      this.abilityCooldownTimer -= dt * this.getWeatherAbilityRecharge();
       if (this.abilityCooldownTimer <= 0) {
         this.abilityCooldownTimer = 0;
         const btn = document.getElementById('btn-hero-skill');
@@ -5725,7 +5724,7 @@ class GameEngine {
       this.getEnemiesInRange(t.x, t.y, t.range, t).forEach(enemy => {
         const pullDistance = 32 * (Number(modifiers.pullStrengthMultiplier) || 1);
         this.displaceEnemy(enemy, t.x, t.y, pullDistance, -1);
-        enemy.gravityPulledUntil = this.animationClock + 2.8;
+        enemy.gravityPulledUntil = this.runElapsedSeconds + 2.8;
         this.damageEnemyFromDefense(t, enemy, t.damage * mult);
         applyDirectLifesteal(t.damage * mult);
       });
@@ -7286,6 +7285,10 @@ class GameEngine {
     );
   }
 
+  getSynergyDamageMultiplier() {
+    return this.hasResearch('res_synergy_amp') ? 1.1 : 1;
+  }
+
   damageEnemyFromDefense(defense, enemy, amount) {
     if (!defense) {
       this.damageEnemy(enemy, amount);
@@ -7376,16 +7379,20 @@ class GameEngine {
       enemy.armorBreakTimer = 4;
     }
 
-    // Elemental Tower Synergy Matrix (Choc Thermique, Tempête Magnétique, Embrasement Toxique)
+    // Elemental Tower Synergy Matrix (Choc Thermique, Tempête Magnétique, Embrasement Toxique).
+    // Timed on the run clock: the animation clock stands still under reduced motion.
+    const clock = this.runElapsedSeconds || 0;
     if (['acid', 'siphon'].includes(defense.type)) {
-      enemy.bioCorrodedUntil = this.animationClock + 3.2;
+      enemy.bioCorrodedUntil = clock + 3.2;
     }
-    const synergyReady = (this.animationClock - (enemy.lastSynergyTime || -9)) > 1.2;
+    const synergyReady = (clock - (enemy.lastSynergyTime ?? -9)) > 1.2;
     if (synergyReady) {
-      const isThermal = ['plasma', 'mortar', 'flame', 'flamethrower', 'laser'].includes(defense.type);
+      // 'fire' is the Piège Inferno; the daily contract keeps its original rules.
+      const isThermal = ['plasma', 'mortar', 'flame', 'flamethrower', 'laser'].includes(defense.type)
+        || (defense.type === 'fire' && !this.dailyChallenge);
       const isChilled = (enemy.slowTimer > 0) || (this.freezeTimer > 0);
-      const isGravPulled = (enemy.gravityPulledUntil || 0) > this.animationClock;
-      const isBioCorroded = (enemy.bioCorrodedUntil || 0) > this.animationClock;
+      const isGravPulled = (enemy.gravityPulledUntil || 0) > clock;
+      const isBioCorroded = (enemy.bioCorrodedUntil || 0) > clock;
       let synergyLabel = '';
       let synergyColor = '';
       let synergyId = '';
@@ -7408,11 +7415,12 @@ class GameEngine {
       }
 
       if (synergyLabel) {
-        if (this.hasResearch('res_synergy_amp')) adjustedDamage *= 1.1;
-        enemy.lastSynergyTime = this.animationClock;
+        adjustedDamage *= this.getSynergyDamageMultiplier();
+        enemy.lastSynergyTime = clock;
+        enemy.lastSynergyId = synergyId;
         audio.playSynergyCombo?.();
-        if ((this.animationClock - (this.lastSynergyBannerClock || -9)) > 1.4) {
-          this.lastSynergyBannerClock = this.animationClock;
+        if (Math.abs(clock - (this.lastSynergyBannerClock ?? -9)) > 1.4) {
+          this.lastSynergyBannerClock = clock;
           this.addFloatingText?.(synergyLabel, enemy.x, enemy.y - 26, synergyColor);
         }
         if (!this.prefersReducedMotion && this.particles.length < 220) {
@@ -12234,6 +12242,10 @@ class GameEngine {
     this.ctx.restore();
   }
 
+  getWeatherAbilityRecharge() {
+    return this.getActiveTacticalWeather() === 'ion_storm' ? 1.15 : 1;
+  }
+
   getActiveTacticalWeather() {
     const wave = Math.max(1, Number(this.wave) || 1);
     if (wave < 3) return 'clear';
@@ -12546,7 +12558,7 @@ class GameEngine {
 
     // Active Elemental Synergy Conduits between adjacent complementary towers
     if (this.placedTowers.length >= 2) {
-      const thermalTypes = new Set(['plasma', 'mortar', 'flame', 'flamethrower', 'laser']);
+      const thermalTypes = new Set(['plasma', 'mortar', 'fire', 'flame', 'flamethrower', 'laser']);
       const bioTypes = new Set(['acid', 'siphon']);
       this.ctx.save();
       this.ctx.lineWidth = 1.6;
