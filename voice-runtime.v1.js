@@ -126,6 +126,91 @@
       lounge: ['Touche seulement ce qui se tourne vers toi.', 'J’ai préparé deux infusions. Je te dirai tout ce qu’il y a dedans.'],
       stop: ['Expérience interrompue. C’est ainsi qu’elle reste belle.']
     },
+    // Héroïnes de DLC : la réplique d’Overdrive écrite dans leur pack passe en tête (voir plus bas).
+    seraphine: {
+      name: 'Séraphine Vesper-Sol', tone: [0.98, 0.86],
+      ability: ['Que l’allée s’éclaire. Toute l’allée.', 'Prisme aligné. Ne restez pas dans la lumière.'],
+      overdrive: ['Zénith d’Or ! Que le soleil tombe sur eux !', 'Midi, une dernière fois !'],
+      lounge: ['Viens. L’ombre est fraîche, de ce côté.', 'J’ai compté douze fenêtres allumées. Treize avec la tienne.'],
+      stop: ['Entendu. Je garde la porte, pas la clef.']
+    },
+    beatrice: {
+      name: 'Béatrice Horologia', tone: [0.86, 1.02],
+      ability: ['Sept secondes. Elles sont à moi.', 'Vous êtes en avance. Corrigeons cela.'],
+      overdrive: ['Minuit Solaire. Douze coups, et tout recommence.', 'Remettez-moi ce champ de bataille à l’heure.'],
+      lounge: ['Vous êtes à l’heure. J’en suis ridiculement flattée.', 'Asseyez-vous. Je n’ai rien prévu, c’est très inconfortable.'],
+      stop: ['Noté, à la seconde. Et sans rancune.']
+    },
+    nerea: {
+      name: 'Néréa Kestrel', tone: [1.22, 1.16],
+      ability: ['Onde ! Et maintenant, chut…', 'Je vous entends. Oui, toi aussi, au fond !'],
+      overdrive: ['Maelström Bathyal ! Descendez avec moi !', 'Accrochez-vous, je retire le bouchon !'],
+      lounge: ['Mets-toi à droite. Voilà. Maintenant, raconte.', 'Trois bruits, vite ! Le premier qui dit la pluie a perdu.'],
+      stop: ['Paume levée, on s’arrête là. Tout va bien.']
+    },
+    thalassa: {
+      name: 'Thalassa Vance', tone: [0.74, 0.94],
+      ability: ['Harpon parti. Impact, vérifié.', 'Cible froide. Ligne suivante.'],
+      overdrive: ['Décompression Souveraine. Ouvrez tout.', 'Tous les sas, maintenant. Tenez-vous aux rampes.'],
+      lounge: ['Thé, deux tasses. Point quatorze : je vais bien.', 'La porte est fermée, la radio aussi. Repos.'],
+      stop: ['Reçu. Procédure close, estime intacte.']
+    },
+    sylva: {
+      name: 'Sylva Rosier', tone: [1.0, 1.18],
+      ability: ['Un mur ici. Et il est porteur !', 'Passage fermé pour travaux.'],
+      overdrive: ['Éclosion Écarlate ! Qu’elles fleurissent toutes !', 'Vous vouliez du décor ? En voilà, avec des épines !'],
+      lounge: ['Ne bouge pas, tu es exactement d’aplomb.', 'J’ai rangé mes crayons. Tous. Profites-en.'],
+      stop: ['Un trait en travers, j’ai compris. On garde le reste du plan.']
+    },
+    ophelia: {
+      name: 'Ophélia Lierre', tone: [0.79, 0.8],
+      ability: ['Respirez, mes chères. Lentement.', 'Pollen doré. Vous ne saurez plus qui vous étiez.'],
+      overdrive: ['Canopée d’Émeraude. À couvert, toutes.', 'Que tout ce qui dort sous nos pieds se lève.'],
+      lounge: ['Tilleul, miel, rien d’autre. Je le dis avant.', 'Restez. Il y a une fleur qui prend son temps.'],
+      stop: ['Très bien. La tasse reste pleine, et moi, de bonne humeur.']
+    },
+    sheherazade: {
+      name: 'Shéhérazade Solis', tone: [1.16, 0.92],
+      ability: ['Regardez bien. Ce n’est pas là.', 'Il était une fois une cible… qui n’existait pas.'],
+      overdrive: ['Soleil de Silice. Levez les yeux, puis plus rien.', 'Fin du chapitre. Fermez les yeux !'],
+      lounge: ['Je te mens un peu, tu me corriges, d’accord ?', 'Assieds-toi. Celle-ci a une fin, promis.'],
+      stop: ['« Vrai », as-tu dit. J’éteins tout.']
+    },
+    daria: {
+      name: 'Daria Al-Qamar', tone: [0.8, 1.1],
+      ability: ['Lance ! Ne marchez pas dans le verre.', 'Droit devant. C’est encore chaud.'],
+      overdrive: ['Tempête d’Or ! Le désert reprend ce qu’il a prêté !', 'Couvrez-vous la bouche, le sable arrive !'],
+      lounge: ['Bois. Ensuite tu me racontes.', 'Il y a de l’ombre et des dattes. Reste.'],
+      stop: ['Compris. L’eau reste à toi.']
+    },
+    astrid: {
+      name: 'Astrid Valen', tone: [0.7, 0.96],
+      ability: ['Ça ne tient plus.', 'Un coup. Au milieu.'],
+      overdrive: ['Faille Glaciaire ! Reculez de la ligne !', 'Elle grogne. Elle a raison. Ouvrez !'],
+      lounge: ['J’ai sondé la chaise. Tu peux.', 'Je blague. Ma tête ne le sait pas encore.'],
+      stop: ['Ça ne tient pas, donc on n’avance pas. C’est simple.']
+    },
+    katya: {
+      name: 'Katya Moroz', tone: [0.75, 0.9],
+      ability: ['Dôme levé. Personne ne sort, il fait froid.', 'Abri disponible. Essuyez vos bottes.'],
+      overdrive: ['Nuit Polaire. Comptez jusqu’à six, puis fermez les yeux.', 'J’éteins. Rapport au matin, s’il reste quelqu’un.'],
+      lounge: ['Rapport du soir : visite agréable. Tenez cette laine.', 'Vous avez toussé dans l’escalier. C’est délicat de votre part.'],
+      stop: ['« Pas ce soir » : reçu. Rien à signaler.']
+    },
+    vivienne: {
+      name: 'Lady Vivienne Gearhart', tone: [1.04, 1.22],
+      ability: ['Pleine vapeur ! Ça va siffler, c’est normal !', 'Par mes rivets, plus vite, mes chéries !'],
+      overdrive: ['Pressurisation Totale ! Fermez les soupapes… et reculez.', 'Aiguille dans le rouge ! C’est ma couleur !'],
+      lounge: ['Enfin du monde ! Tenez ça. Non, l’autre bout.', 'Je baisse la voix. Regardez, j’y arrive presque.'],
+      stop: ['Arrêt d’urgence ! Il marche, je suis très fière.']
+    },
+    clarisse: {
+      name: 'Clarisse Pendule', tone: [1.24, 1.26],
+      ability: ['Attrapés ! (C’est elle, pas moi.)', 'Hop, retour au début de l’allée !'],
+      overdrive: ['Carillon de Cuivre ! On reprend tout depuis le début.', 'Quatre coups ! Et vous n’avez jamais existé ici !'],
+      lounge: ['C’est ton pas, ça, je l’ai reconnu du couloir !', 'Attends. Je me tais. …Voilà. C’était bien, non ?'],
+      stop: ['D’accord. (D’accord.) On referme le boîtier, tout doux.']
+    },
     xyra: {
       name: 'Xyra Bioforge', tone: [0.62, 1.04],
       arrive: ['Haven… quelle belle matière première.'], phases: ['Ma chair se reforge. La vôtre, non.', 'Apothéose ! Que tout devienne machine !'],
@@ -187,6 +272,11 @@
       lounge: ['Tous mes rêves ont une porte. Je te la montre d’abord.'], stop: ['Réveille-toi doucement. C’est fini.']
     }
   };
+
+  // Le pack fait foi : s’il récrit son Overdrive, c’est la version du pack qui est lue.
+  (root.INFERNAL_CITY_DLC_CAMPAIGNS?.packs || []).forEach(pack => Object.entries(pack.heroes).forEach(([id, hero]) => {
+    if (CAST[id] && hero.voice?.overdrive) CAST[id].overdrive[0] = hero.voice.overdrive;
+  }));
 
   // --- Synthèse -------------------------------------------------------------
 
@@ -327,7 +417,6 @@
     const heroId = this.selectedHero?.id;
     const written = customLine || lineOf(heroId, 'overdrive');
     const result = baseComms.call(this, eventKey, written);
-    // Les héroïnes de DLC gardent la réplique écrite dans leur pack.
     say(heroId, 'overdrive', written || document.getElementById('comms-line-txt')?.textContent, this.selectedHero?.name);
     return result;
   };
@@ -358,7 +447,9 @@
   proto.announceLoungeResult = function announceVoicedLounge(hero, action) {
     const result = baseLounge.call(this, hero, action);
     if (action === 'gift') return result;
-    const declined = !hero.romanceOptIn || action === 'pause' || (action === 'invite' && hero.affinityLvl < 2);
+    // Une invitée de DLC n’a pas d’accord relationnel à donner : seule la pause est un refus.
+    const guest = Boolean(root.INFERNAL_VN_CHRONICLES?.guests?.[hero.id]);
+    const declined = (!hero.romanceOptIn && !guest) || action === 'pause' || (action === 'invite' && hero.affinityLvl < 2);
     // Un refus ou une pause s’entend toujours, même au milieu d’une phrase.
     if (declined) interrupt();
     say(hero.id, 'lounge', lineOf(hero.id, declined ? 'stop' : 'lounge'));

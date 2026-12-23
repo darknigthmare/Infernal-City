@@ -1,6 +1,7 @@
 /**
- * Infernal City — Chroniques VN : « Mémoires d’Avant-Siège » et « Aftermath & Réconciliation ».
- * Traduit vn-prequel.v1.js et vn-aftermath.v1.js en chapitres du lecteur VN existant, puis lui apprend
+ * Infernal City — Chroniques VN : « Mémoires d’Avant-Siège » et « Aftermath & Réconciliation »
+ * et « Carnets des Extensions » (12 héroïnes de DLC).
+ * Traduit vn-prequel.v1.js, vn-aftermath.v1.js et vn-dlc.v1.js en chapitres du lecteur VN existant, puis lui apprend
  * trois choses : les voix d’invités, les choix non romantiques gardés en mémoire, et les déblocages.
  * Aucun effet militaire, aucune affinité gagnée : seuls des drapeaux narratifs sont enregistrés.
  */
@@ -8,7 +9,8 @@
   'use strict';
 
   const scenes = root.INFERNAL_VN_SCENES;
-  const books = [root.INFERNAL_VN_PREQUEL, root.INFERNAL_VN_AFTERMATH].filter(Boolean);
+  const extensions = root.INFERNAL_VN_DLC;
+  const books = [root.INFERNAL_VN_PREQUEL, root.INFERNAL_VN_AFTERMATH, extensions].filter(Boolean);
   if (typeof GameEngine !== 'function' || !scenes?.heroines || books.length === 0) return;
   const proto = GameEngine.prototype;
   if (proto.__infernalCityVnChroniclesV1) return;
@@ -32,6 +34,34 @@
     { trust: 3, campaign: 'ten_thrones', name: 'Les Dix Trônes' },
     { trust: 4, campaign: 'abyss_fall', name: 'Chute de l’Abîme' }
   ];
+
+  // Héroïnes et souveraines des DLC : identité dans dlc-packs.v1.js, buste découpé dans leur planche de combat.
+  const dlcPeople = {};
+  const guestHeroines = {};
+  (extensions?.packs || []).forEach(pack => {
+    const source = (DLC_PACKS.paidDlcs || []).find(entry => entry.id === pack.id);
+    if (!source) return;
+    const sheet = (kind, id, rows, row) => ({ src: `assets/dlc/illustrated-v1/${kind}/${id}.png`, columns: 8, rows, row, bust: extensions.busts[id] });
+    source.bosses.forEach(boss => { dlcPeople[boss.id] = { boss: boss.id, name: boss.name, age: boss.age, sheet: sheet('bosses', boss.id, 6, 0) }; });
+    source.heroines.forEach(hero => {
+      dlcPeople[hero.id] = { hero: hero.id, name: hero.name, age: hero.age, sheet: sheet('heroes', hero.id, 8, 1) };
+      guestHeroines[hero.id] = {
+        id: hero.id, displayName: hero.name, age: hero.age, isAdult: true, title: hero.title,
+        voice: extensions.heroines[hero.id].voice, boundary: extensions.heroines[hero.id].boundary, chapters: [],
+        dlc: { ...pack, name: source.name, salon: source.vnPack.name, palette: source.palette }
+      };
+    });
+  });
+  const mapSrc = (pack, index) => `assets/dlc/illustrated-v1/maps/${pack.maps[index]}.png`;
+
+  // Peint le buste (ou la case entière) d’une planche de DLC sur un élément, sans charger d’image de plus.
+  function paintSheet(element, { src, columns, rows, row, bust }, whole = false) {
+    const [x, y, side] = whole ? [0.5, 0.5, 1] : bust;
+    const place = (cell, center, count) => `${(100 * (cell + center - side / 2) / (count - side)).toFixed(2)}%`;
+    element.style.backgroundImage = `url("${src}")`;
+    element.style.backgroundSize = `${(100 * columns / side).toFixed(1)}% ${(100 * rows / side).toFixed(1)}%`;
+    element.style.backgroundPosition = `${place(0, x, columns)} ${place(row, y, rows)}`;
+  }
 
   // --- Du texte aux répliques ---------------------------------------------
 
@@ -69,6 +99,7 @@
     const cast = { ...(entry.cast || {}) };
     if (entry.throne) cast.throne = { throne: entry.throne };
     return Object.fromEntries(Object.entries(cast).map(([key, member]) => {
+      if (member.boss) return [key, dlcPeople[member.boss]];
       if (member.hero) {
         const { displayName, age } = scenes.heroines[member.hero];
         return [key, { hero: member.hero, name: displayName, age }];
@@ -114,13 +145,14 @@
       id: entry.id, title: entry.title, subtitle: entry.subtitle, summary: entry.summary,
       estimatedMinutes: Math.max(2, Math.round(words / 150)), entryBeat: 'open', beats,
       chronicle: {
-        book: book.id, step, throne: entry.throne || null, previous: null, cast: castOf(entry), backdrop: entry.backdrop, music: entry.music
+        book: book.id, step, throne: entry.throne || null, previous: null, cast: castOf(entry), music: entry.music,
+        backdrop: entry.backdrop || mapSrc(guestHeroines[entry.hero].dlc, entry.map), view: entry.view || null
       }
     };
   }
 
   const chronicles = new Map();
-  const heroines = { ...scenes.heroines };
+  const heroines = { ...scenes.heroines, ...guestHeroines };
   books.forEach(book => {
     const last = {};
     book.chapters.forEach(entry => {
@@ -135,17 +167,27 @@
     });
   });
   scenes.heroines = heroines;
+  Object.keys(guestHeroines).forEach(id => { guestHeroines[id] = heroines[id]; });
 
-  const sheetOf = heroId => `assets/vn/expressions/${heroId}-expressions-v1.webp`;
+  const sheetOf = heroId => dlcPeople[heroId]?.sheet.src || `assets/vn/expressions/${heroId}-expressions-v1.webp`;
   const of = chapterId => chronicles.get(chapterId)?.chronicle || null;
 
   // --- Déblocages : toujours formulés, jamais devinés ---------------------
+
+  const campaignName = pack => root.INFERNAL_CITY_DLC_CAMPAIGNS?.packs
+    .find(entry => entry.campaign.id === pack.campaign)?.campaign.name || pack.name;
 
   function lockReason(engine, hero, chapter) {
     if (!hero || hero.unlocked === false) return 'Héroïne non disponible';
     if (engine.vnSceneProgress.chapterResults[engine.getVnChapterKey(hero.id, chapter.id)]?.startsWith('completed')) return '';
     if (FREE_ALLIES.includes(hero.id) && !hero.allied) return 'Alliance libre requise';
     const { book, step, throne, previous } = chapter.chronicle;
+    if (book === 'dlc') {
+      const { dlc } = guestHeroines[hero.id];
+      if (engine.dlcCampaignsCompleted?.includes(dlc.campaign)) return '';
+      if (step > 0) return `Terminez la campagne « ${campaignName(dlc)} »`;
+      return engine.dlcCampaignsStarted?.includes(dlc.campaign) ? '' : `Lancez une première partie de « ${campaignName(dlc)} »`;
+    }
     const finished = id => engine.completedCampaignIds?.has(id) === true;
     if (book === 'prequel') {
       const { trust, campaign, name } = PREQUEL_STEPS[step];
@@ -226,12 +268,25 @@
   proto.setVnExpressionMood = function setSpeakerPortrait(heroId, mood, chapterId) {
     const portrait = document.getElementById('vn-expression-portrait');
     const cast = of(chapterId)?.cast;
-    if (portrait) portrait.style.backgroundSize = '';
+    if (portrait) {
+      portrait.style.backgroundSize = '';
+      delete portrait.dataset.cover;
+    }
     const context = cast && this.getActiveVnContext();
     const spoken = context?.beat.lines?.slice(0, context.session.lineIndex + 1)
       .findLast(line => line.speaker === 'hero' || cast[line.speaker]);
-    const guest = cast?.[spoken?.speaker];
+    const guest = cast?.[spoken?.speaker] || (guestHeroines[heroId] && dlcPeople[heroId]);
     if (!guest) return baseExpression.call(this, heroId, mood, chapterId);
+    if (guest.sheet) {
+      baseExpression.call(this, heroId, 'quiet', chapterId);
+      if (portrait) {
+        paintSheet(portrait, guest.sheet);
+        portrait.hidden = false;
+        portrait.dataset.cover = 'guest';
+        portrait.setAttribute('aria-label', `Portrait de ${guest.name}, ${guest.age} ans`);
+      }
+      return undefined;
+    }
     if (guest.hero) return baseExpression.call(this, guest.hero, mood, chapterId);
     // L’appel d’origine arrête d’abord l’animation du portrait de l’héroïne.
     baseExpression.call(this, heroId, 'quiet', chapterId);
@@ -252,7 +307,27 @@
   proto.setVnSceneImage = function setChronicleImage(heroId, chapter = null) {
     const result = baseImage.call(this, heroId, chapter);
     const image = document.getElementById('vn-scene-img');
-    if (image && chapter?.chronicle) image.alt = `Illustration du chapitre « ${chapter.title} »`;
+    if (!image) return result;
+    if (chapter?.chronicle) image.alt = `Illustration du chapitre « ${chapter.title} »`;
+    const dlc = guestHeroines[heroId]?.dlc;
+    const [x, y, zoom] = chapter?.chronicle?.view || (dlc ? [50, 0, 1.4] : []);
+    // Une carte de combat vue de haut : on en cadre un coin d’architecture, jamais le même.
+    image.style.objectPosition = zoom ? `${x}% ${y}%` : '';
+    image.style.transformOrigin = zoom ? `${x}% ${y}%` : '';
+    image.style.transform = zoom ? `scale(${zoom})` : '';
+    // Assombrie pour que les titres restent lisibles ; le dernier chapitre se passe toujours le soir.
+    image.style.filter = zoom ? `brightness(${chapter?.chronicle.step === 2 ? 0.6 : 0.78}) saturate(1.15)` : '';
+    if (dlc && !chapter) {
+      image.src = mapSrc(dlc, 0);
+      image.alt = `Décor de « ${dlc.salon} »`;
+      const portrait = document.getElementById('vn-expression-portrait');
+      if (portrait) {
+        paintSheet(portrait, dlcPeople[heroId].sheet);
+        portrait.hidden = false;
+        portrait.dataset.cover = 'guest';
+        portrait.setAttribute('aria-label', `Portrait de ${dlcPeople[heroId].name}, ${dlcPeople[heroId].age} ans`);
+      }
+    }
     return result;
   };
 
@@ -299,7 +374,7 @@
       const read = chapters.filter(chapter => (
         this.vnSceneProgress.chapterResults[this.getVnChapterKey(heroId, chapter.id)]?.startsWith('completed')
       )).length;
-      first.before(line('h3', 'vn-chronicle-heading', `${book.title} · ${read}/${chapters.length} lus`));
+      first.before(line('h3', 'vn-chronicle-heading', `${guestHeroines[heroId]?.dlc.salon || book.title} · ${read}/${chapters.length} lus`));
       chapters.forEach(chapter => {
         const card = list.querySelector(`[data-chapter-id="${chapter.id}"]`);
         const guests = Object.values(chapter.chronicle.cast);
@@ -313,5 +388,5 @@
     return result;
   };
 
-  root.INFERNAL_VN_CHRONICLES = Object.freeze({ chapters: [...chronicles.values()], throneNames: THRONE_NAMES });
+  root.INFERNAL_VN_CHRONICLES = Object.freeze({ chapters: [...chronicles.values()], throneNames: THRONE_NAMES, guests: guestHeroines, people: dlcPeople, paintSheet, mapSrc, campaignName });
 }(typeof window !== 'undefined' ? window : globalThis));

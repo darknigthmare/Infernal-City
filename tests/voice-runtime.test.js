@@ -79,7 +79,7 @@ function load({ voices = [ENGLISH, FRENCH], save = null } = {}) {
 
 const THRONES = ['xyra', 'ossuary', 'nhalzara', 'astarra', 'umbrael', 'pestifera', 'vexara', 'kalix', 'malika', 'noctis'];
 
-test('sixteen Valkyries and ten Thrones each have their lines and their own tone', () => {
+test('sixteen Valkyries, twelve DLC heroines and ten Thrones each have their lines and their own tone', () => {
   const { voices, HERO_CLASSES } = load();
   const heroes = Object.keys(HERO_CLASSES).filter(id => voices.cast[id]);
   assert.equal(heroes.length, 16);
@@ -91,12 +91,12 @@ test('sixteen Valkyries and ten Thrones each have their lines and their own tone
     const cast = voices.cast[id];
     assert.deepEqual([cast.arrive.length, cast.phases.length, cast.fall.length, cast.lounge.length, cast.stop.length], [1, 2, 1, 1, 1], id);
   });
-  assert.equal(Object.keys(voices.cast).length, 26);
+  assert.equal(Object.keys(voices.cast).length, 38);
   const lines = Object.values(voices.cast).flatMap(cast => ['ability', 'overdrive', 'lounge', 'stop', 'arrive', 'phases', 'fall'].flatMap(key => cast[key] || []));
   assert.equal(new Set(lines).size, lines.length, 'no line is shared');
   lines.forEach(line => assert.ok(line.length <= 72, `short enough to be read in combat: ${line}`));
   const tones = Object.values(voices.cast).map(cast => cast.tone.join('/'));
-  assert.equal(new Set(tones).size, 26);
+  assert.equal(new Set(tones).size, 38);
   Object.values(voices.cast).forEach(({ tone: [pitch, rate] }) => assert.ok(pitch >= 0.5 && pitch <= 1.3 && rate >= 0.7 && rate <= 1.3));
 });
 
