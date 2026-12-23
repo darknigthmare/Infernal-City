@@ -1,0 +1,53 @@
+/* Opérations Mémoires, Journal de Guerre et Ruée des Trônes. */
+.sortie-dialog { width: min(560px, 100%); max-width: 560px; border-color: #fbbf24; }
+.sortie-dialog .modal-title { color: #fde68a; }
+.sortie-copy p { margin: 0 0 8px; color: #e2e8f0; line-height: 1.5; }
+.sortie-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 16px 0; }
+.sortie-facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.sortie-facts div:last-child:nth-child(4) { grid-column: 1 / -1; }
+.sortie-facts dt { color: #cbd5e1; }
+.sortie-facts dd { margin: 0; color: #fff; font-weight: 700; }
+.sortie-actions { display: grid; gap: 8px; }
+.sortie-actions button { width: 100%; min-height: 44px; }
+
+.dlc-card.has-memories { grid-column: 1 / -1; }
+.mo-entry { display: grid; gap: 8px; margin-top: 12px; }
+.mo-entry > p { margin: 0; color: #cbd5e1; font-size: 0.8rem; }
+.mo-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
+.mo-field { display: grid; gap: 4px; color: #fde68a; font-size: 0.75rem; font-weight: 700; }
+.mo-field select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #fbbf24; border-radius: 6px; background: #0f172a; color: #fff; font: inherit; }
+.mo-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 6px; }
+.mo-list button,
+.mo-journal { display: grid; gap: 2px; min-height: 48px; padding: 8px 12px; text-align: left; text-transform: none; }
+.mo-list span,
+.mo-list small,
+.mo-journal small { font-size: 0.75rem; font-weight: 500; }
+
+.wj-box { display: flex; flex-direction: column; width: min(960px, 100%); max-width: 960px; max-height: calc(100dvh - 32px); }
+.wj-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; min-height: 0; text-align: left; }
+.wj-index { display: grid; grid-auto-rows: max-content; align-content: start; gap: 4px; max-height: 60dvh; overflow-y: auto; padding-right: 6px; }
+.wj-index h3 { margin: 10px 0 2px; color: #fde68a; font-size: 0.85rem; }
+.wj-link { display: grid; gap: 2px; min-height: 48px; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; background: #0f172a; color: #f8fafc; font: inherit; text-align: left; cursor: pointer; }
+.wj-link small { color: #cbd5e1; font-size: 0.75rem; }
+.wj-link.is-locked strong { color: #94a3b8; }
+.wj-link.is-new strong::after { content: ' · nouveau'; color: #6ee7b7; font-size: 0.75rem; }
+.wj-link[aria-current='true'] { border-color: #fbbf24; background: #3b2a08; }
+.wj-link:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.wj-page { max-height: 60dvh; overflow-y: auto; padding: 20px 24px; border-radius: 6px; background: #efe4cc; color: #2b2013; }
+.wj-page h3 { margin: 4px 0 12px; color: #2b2013; font-size: 1.35rem; }
+.wj-page .wj-meta,
+.wj-page .wj-goal { margin: 0; color: #5b4527; font-size: 0.85rem; }
+.wj-page .wj-text { max-width: 62ch; margin: 0 0 18px; color: #2b2013; font-size: 1rem; line-height: 1.65; }
+
+.br-entry { display: grid; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #475569; }
+.br-entry h3,
+.br-entry p { margin: 0; }
+.br-entry button { min-height: 44px; }
+
+@media (max-width: 700px) {
+  .wj-box { display: block; overflow-y: auto; }
+  .wj-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .wj-page { order: -1; max-height: none; padding: 16px; }
+  .wj-index { max-height: none; overflow: visible; padding-right: 0; }
+  .sortie-facts { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}

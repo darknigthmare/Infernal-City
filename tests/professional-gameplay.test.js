@@ -112,12 +112,12 @@ test('professional campaign owns twenty authored waves grouped into ten throne c
   }
 });
 
-test('Infinitum exposes twenty-eight unique and structurally valid mutators', () => {
+test('Infinitum exposes forty unique and structurally valid mutators', () => {
   const content = loadCampaignContent();
   const mutators = plain(content.infinitumMutators);
   const baseIds = new Set(EXPANSION.infinitumMutators.map(mutator => mutator.id));
 
-  assert.equal(mutators.length, 28);
+  assert.equal(mutators.length, 40);
   assert.equal(new Set(mutators.map(mutator => mutator.id)).size, mutators.length);
   mutators.forEach(mutator => {
     assert.match(mutator.id, /^[a-z0-9_]+$/u);

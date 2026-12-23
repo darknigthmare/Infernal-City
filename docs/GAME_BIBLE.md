@@ -405,6 +405,18 @@ Le Cauchemar néon s’ouvre après une victoire en Siège standard.
 | `last_bastion` | **Dernier Bastion** | Les barrières sont renforcées, les autres défenses sont plus fragiles. |
 | `wild_magic` | **Magie Sauvage** | Les effets de contrôle durent plus longtemps mais les boss récupèrent plus vite. |
 | `coin_eclipse` | **Éclipse Monétaire** | Moins de Bio-Coins, davantage de Crédits aux paliers. |
+| `acid_monsoon` | **Mousson Acide** | Pluie acide permanente : armures ennemies −15 %, vos défenses perdent 1 PV par seconde. |
+| `ion_tempest` | **Tempête Captive** | Tempête ionique permanente : la foudre coupe une défense 2 s toutes les 9 s. |
+| `pale_mist` | **Brume Pâle** | Brume infernale permanente : radar réduit, défenses courtes +15 %, volants −10 % de vitesse. |
+| `storm_eye` | **Œil du Cyclone** | Le ciel ne se calme jamais et tous les effets de la météo sont doublés. |
+| `dry_sky` | **Ciel d’Airain** | Aucune météo. Éliminations +12 % de Bio-Coins, troupes terrestres +6 % de vitesse. |
+| `headwind` | **Vent Debout** | Vos projectiles volent 25 % moins vite, les volants 12 % moins vite. |
+| `air_raid` | **Raid Aérien** | Un ennemi sur trois arrive par les airs. |
+| `winged_legion` | **Légion Ailée** | Les volants ont 30 % de santé en plus et rapportent 40 % de plus. |
+| `falling_embers` | **Chute de Braises** | Un volant abattu s’écrase : 18 dégâts aux défenses proches. |
+| `jet_stream` | **Courant-Jet** | Les volants vont 22 % plus vite mais subissent 20 % de dégâts en plus. |
+| `sky_wardens` | **Gardiens du Ciel** | Chaque volant entre avec un bouclier égal à 30 % de sa santé. |
+| `bomber_wing` | **Escadre de Bombardiers** | Les volants larguent une bombe sur la défense qu’ils survolent toutes les 4 s. |
 <!-- /auto -->
 
 ---
