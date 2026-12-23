@@ -93,7 +93,7 @@ test('cinematics, adult archives and playful Game Over have accessible surfaces'
   ].forEach(id => assert.ok(hasId(id), `${id}: missing`));
 
   assert.match(html, /id="adult-scenes-modal" role="dialog" aria-modal="true"/);
-  assert.match(html, /60 parenthèses privées et 60 CG Éros Time OpenAI/);
+  assert.match(html, /60 parenthèses privées et 60 CG Éros Time\./);
   assert.match(html, /20 séquences Éros Time, 60 CG avec 2 à 6 hommes adultes et toute intimité hors champ/);
   assert.match(html, /id="cg-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="cg-story-title-txt" aria-describedby="cg-story-desc-txt"/);
   assert.match(html, /id="cg-sequence-status" role="status" aria-live="polite"/);

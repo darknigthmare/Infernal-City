@@ -415,7 +415,7 @@
     const summary = document.getElementById('progression-lock-summary');
     if (summary) {
       summary.textContent = [
-        this.unlockedTowerIds.size + '/20 défenses disponibles',
+        this.unlockedTowerIds.size + ' défenses disponibles sur ' + Object.keys(TOWER_TYPES).length,
         nightmareUnlocked ? 'Cauchemar débloqué' : 'Cauchemar après une victoire Standard',
         tenThronesUnlocked ? 'Dix Trônes débloqués' : 'Dix Trônes après les Quatre Portes'
       ].join(' · ');
@@ -705,7 +705,8 @@
     this.professionalRetryCheckpointAvailable = false;
     this.gameSpeed = 1;
     this.simulationAccumulator = 0;
-    this.coins = STARTING_COINS[this.difficulty] || STARTING_COINS.standard;
+    this.coins = (STARTING_COINS[this.difficulty] || STARTING_COINS.standard)
+      + (this.hasResearch?.('res_supply_depot') ? 60 : 0);
 
     if (!this.dailyChallenge && !this.isTowerMode) {
       this.placedTowers = [];
@@ -988,6 +989,17 @@
       this.runMetaCoinsEarned = runMetaBeforeBase + completionRunMeta + milestoneMeta;
     }
 
+    // The base announcement predates the rebalanced income: restate what was really earned.
+    const paidCoins = this.coins - coinsBeforeBase;
+    const paidMeta = this.metaCoins - metaBeforeBase;
+    if (wasPermanentCampaignWave && !this.campaignVictory) {
+      const gains = '+' + paidCoins + ' Bio-Coins' + (paidMeta > 0 ? ' · +' + paidMeta + ' Crédits Haven' : '');
+      this.showFeedback('Vague ' + completedWave + ' sécurisée : ' + gains, '#10b981');
+      this.showTacticalBanner(
+        'SECTEUR SÉCURISÉ', 'VAGUE ' + String(completedWave).padStart(2, '0') + ' REPOUSSÉE', gains, 'emerald', 2400
+      );
+    }
+
     if (completedTowerFloor && completedTowerFloor % 10 === 0 && !this.claimedInfinitumMilestones.has(completedTowerFloor)) {
       const milestoneMultiplier = this.getRunModifierProduct('milestoneMetaMultiplier');
       const milestoneReward = Math.round((25 + Math.floor(completedTowerFloor / 2)) * milestoneMultiplier);
@@ -1216,7 +1228,7 @@
       else if (policy === 'strong') manualScore = Number(enemy.maxHp) || Number(enemy.hp) || 0;
       else if (policy === 'weak') manualScore = -(Number(enemy.hp) || 0);
       else if (policy === 'flying') manualScore = this.isEnemyFlying(enemy) ? 100000 + progress : progress;
-      else if (policy === 'elite') manualScore = (enemy.isBoss || SPECIALIST_ENEMY_TYPES.includes(enemy.type)) ? 100000 + progress : progress;
+      else if (policy === 'elite') manualScore = (enemy.isBoss || this.isSpecialistEnemy(enemy)) ? 100000 + progress : progress;
 
       if (
         autoPriority > bestAutoPriority
@@ -1382,7 +1394,7 @@
       available.push({
         type: 'heal',
         title: 'Réparation d’urgence',
-        description: 'Restaure jusqu’à 200 HP. Cette option apparaît seulement si la Citadelle est réellement endommagée.',
+        description: 'Restaure jusqu’à 200 PV. Cette option apparaît seulement si la Citadelle est réellement endommagée.',
         icon: '🛠️'
       });
     }
@@ -1451,7 +1463,7 @@
       const title = document.createElement('h3');
       title.textContent = 'ÉVOLUTION · ' + weapon.evolutionName;
       const description = document.createElement('p');
-      description.textContent = weapon.evolutionDesc;
+      description.textContent = weapon.evolutionDesc + ' Dégâts ×2,5.';
       copy.append(title, description);
       info.appendChild(copy);
       card.appendChild(info);
@@ -1837,7 +1849,7 @@
       const difficulty = DIFFICULTY_DATA[entry.difficulty];
       const modeLabel = entry.mode === 'infinitum'
         ? 'Infinitum'
-        : (entry.mode === 'daily' ? 'Daily' : (campaign?.name || 'Campagne'));
+        : (entry.mode === 'daily' ? 'Défi quotidien' : (campaign?.name || 'Campagne'));
       const result = entry.victory ? 'Victoire' : (entry.mode === 'infinitum' ? 'Palier ' + entry.wave : 'Vague ' + entry.wave);
       const values = [
         dateText,
@@ -1851,7 +1863,7 @@
         item.appendChild(cell);
       });
       if (entry.seed !== null && entry.seed !== undefined) {
-        item.title = 'Seed partageable : ' + entry.seed;
+        item.title = 'Graine partageable : ' + entry.seed;
         item.dataset.seed = String(entry.seed);
       }
       item.dataset.result = entry.victory ? 'victory' : 'defeat';

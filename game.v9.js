@@ -34,6 +34,10 @@ const GAMEPAD_DEADZONE = 0.18;
 const GAMEPAD_CAMERA_SPEED = 520;
 const GAMEPAD_CURSOR_SPEED = 280;
 const SPECIALIST_ENEMY_TYPES = ['flying', 'bulwark', 'artillery', 'splitter'];
+const RADIO_STATIONS = [
+  'synthwave', 'gothic', 'industrial', 'chillwave', 'heavy',
+  'celestial', 'abyssal', 'flora', 'desert', 'arctic', 'brass'
+];
 const BOSS_PHASE_THRESHOLDS = [0.66, 0.33];
 const LAYOUT_TERRAIN_SOURCES = {
   convergence: 'assets/environment/infernal-city-approach-terrain.webp',
@@ -42,18 +46,20 @@ const LAYOUT_TERRAIN_SOURCES = {
   twin_rift: 'assets/environment/map-twin-rift.webp'
 };
 
-const CAMPAIGN_STORY_DISPATCHES = Object.freeze({
+const CAMPAIGN_STORY_DISPATCHES = Object.freeze({ four_gates: Object.freeze({
   1: 'Quatre Portes · Secteur 01 : les avant-gardes infernales sondent le périmètre d’Haven. Verrouillez les approches.',
   3: 'Relais de la Muraille : les meutes rapides contournent nos premiers bastions. Croisez les tirs de couverture.',
   5: 'Première brèche contenue : nos batteries tiennent, mais l’ennemi déploie déjà ses unités blindées sur les axes.',
   8: 'Alerte tactique Quatre Portes : signatures d’artillerie lourde repérées. Surveillez les tirs de siège longue portée.',
   10: 'Cœur du siège d’Haven : les lignes extérieures ploient sous la pression. Maintenez le réseau énergétique intact.',
   12: 'Assaut coordonné sur les quatre quadrants : aucune porte ne doit céder avant la relève de la garde.',
-  15: 'Climax des Quatre Portes : l’état-major infernal engage sa réserve souveraine. Toute la puissance d’Haven sur la brèche !',
-  16: 'Ouverture des Dix Trônes : au-delà des portes brisées, les seigneurs de guerre prennent personnellement le commandement.',
+  15: 'Dernier assaut des Quatre Portes : le Léviathan approche. Toute la puissance d’Haven sur la brèche !'
+}), ten_thrones: Object.freeze({
+  1: 'Ouverture des Dix Trônes : au-delà des portes brisées, les seigneurs de guerre prennent personnellement le commandement.',
+  11: 'Cinq Trônes repoussés, cinq encore debout. Les cours suivantes connaissent désormais nos lignes.',
   18: 'Protocole Dix Trônes : les régiments d’élite convergent vers la Citadelle. Optimisez chaque tourelle et chaque relais.',
   20: 'Assaut final des Dix Trônes : le dernier sceau vacille. Tenez Haven jusqu’à l’aube, Commandant.'
-});
+}) });
 
 // The expansion normally arrives from expansion.v1.js. This deliberately small
 // contract keeps the engine bootable when that optional data pack is blocked,
@@ -163,18 +169,18 @@ const DIFFICULTY_DATA = {
 const TOWER_TYPES = {
   vulcan_turret: { id: 'vulcan_turret', name: 'Tourelle Minigun', icon: '🔫', cost: 30, damage: 15, fireRate: 300, range: 275, type: 'bullet', desc: 'Tirs cinétiques rapides.' },
   plasma_mortar: { id: 'plasma_mortar', name: 'Mortier Plasma', icon: '🔮', cost: 60, damage: 40, fireRate: 900, range: 370, type: 'plasma', desc: 'Tirs d\'artillerie plasma à dégâts de zone.' },
-  railgun_pylon: { id: 'railgun_pylon', name: 'Pylône Railgun', icon: '⚡', cost: 90, damage: 110, fireRate: 1600, range: 485, type: 'rail', desc: 'Faisceaux laser transperçants à longue portée.' },
-  flame_trap: { id: 'flame_trap', name: 'Piège Inferno', icon: '🔥', cost: 45, damage: 6, fireRate: 100, range: 205, type: 'fire', desc: 'Cône continu de flammes incandescantes.' },
+  railgun_pylon: { id: 'railgun_pylon', name: 'Pylône Railgun', icon: '⚡', cost: 90, damage: 110, fireRate: 1600, range: 485, type: 'rail', desc: 'Faisceaux de particules transperçants à longue portée.' },
+  flame_trap: { id: 'flame_trap', name: 'Piège Inferno', icon: '🔥', cost: 45, damage: 6, fireRate: 100, range: 205, type: 'fire', desc: 'Cône continu de flammes incandescentes.' },
   tesla_spire: { id: 'tesla_spire', name: 'Spire Tesla', icon: '⚡', cost: 75, damage: 35, fireRate: 700, range: 300, type: 'tesla', desc: 'Éclairs électriques se propageant entre démons.' },
-  cryo_cannon: { id: 'cryo_cannon', name: 'Canon Cryo', icon: '❄️', cost: 50, damage: 12, fireRate: 500, range: 290, type: 'cryo', desc: 'Ralentit et gèle les hordes démoniaques.' },
-  acid_trap: { id: 'acid_trap', name: 'Flaque d\'Acide', icon: '🧪', cost: 35, damage: 10, fireRate: 200, range: 170, type: 'acid', desc: 'Flaque corrosive rongeant l\'armure.' },
+  cryo_cannon: { id: 'cryo_cannon', name: 'Canon Cryo', icon: '❄️', cost: 50, damage: 12, fireRate: 500, range: 290, type: 'cryo', desc: 'Obus cryogéniques : cible ralentie de 55 % pendant 2,8 s.' },
+  acid_trap: { id: 'acid_trap', name: 'Flaque d\'Acide', icon: '🧪', cost: 35, damage: 10, fireRate: 200, range: 170, type: 'acid', desc: 'Projette des flaques corrosives persistantes ; sans effet sur les volants.' },
   laser_drone: { id: 'laser_drone', name: 'Drone Laser', icon: '🛸', cost: 80, damage: 25, fireRate: 400, range: 345, type: 'drone', desc: 'Drone volant d\'attaque rapide.' },
   landmine: { id: 'landmine', name: 'Mine Explosive', icon: '💣', cost: 25, damage: 150, fireRate: 0, range: 40, type: 'mine', desc: 'Détonne au contact du premier démon.' },
   aegis_barrier: { id: 'aegis_barrier', name: 'Barrière Aegis', icon: '🛡️', cost: 40, damage: 0, fireRate: 0, range: 60, type: 'barrier', hp: 300, desc: 'Mur de force bloquant les vagues.' },
   gravity_well: { id: 'gravity_well', name: 'Puits de Gravité', icon: '🌀', cost: 100, damage: 20, fireRate: 800, range: 320, type: 'gravity', desc: 'Attire et compresse les monstres.' },
   missile_pod: { id: 'missile_pod', name: 'Pod de Missiles', icon: '🚀', cost: 110, damage: 85, fireRate: 1200, range: 435, type: 'missile', desc: 'Roquettes explosives à dégâts de zone.' },
   bio_siphon: { id: 'bio_siphon', name: 'Pique Siphon', icon: '💉', cost: 65, damage: 18, fireRate: 400, range: 230, type: 'siphon', desc: 'Vole la vie des monstres pour soigner la Citadelle.' },
-  magnet_drone: { id: 'magnet_drone', name: 'Drone Aimant', icon: '🧲', cost: 50, damage: 0, fireRate: 0, range: 460, type: 'magnet', desc: 'Attire automatiquement tous les Bio-Coins.' },
+  magnet_drone: { id: 'magnet_drone', name: 'Drone Aimant', icon: '🧲', cost: 50, damage: 0, fireRate: 0, range: 460, type: 'magnet', desc: 'Récupère les caisses et bonus tombés dans son rayon.' },
   sawblade_turret: { id: 'sawblade_turret', name: 'Lance-Lames', icon: '⚙️', cost: 70, damage: 45, fireRate: 600, range: 300, type: 'saw', desc: 'Projette des scies perforant deux cibles.' },
   emp_tower: { id: 'emp_tower', name: 'Tour EMP', icon: '📡', cost: 85, damage: 15, fireRate: 1400, range: 345, type: 'emp', desc: 'Onde de choc étourdissant les démons 2s.' },
   orbital_beam: { id: 'orbital_beam', name: 'Canon Orbital', icon: '🛰️', cost: 150, damage: 250, fireRate: 2500, range: 575, type: 'orbital', desc: 'Rayon laser dévastateur descendu des cieux.' },
@@ -190,7 +196,7 @@ const POWERUP_TYPES = [
   { id: 'quad', icon: '⚡', name: 'DÉGÂTS QUADRUPLES', color: '#f59e0b' },
   { id: 'magnet', icon: '🧲', name: 'AIMANT TOTAL', color: '#a855f7' },
   { id: 'invincible', icon: '🛡️', name: 'BOUCLIER TOTAL', color: '#10b981' },
-  { id: 'frenzy', icon: '🔥', name: 'OVERDRIVE RECHARGE', color: '#ec4899' }
+  { id: 'frenzy', icon: '🔥', name: 'OVERDRIVE RECHARGÉ', color: '#ec4899' }
 ];
 
 // Levels 4 and 5 are Prestige tiers, each unlocked by its own Bastion research.
@@ -464,12 +470,26 @@ const HERO_CLASSES = {
   )
 };
 
+// The founding six show the power their kit really fires, not an older decoy blurb.
+Object.values(HERO_CLASSES).forEach(hero => {
+  const active = EXPANSION?.heroKits?.[hero.id]?.active;
+  if (!active) return;
+  hero.abilityName = active.name || hero.abilityName;
+  hero.abilityDesc = active.description || hero.abilityDesc;
+  hero.cooldown = Number(active.cooldownMs) / 1000 || hero.cooldown;
+});
+
+const BOSS_PATTERN_LABELS = Object.freeze({
+  aimed: 'tirs visés', summon: 'renforts', spiral: 'spirale de tirs',
+  ring: 'anneau de tirs', hazard: 'zones dangereuses', teleport: 'téléportation'
+});
+
 // Achievement definitions
 const ACHIEVEMENTS = [
   { id: 'first_blood', name: 'Premier Sang', desc: 'Éliminer votre premier démon.', unlocked: false, reward: 50 },
-  { id: 'wave_5', name: 'Vanguard Defender', desc: 'Survivre jusqu\'à la Vague 5.', unlocked: false, reward: 100 },
-  { id: 'wave_10', name: 'Master Sweeper', desc: 'Survivre jusqu\'à la Vague 10.', unlocked: false, reward: 200 },
-  { id: 'wave_15', name: 'Titan Slayer', desc: 'Survivre au Mega-Boss Léviathan à la Vague 15.', unlocked: false, reward: 500 },
+  { id: 'wave_5', name: 'Garde du Rempart', desc: 'Survivre jusqu\'à la Vague 5.', unlocked: false, reward: 100 },
+  { id: 'wave_10', name: 'Balayeur de Hordes', desc: 'Survivre jusqu\'à la Vague 10.', unlocked: false, reward: 200 },
+  { id: 'wave_15', name: 'Tombeur de Titan', desc: 'Vaincre le Titan Léviathan à la Vague 15.', unlocked: false, reward: 500 },
   { id: 'frenzy_master', name: 'Frénésie Totale', desc: 'Activer le Mode Overdrive 3 fois.', unlocked: false, reward: 150 },
   { id: 'super_weapon', name: 'Arsenal Suprême', desc: 'Faire évoluer une arme en Super-Arme.', unlocked: false, reward: 250 },
   { id: 'builder', name: 'Architecte de Citadelle', desc: 'Construire 10 tourelles de défense.', unlocked: false, reward: 150 },
@@ -2210,7 +2230,7 @@ class GameEngine {
         if (data.selectedHeroId && HERO_CLASSES[data.selectedHeroId] && HERO_CLASSES[data.selectedHeroId].unlocked !== false) {
           this.selectedHero = HERO_CLASSES[data.selectedHeroId];
         }
-        if (['synthwave', 'gothic', 'industrial', 'chillwave', 'heavy', 'celestial', 'abyssal', 'flora', 'desert', 'arctic', 'brass'].includes(data.radioStation)) {
+        if (RADIO_STATIONS.includes(data.radioStation)) {
           this.preferredRadioStation = data.radioStation;
         }
         audio.isMuted = data.sfxMuted === true;
@@ -2956,8 +2976,8 @@ class GameEngine {
       aurelia: { deploy: 'Chaudières à pression nominale. Les tourelles tiendront.', overdrive: 'Plein régime sur tous les pistons du Bastion !', wave_clear: 'Réparations automatiques en cours.' },
       maris: { deploy: 'Marée montante sur le secteur. Prête à briser l’assaut.', overdrive: 'Que le raz-de-marée abyssal les emporte !', wave_clear: 'Les eaux se retirent, Haven tient bon.' },
       zahra: { deploy: 'Les Mille-Ciels guident nos tirs depuis la haute tour.', overdrive: 'Tempête solaire sur tout le périmètre !', wave_clear: 'L’horizon est dégagé.' },
-      mircalla: { deploy: 'Fils de soie tendus. Chaque intrus sera piégé.', overdrive: 'Danse macabre activée !', wave_clear: 'Le théâtre est silencieux.' },
-      isolde: { deploy: 'Lame froide, esprit clair. En position.', overdrive: 'Exécution implacable sur les cibles lourdes !', wave_clear: 'Menace écartée.' },
+      mircalla: { deploy: 'Mes sentinelles de porcelaine sont à leurs postes. Aucun tir ne passera.', overdrive: 'Que toute la maison de poupée s’éveille !', wave_clear: 'Le théâtre est silencieux.' },
+      isolde: { deploy: 'Ma voix porte jusqu’aux portes. Que l’ennemi écoute son requiem.', overdrive: 'Que le dernier chœur les brise !', wave_clear: 'Le silence revient. Je garde la note pour nos morts.' },
       hana: { deploy: 'Lame Kurogane prête. J’attends l’ouverture.', overdrive: 'Frappe éclair sans retenue !', wave_clear: 'Travail propre.' },
       freyja: { deploy: 'Givre du Nord déployé sur les chaussées.', overdrive: 'Blizzard absolu sur Haven !', wave_clear: 'Le froid retombe sur le secteur.' },
       vega: { deploy: 'Balises solaires actives. Aucune ombre ne m’échappe.', overdrive: 'Supernova tactique déclenchée !', wave_clear: 'Visibilité totale rétablie.' },
@@ -2986,9 +3006,10 @@ class GameEngine {
       const src = hero.activeSkin === 'alt' && hero.altAvatar ? hero.altAvatar : hero.avatar;
       if (src) avatar.src = src;
     }
-    const dispatchLine = (!customLine && eventKey === 'wave_start' && CAMPAIGN_STORY_DISPATCHES[this.wave])
-      ? CAMPAIGN_STORY_DISPATCHES[this.wave]
-      : '';
+    // Story lines belong to one campaign: other modes and the endless tail stay generic.
+    const tellsStory = !customLine && eventKey === 'wave_start'
+      && !this.isTowerMode && !this.dailyChallenge && !this.endlessMode && !this.activeBossHuntId;
+    const dispatchLine = (tellsStory && CAMPAIGN_STORY_DISPATCHES[this.activeCampaignId || 'four_gates']?.[this.wave]) || '';
     if (callsign) callsign.textContent = `${String(hero.name || 'VALKYRIE').toUpperCase()} // CANAL HAVEN`;
     if (lineNode) lineNode.textContent = customLine || dispatchLine || linesByEvent[eventKey] || linesByEvent.deploy;
     panel.dataset.tone = toneByEvent[eventKey] || 'cyan';
@@ -3028,6 +3049,7 @@ class GameEngine {
   isEnemyFlying(enemy) {
     if (!enemy) return false;
     if (enemy.type === 'flying' || EXPANSION?.enemyDefinitions?.[enemy.type]?.baseType === 'flying') return true;
+    if (!enemy.isBoss && enemy.traits?.includes('flying')) return true;
     const definition = this.getBossDefinition(enemy.bossDefinitionId || enemy.type);
     return definition?.traits?.includes('flying') === true;
   }
@@ -3073,9 +3095,9 @@ class GameEngine {
           this.futureCampaignSaveRaw ? `campagne v${this.futureCampaignSaveVersion || 'inconnue'}` : null,
           this.futureNarrativeSaveRaw ? 'progression narrative incompatible' : null
         ].filter(Boolean).join(' et ');
-        saveWarningMessage.textContent = `${protectedAreas} conservée sans modification. Exportez le backup brut avant toute réinitialisation.`;
+        saveWarningMessage.textContent = `${protectedAreas} conservée sans modification. Exportez la copie de secours avant toute réinitialisation.`;
       } else {
-        saveWarningMessage.textContent = 'La sauvegarde locale est partiellement invalide ou indisponible. Vous pouvez continuer sans checkpoint ou la réinitialiser explicitement.';
+        saveWarningMessage.textContent = 'La sauvegarde locale est partiellement invalide ou indisponible. Vous pouvez continuer sans point de contrôle ou la réinitialiser explicitement.';
       }
     }
     this.updateDifficultyDescription(selectedDifficulty);
@@ -3087,7 +3109,7 @@ class GameEngine {
     if (checkpoint) {
       const summary = document.getElementById('checkpoint-summary');
       if (summary) {
-        summary.textContent = `Vague ${checkpoint.nextWave} · Citadelle ${Math.ceil(checkpoint.citadelHp)} HP · ${this.formatRunTime(checkpoint.runElapsedSeconds)}`;
+        summary.textContent = `Vague ${checkpoint.nextWave} · Citadelle ${Math.ceil(checkpoint.citadelHp)} PV · ${this.formatRunTime(checkpoint.runElapsedSeconds)}`;
       }
     }
     this.resumeWasOffered = Boolean(checkpoint);
@@ -3236,7 +3258,7 @@ class GameEngine {
     if (this.canvas) {
       this.canvas.tabIndex = 0;
       this.canvas.setAttribute('role', 'application');
-      this.canvas.setAttribute('aria-label', 'Champ de bataille. Faites glisser ou utilisez W A S D pour déplacer la caméra. Utilisez la molette, un pincement, plus ou moins pour zoomer, et zéro pour tout cadrer. Un clic ou toucher bref construit ou gère une défense. Les flèches déplacent le curseur de construction.');
+      this.canvas.setAttribute('aria-label', 'Champ de bataille. Faites glisser ou utilisez Z Q S D pour déplacer la caméra. Utilisez la molette, un pincement, plus ou moins pour zoomer, et zéro pour tout cadrer. Un clic ou toucher bref construit ou gère une défense. Les flèches déplacent le curseur de construction.');
       this.canvas.setAttribute('aria-keyshortcuts', 'B W A S D + - 0');
       this.cameraPointers = new Map();
       this.cameraGesture = null;
@@ -4088,7 +4110,7 @@ class GameEngine {
 
     const isPassive = ['barrier', 'magnet', 'shrine'].includes(defense.type);
     const cadence = !isPassive && defense.fireRate > 0 ? `${(1000 / defense.fireRate).toFixed(2)} tirs/s` : 'Effet passif';
-    const durability = defense.type === 'barrier' ? `${Math.round(defense.hp)} / ${defense.maxHp} HP` : `${defense.maxHp} HP`;
+    const durability = defense.type === 'barrier' ? `${Math.round(defense.hp)} / ${defense.maxHp} PV` : `${defense.maxHp} PV`;
     const stats = [
       ['Dégâts', !isPassive && defense.damage > 0 ? `${Math.round(defense.damage * 100) / 100}` : '—'],
       ['Cadence', cadence],
@@ -4851,7 +4873,7 @@ class GameEngine {
     if (ending) {
       ending.textContent = this.selectedHero.romanceOptIn && this.selectedHero.privateMomentUnlocked
         ? `${this.selectedHero.name} vous retrouve au sommet de Haven. Vos limites et votre signal d’arrêt sont confirmés une dernière fois ; la porte se referme sur un baiser choisi, puis l’épilogue se fond au noir.`
-        : `${this.selectedHero.name} vous rejoint au sommet de Haven. Votre victoire scelle une confiance entre égales, sans transformer le pacte militaire en promesse romantique.`;
+        : `${this.selectedHero.name} vous rejoint au sommet de Haven. Votre victoire scelle une confiance réciproque, sans transformer le pacte militaire en promesse romantique.`;
     }
     this.recordRunHistory({ victory: true });
     this.saveProgress();
@@ -5092,7 +5114,7 @@ class GameEngine {
     if (this.selectedHero?.id === 'isolde') {
       const modifiers = this.getHeroKit('isolde')?.passive?.modifiers || {};
       this.enemies.forEach(enemy => {
-        const isElite = enemy.isBoss || SPECIALIST_ENEMY_TYPES.includes(enemy.type);
+        const isElite = enemy.isBoss || this.isSpecialistEnemy(enemy);
         if (!isElite || enemy.hp / Math.max(1, enemy.maxHp) > Number(modifiers.healthThreshold || 0.5)) return;
         enemy.damageDebuffMultiplier = Math.min(
           Number(enemy.damageDebuffMultiplier) || 1,
@@ -5325,6 +5347,13 @@ class GameEngine {
     });
   }
 
+  // Legion ranks carry their role in `traits`; the founding units carry it in their type.
+  isSpecialistEnemy(enemy) {
+    return SPECIALIST_ENEMY_TYPES.includes(enemy?.type)
+      || Boolean(enemy?.traits?.includes('elite'))
+      || (enemy?.type !== 'brute' && Boolean(this.isHeavyEnemy(enemy)));
+  }
+
   isHeavyEnemy(enemy) {
     return enemy?.traits?.includes('heavy')
       || enemy?.traits?.includes('knockback_resistant')
@@ -5508,6 +5537,12 @@ class GameEngine {
             groundOnly: true,
             sourceDefense: t
           });
+          const knockback = Number(specialization?.modifiers?.knockbackDistance) || 0;
+          if (knockback > 0) {
+            this.getEnemiesInRange(t.x, t.y, explosionRadius, t).forEach(enemy => {
+              this.displaceEnemy(enemy, t.x, t.y, knockback);
+            });
+          }
           t.remainingCharges--;
           if (t.remainingCharges <= 0 && Number(specialization?.modifiers?.rearmBetweenWaves) > 0) {
             t.remainingCharges = 0;
@@ -5662,7 +5697,7 @@ class GameEngine {
         this.particles.push({ type: 'rail_beam', x1: t.x, y1: t.y, x2: endX, y2: endY, life: 0.2, color: '#f59e0b' });
         [...this.enemies].forEach(e => {
           if (!this.canDefenseTargetEnemy(t, e)) return;
-          if (this.distToSegment({ x: e.x, y: e.y }, { x: t.x, y: t.y }, { x: endX, y: endY }) < e.radius + 12) {
+          if (this.distToSegment({ x: e.x, y: e.y }, { x: t.x, y: t.y }, { x: endX, y: endY }) < e.radius + (12 * (Number(modifiers.splashRadiusMultiplier) || 1))) {
             this.damageEnemyFromDefense(t, e, t.damage * mult);
             applyDirectLifesteal(t.damage * mult);
           }
@@ -5754,7 +5789,13 @@ class GameEngine {
       });
     } else if (t.type === 'emp') {
       audio.playAbility();
-      this.getEnemiesInRange(t.x, t.y, t.range, t).forEach(enemy => {
+      const chainBonus = Math.floor(Number(modifiers.chainCountBonus) || 0);
+      const pulseTargets = this.getEnemiesInRange(t.x, t.y, t.range, t);
+      // A cascade jumps between a few close targets instead of pulsing the whole field.
+      (chainBonus > 0
+        ? pulseTargets.sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y)).slice(0, 2 + chainBonus)
+        : pulseTargets
+      ).forEach(enemy => {
         this.applyEnemyStun(enemy, 2 * (Number(modifiers.disableDurationMultiplier) || 1));
         this.damageEnemyFromDefense(t, enemy, t.damage * mult);
         applyDirectLifesteal(t.damage * mult);
@@ -5803,7 +5844,7 @@ class GameEngine {
       const weight = (priorities.length - index) * 1000;
       if (priority === enemy.type) score += weight;
       else if (priority === 'boss' && enemy.isBoss) score += weight;
-      else if (priority === 'heavy' && ['brute', 'bulwark'].includes(enemy.type)) score += weight;
+      else if (priority === 'heavy' && this.isHeavyEnemy(enemy)) score += weight;
     });
     return score;
   }
@@ -5911,8 +5952,10 @@ class GameEngine {
       this.projectiles.push({ x: muzzleX, y: muzzleY, vx: Math.cos(angle) * 450, vy: Math.sin(angle) * 450, damage: wp.damage * wp.level * damageMult, color: '#a855f7', radius: 11, type: 'plasma_mortar', aoe: wp.isEvolved ? 150 : 85 });
     } else if (wp.id === 'railgun') {
       audio.playRailgun();
-      const endX = muzzleX + Math.cos(angle) * wp.range;
-      const endY = muzzleY + Math.sin(angle) * wp.range;
+      // Odin's Lance really crosses the whole battlefield once a target is in range.
+      const reach = wp.isEvolved ? 1600 : wp.range;
+      const endX = muzzleX + Math.cos(angle) * reach;
+      const endY = muzzleY + Math.sin(angle) * reach;
       this.particles.push({ type: 'rail_beam', x1: muzzleX, y1: muzzleY, x2: endX, y2: endY, life: 0.25, color: wp.isEvolved ? '#f59e0b' : '#00f0ff' });
       [...this.enemies].forEach(e => {
         if (this.distToSegment({ x: e.x, y: e.y }, { x: muzzleX, y: muzzleY }, { x: endX, y: endY }) < e.radius + 14) {
@@ -5922,7 +5965,7 @@ class GameEngine {
     } else if (wp.id === 'flamethrower') {
       audio.playFlame();
       for (let i = 0; i < (wp.isEvolved ? 5 : 3); i++) {
-        const spread = (this.getRunRandom() - 0.5) * 0.4;
+        const spread = (this.getRunRandom() - 0.5) * (wp.isEvolved ? 0.8 : 0.4);
         this.projectiles.push({ x: muzzleX, y: muzzleY, vx: Math.cos(angle + spread) * 320, vy: Math.sin(angle + spread) * 320, damage: wp.damage * wp.level * damageMult, color: wp.isEvolved ? '#38bdf8' : '#ff2a5f', radius: 6, life: 0.5, type: 'flame' });
       }
     }
@@ -6032,7 +6075,7 @@ class GameEngine {
     let radius = Number(stats.radius) || 14;
     let damage = Number(stats.damage) || 8;
     let color = '#ff2a5f';
-    let name = definition?.name || 'Démon Swarmer';
+    let name = definition?.name || 'Démon d’essaim';
     const bossTypes = ['vespera', 'carmilla', 'leviathan', 'hellwarden'];
     const isBoss = options.isBoss === true || bossTypes.includes(type) || Boolean(bossDefinition);
     let recruitableBossId = null;
@@ -7321,8 +7364,8 @@ class GameEngine {
     }
     if (defense.type === 'acid' && enemy.traits?.includes('acid_resistant')) adjustedDamage *= 0.55;
     if (this.isEnemyFlying(enemy)) adjustedDamage *= Number(modifiers.flyingDamageMultiplier) || 1;
-    if (enemy.isBoss) adjustedDamage *= Number(modifiers.eliteDamageMultiplier) || 1;
-    if (['brute', 'bulwark'].includes(enemy.type)) {
+    if (enemy.isBoss || this.isSpecialistEnemy(enemy)) adjustedDamage *= Number(modifiers.eliteDamageMultiplier) || 1;
+    if (this.isHeavyEnemy(enemy)) {
       adjustedDamage *= Number(modifiers.heavyDamageMultiplier) || 1;
     }
     let ignoreShield = false;
@@ -7350,6 +7393,7 @@ class GameEngine {
       && ['plasma', 'orbital'].includes(defense.type)
       && (
         enemy.type === 'umbrael'
+        || enemy.traits?.includes('shadow')
         || this.getBossDefinition(enemy.type)?.traits?.includes('shadow')
         || enemy.markedTimer > 0
       )
@@ -7500,7 +7544,7 @@ class GameEngine {
     if (
       this.selectedHero?.id === 'freyja'
       && enemy.slowTimer > 0
-      && ['brute', 'bulwark'].includes(enemy.type)
+      && this.isHeavyEnemy(enemy)
     ) {
       const modifiers = this.getHeroKit('freyja')?.passive?.modifiers || {};
       const maximumStacks = Number(modifiers.maximumStacks) || 4;
@@ -7668,8 +7712,8 @@ class GameEngine {
     if (grantsPermanentProgress && this.mutantsKilled >= 1) this.unlockAchievement('first_blood');
     if (grantsPermanentProgress && enemy.isLeviathan) this.unlockAchievement('wave_15');
 
-    const isHeavy = ['brute', 'bulwark'].includes(enemy.type);
-    const isElite = enemy.isBoss || isHeavy || SPECIALIST_ENEMY_TYPES.includes(enemy.type);
+    const isHeavy = this.isHeavyEnemy(enemy);
+    const isElite = enemy.isBoss || isHeavy || this.isSpecialistEnemy(enemy);
     const vesperaPassive = this.selectedHero?.id === 'vespera'
       ? this.getHeroKit('vespera')?.passive
       : null;
@@ -7853,7 +7897,7 @@ class GameEngine {
 
   activatePowerup(p) {
     audio.playPickup();
-    this.addFloatingText(`POWER-UP · ${String(p.name || '').toUpperCase()}`, this.citadel.x, this.citadel.y - 60, p.color);
+    this.addFloatingText(`BONUS · ${String(p.name || '').toUpperCase()}`, this.citadel.x, this.citadel.y - 60, p.color);
     if (!this.prefersReducedMotion && this.particles.length < 220) {
       this.particles.push({
         type: 'gravity_ring',
@@ -8043,6 +8087,7 @@ class GameEngine {
         if (this.distToSegment(enemy, this.citadel, end) <= enemy.radius + ((Number(effect.width) || 52) / 2)) {
           this.damageEnemy(enemy, Number(effect.damage) || 310);
           enemy.slowTimer = Math.max(enemy.slowTimer || 0, (Number(effect.slowDurationMs) || 5000) / 1000);
+          enemy.slowSpeedMultiplier = Math.min(Number(enemy.slowSpeedMultiplier) || 1, Number(effect.slowMultiplier) || 0.52);
           affected++;
         }
       });
@@ -8318,6 +8363,13 @@ class GameEngine {
           }
         });
     } else if (heroId === 'rin') {
+      const maximumStacks = Number(kit?.passive?.modifiers?.maxStacks) || 5;
+      [...this.enemies]
+        .filter(enemy => !enemy.dead && enemy.armorBreakTimer > 0 && (Number(enemy.rinEmberStacks) || 0) >= maximumStacks)
+        .forEach(enemy => {
+          enemy.rinEmberStacks = 0;
+          this.createExplosion(enemy.x, enemy.y, 60, (Number(effect.routeDamagePerSecond) || 95) * 2);
+        });
       this.spawnRoutes.forEach(route => {
         const points = route.polyline || [];
         const anchor = points[Math.max(0, Math.floor((points.length - 1) / 2))] || route.spawn;
@@ -8354,7 +8406,7 @@ class GameEngine {
         .filter(enemy => (
           !enemy.dead
           && !enemy.isBoss
-          && SPECIALIST_ENEMY_TYPES.includes(enemy.type)
+          && this.isSpecialistEnemy(enemy)
           && enemy.hp / Math.max(1, enemy.maxHp) <= threshold
         ))
         .sort((left, right) => right.damage - left.damage)[0];
@@ -8441,7 +8493,7 @@ class GameEngine {
         });
       } else if (mechanic === 'mircalla_black_dollhouse') {
         this.enemies
-          .filter(enemy => SPECIALIST_ENEMY_TYPES.includes(enemy.type))
+          .filter(enemy => !enemy.isBoss && this.isSpecialistEnemy(enemy))
           .slice(0, Number(effect.targetLimit) || 8)
           .forEach(enemy => {
             enemy.stunTimer = Math.max(
@@ -9205,7 +9257,7 @@ class GameEngine {
   canWriteNarrativeProgress() {
     if (!this.narrativeStorageWriteBlocked) return true;
     this.setSettingsStatus?.(
-      'Progression narrative protégée : exportez le backup brut puis réinitialisez-la explicitement.',
+      'Progression narrative protégée : exportez la copie de secours puis réinitialisez-la explicitement.',
       true
     );
     this.announce('Progression narrative incompatible conservée sans modification.');
@@ -9491,7 +9543,7 @@ class GameEngine {
 
     browser.hidden = false;
     dialoguePanel.hidden = true;
-    document.getElementById('vn-hero-label').textContent = `${heroine.displayName} · ${heroine.age} ANS · VISUAL NOVEL`;
+    document.getElementById('vn-hero-label').textContent = `${heroine.displayName} · ${heroine.age} ANS · ROMAN VISUEL`;
     document.getElementById('vn-modal-title').textContent = heroine.displayName;
     document.getElementById('vn-chapter-subtitle').textContent = `${heroine.title} · ${heroine.voice}`;
     document.getElementById('vn-boundary-copy').textContent = heroine.boundary;
@@ -10133,10 +10185,9 @@ class GameEngine {
         : Object.values(definition.phases || {});
       phaseDefinitions.forEach((phase, index) => {
         const item = document.createElement('li');
+        const patternType = phase.pattern?.type || phase.pattern || phase.mechanic;
         const pattern = phase.pattern?.name
-          || phase.pattern?.type
-          || phase.pattern
-          || phase.mechanic
+          || BOSS_PATTERN_LABELS[patternType]
           || 'motif évolutif';
         item.textContent = `${phase.name || `Phase ${index + 1}`} · ${pattern}`;
         phases.appendChild(item);
@@ -10316,7 +10367,7 @@ class GameEngine {
         available.push({ type: 'weapon', wp, title: wp.level === 0 ? `Débloquer ${wp.name}` : `Améliorer ${wp.name} (Niveau ${wp.level + 1})`, desc: wp.desc, icon: wp.icon });
       }
     });
-    available.push({ type: 'heal', title: 'Réparation d\'Urgence', desc: 'Restaure 200 HP à la Citadelle.', icon: '🛠️' });
+    available.push({ type: 'heal', title: 'Réparation d\'Urgence', desc: 'Restaure 200 PV à la Citadelle.', icon: '🛠️' });
 
     const options = available
       .map(option => ({ option, order: this.getRunRandom() }))
@@ -10912,7 +10963,7 @@ class GameEngine {
 
     choices.querySelectorAll('button').forEach(button => button.remove());
     progress.textContent = `DÉCISIONS ${state.choicePath.length} / ${route.choicesRequired}`;
-    status.textContent = `Route sauvegardée · ${state.choicePath.length}/${route.choicesRequired} choix · aucun effet gameplay`;
+    status.textContent = `Route sauvegardée · ${state.choicePath.length}/${route.choicesRequired} choix · aucun effet en combat`;
 
     if (node.kind === 'dialogue') {
       state.lineIndex = Math.max(0, Math.min(state.lineIndex, node.lines.length - 1));
