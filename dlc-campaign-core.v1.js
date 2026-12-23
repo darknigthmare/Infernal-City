@@ -4,6 +4,12 @@
 // récompenses, isolement du contenu et des records, cartes, vagues, boss à trois phases, attaques annoncées,
 // projectiles, dessin des planches, portraits et icônes découpés, indications sous le curseur.
 //
+// CHAMPS LUS AILLEURS, à ne jamais renommer (habillage dlc-hud-skins.v1.css, ambiance-runtime.v1.js, radio) :
+//   engine.dlcRun.pack.id            identifiant du pack dans dlc-packs.v1.js ;
+//   engine.dlcRun.pack.campaign.id   identifiant de sa campagne ;
+//   engine.activeCampaignId          le même pendant la partie. engine.dlcRun vaut null hors campagne DLC.
+//   Un pack n’a donc ni habillage ni station à déclarer.
+//
 // ÉCRIRE UN PACK
 //   Un fichier `dlc-<nom>-runtime.v1.js`, chargé après celui-ci, et rien d’autre à modifier :
 //     (function installDlcX(root) {
@@ -40,6 +46,7 @@
 //                 `base` prête son échelle de vague et de difficulté. Rôles tout faits :
 //                   regen    shieldRatio, regenAfter            armored  shieldRatio, armor, breakStun, rush
 //                   healer   cast { radius, heal }              siege    cast { range, radius, damage, disable }
+//                   aegis    cast { radius, shield } : couvre ses voisins d’une égide
 //                   stealth  sight (distance à laquelle une tour la voit) ; kit.reveal la démasque.
 //                 Tout autre rôle se décrit : update(engine, run, enemy, dt, data) → facteur de vitesse,
 //                 onHit(engine, run, enemy, amount, data) → dégâts retenus, onDeath(engine, run, enemy).
@@ -60,6 +67,7 @@
 //     state() / waveState()      champs ajoutés à run au départ / remis à neuf après chaque vague.
 //     tick(engine, run, dt)      à chaque pas ; step(engine, run, map, dt) pendant une vague, avant les frappes ;
 //     effects(engine, run, map, dt) après elles.
+//     enemyPace(engine, run, map, enemy) → facteur de vitesse de toute unité, base comprise (0 : retenue).
 //     canTarget(engine, run, map, tower, enemy) → false interdit ; damageFactor(…mêmes…) et
 //     rangeFactor(engine, run, map, tower) → facteur.
 //     useAt(engine, run, map, point) → vrai si le geste (pointeur, clavier, manette) a actionné un élément de carte.
@@ -193,8 +201,8 @@
       const borrowed = from && ENEMY_SPRITE_DATA[from];
       const drawn = borrowed ? { src: borrowed.src, columns: 4, rows: 4 } : catalogue[like || `enemies/${id}`];
       define(ENEMY_SPRITE_DATA, id, sprite(drawn, enemy.spriteSize, enemy.spriteScale, id, {
-        // Planche de base : une rangée par unité, quatre images de marche.
-        ...(borrowed ? { dlcRow: borrowed.row, rotate: borrowed.rotate, rotationOffset: borrowed.rotationOffset } : {}),
+        // Planche de base : une rangée par unité ; marche, marche, attaque, chute.
+        ...(borrowed ? { dlcRow: borrowed.row } : {}),
         ...(tint ? { dlcTint: tint, dlcTintStrength: strength ?? 0.45 } : {})
       }));
     });
@@ -850,6 +858,19 @@
         });
       }
     },
+    // Couvre ses voisins d’une égide valant `cast.shield` de leurs PV.
+    aegis: {
+      ready: (engine, run, enemy, cast) => engine.enemies.some(ally => ally !== enemy && !ally.dead && !ally.isBoss && !(ally.shield > 0) && distance(ally, enemy) <= cast.radius),
+      done(engine, run, enemy, cast) {
+        engine.enemies.forEach(ally => {
+          if (ally === enemy || ally.dead || ally.isBoss || distance(ally, enemy) > cast.radius) return;
+          const shield = ally.maxHp * cast.shield;
+          if ((Number(ally.shield) || 0) >= shield) return;
+          ally.maxShield = Math.max(Number(ally.maxShield) || 0, shield);
+          ally.shield = shield;
+        });
+      }
+    },
     // Vise à `cast.range` la tour la plus chère : zone annoncée, dégâts et neutralisation.
     siege: {
       ready(engine, run, enemy, cast, data) {
@@ -1032,7 +1053,6 @@
   function updateRole(engine, run, enemy, dt) {
     const data = byEnemy[enemy.type];
     enemy.dlcBreak = Math.max(0, (Number(enemy.dlcBreak) || 0) - dt);
-    enemy.dlcRevealed = Math.max(0, (Number(enemy.dlcRevealed) || 0) - dt);
     enemy.dlcSinceHit += dt;
     const pace = data.update?.(engine, run, enemy, dt, data) ?? 1;
     const { cast } = data;
@@ -1124,10 +1144,13 @@
     const run = active(this);
     if (!run || this.freezeTimer > 0) return baseEnemies.call(this, dt);
     // Vitesse modifiée pour ce pas seulement : les autres modules restent maîtres d’enemy.speed.
+    const map = mapOf(this);
     const changed = [];
     [...this.enemies].forEach(enemy => {
       if (enemy.dead) return;
-      const factor = enemy.dlcRole ? updateRole(this, run, enemy, dt) : (enemy.dlcSignature ? updateBoss(this, run, enemy, dt) : 1);
+      if (enemy.dlcRevealed > 0) enemy.dlcRevealed = Math.max(0, enemy.dlcRevealed - dt);
+      const pace = enemy.dlcRole ? updateRole(this, run, enemy, dt) : (enemy.dlcSignature ? updateBoss(this, run, enemy, dt) : 1);
+      const factor = map ? pace * (hook(run, 'enemyPace', this, run, map, enemy) ?? 1) : pace;
       if (factor === 1) return;
       changed.push({ enemy, speed: enemy.speed });
       enemy.speed *= factor;
@@ -1218,7 +1241,12 @@
         if (!active(engine)) return;
         if (byTower[id]) engine.renderBuildBar();
         else if (byWeapon[id]) engine.updateWeaponsHUD();
-        else engine.updateHeroPresentation();
+        else {
+          engine.updateHeroPresentation();
+          // Le premier message radio part souvent avant la planche : son portrait vide est remplacé sur place.
+          const radio = document.getElementById('comms-avatar-img');
+          if (radio?.src === EMPTY_ICON) radio.src = icons.get(id);
+        }
       };
       if (image.complete && image.naturalWidth) crop();
       else image.addEventListener('load', crop, { once: true });
@@ -1280,8 +1308,10 @@
     const drawn = data.dlcTint ? { ...options, allowSmooth: false } : options;
     if (!pose) return baseAtlas.call(this, plate, data, frame, x, y, size * data.dlcScale, drawn);
     const cell = data.dlcRow === undefined ? { row: pose.row, smoothFrame: pose.frame }
-      // Une planche de base n’a que la marche : la chute s’y fait en fondu.
-      : { row: data.dlcRow, smoothFrame: pose.frame / 2, ...(pose.fade === undefined ? {} : { alpha: pose.fade }) };
+      : {
+        row: data.dlcRow, smoothFrame: pose.row === 0 ? Math.floor(pose.frame / 2) % 2 : Math.min(3, pose.row + 1),
+        ...(pose.fade === undefined ? {} : { alpha: pose.fade })
+      };
     return baseAtlas.call(this, plate, data, pose.frame, x, y, size * data.dlcScale, { ...drawn, ...cell });
   };
 
@@ -1586,7 +1616,7 @@
       const text = el('span');
       text.append(
         el('strong', '', `${hero.name}, ${hero.age} ans`),
-        el('small', '', `[Q] ${hero.ability} : ${pack.heroes[hero.id].abilityDesc}`),
+        el('small', '', `[E] ${hero.ability} : ${pack.heroes[hero.id].abilityDesc}`),
         el('small', '', `${hero.ultimate} : ${pack.heroes[hero.id].ultimateDesc}`)
       );
       option.append(input, text);

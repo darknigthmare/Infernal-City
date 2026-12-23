@@ -19,6 +19,10 @@
   const CENSER = 'astral_censer_bearer';
   const GOLEM = 'astral_alabaster_golem';
   const PENDULUM = 'astral_siege_pendulum';
+  const PENITENT = 'astral_glass_penitent';
+  const COURIER = 'astral_hour_courier';
+  const CANDLE = 'astral_candle_bearer';
+  const GARGOYLE = 'astral_gilded_gargoyle';
 
   const ASTRAL = {
     id: 'dlc_astral_cathedral',
@@ -174,6 +178,49 @@
         cast: { first: 1.5, cooldown: 6, windup: 1.8, range: 330, radius: 74, damage: 46, disable: 2.4, label: 'BALANCIER' },
         traits: ['ground', 'ranged', 'targets_defenses'],
         hint: 'S’arrête pour frapper une tour à distance ; tuez-le ou étourdissez-le pendant l’élan.'
+      },
+      [PENITENT]: {
+        name: 'Pénitent de Vitrail', base: 'brute', role: 'shatter', color: '#fda4af', spriteSize: 52, spriteScale: 1.5,
+        stats: { hp: 470, speed: 44, damage: 22, reward: 15, radius: 23 }, traits: ['ground', 'heavy'],
+        onDeath(engine, run, enemy) {
+          [-1, 1].forEach(side => engine.spawnEnemy('swarmer', enemy.routeIndex, {
+            x: enemy.x + (side * 16), y: enemy.y + (side * 10), waypointIndex: enemy.waypointIndex, countForWave: false
+          }));
+        },
+        art: { from: 'bulwark', tint: '#fef3c7', strength: 0.36, accessory: drawGlassHalo },
+        hint: 'Abattu, il se brise en deux éclats qui courent encore.'
+      },
+      [COURIER]: {
+        name: 'Coureur des Heures', base: 'runner', role: 'dash', color: '#fde047', spriteSize: 40, spriteScale: 1.5,
+        stats: { hp: 95, speed: 100, damage: 8, reward: 5, radius: 14 }, traits: ['ground', 'fast'],
+        // Une seconde sur quatre, il court une heure d’avance.
+        update: (engine, run, enemy) => (dashing(run, enemy) ? 2.2 : 0.9),
+        art: { from: 'runner', tint: '#f59e0b', strength: 0.42, accessory: drawClockwork },
+        hint: 'Bondit une seconde sur quatre. Visez entre deux bonds.'
+      },
+      [CANDLE]: {
+        name: 'Porte-Cierge', base: 'brute', role: 'aegis', color: '#bae6fd', spriteSize: 46, spriteScale: 2.3,
+        stats: { hp: 300, speed: 50, damage: 14, reward: 15, radius: 18 },
+        cast: { first: 2.5, cooldown: 7.5, windup: 1.6, radius: 130, shield: 0.18, label: 'CIERGE', ring: '#0284c7' },
+        traits: ['ground', 'support'],
+        art: { like: 'enemies/astral_censer_bearer', tint: '#1d4ed8', strength: 0.4, accessory: drawCandle },
+        hint: 'Sa flamme couvre ses voisins d’une égide ; un étourdissement la souffle.'
+      },
+      [GARGOYLE]: {
+        name: 'Gargouille Dorée', base: 'flying', role: 'stone', color: '#fbbf24', spriteSize: 50, spriteScale: 1.6,
+        stats: { hp: 185, speed: 84, damage: 14, reward: 11, radius: 18 }, traits: ['flying'], stone: { seconds: 2, armor: 0.6 },
+        update(engine, run, enemy, dt) {
+          enemy.dlcStone = Math.max(0, (Number(enemy.dlcStone) || 0) - dt);
+          return enemy.dlcStone > 0 ? 0 : 1;
+        },
+        onHit(engine, run, enemy, amount, data) {
+          if (enemy.dlcStone === undefined || enemy.dlcStoned) return enemy.dlcStone > 0 ? amount * (1 - data.stone.armor) : amount;
+          if (enemy.hp - amount > enemy.maxHp / 2) return amount;
+          Object.assign(enemy, { dlcStoned: true, dlcStone: data.stone.seconds });
+          return amount;
+        },
+        art: { from: 'flying', tint: '#d97706', strength: 0.42, accessory: drawStone },
+        hint: 'Blessée, elle se change en statue deux secondes. Tirez ailleurs en attendant.'
       }
     },
     bosses: {
@@ -215,28 +262,28 @@
         ['swarmer', 18, 410, 0, [0, 2]], [CHERUB, 6, 1000, 3500, [1, 3]]
       ]),
       wave(2, 'Ailes de Laiton', 'Les chérubins tournent en essaim. Leur égide se referme si vous changez de cible.', 100, 2.3, [
-        ['runner', 15, 460, 0, [1, 3]], [CHERUB, 14, 590, 2500, [0, 2]]
+        ['runner', 9, 760, 0, [1, 3]], [COURIER, 7, 900, 400, [3, 1]], [CHERUB, 14, 590, 2500, [0, 2]]
       ]),
       wave(3, 'Vapeurs d’Encens', 'Les porte-encensoirs prient en marchant. Faites taire la prière avant l’escorte.', 110, 2.6, [
-        ['swarmer', 25, 310, 0, [2, 0]], [CENSER, 5, 2040, 2500, [2, 0]], ['runner', 13, 510, 5000, [3, 1]]
+        ['swarmer', 25, 310, 0, [2, 0]], [CENSER, 5, 2040, 2500, [2, 0]], [COURIER, 13, 510, 5000, [3, 1]]
       ]),
       wave(4, 'Statues en Marche', 'L’albâtre s’est levé. Brisez la carapace, puis gardez du feu pour la charge.', 125, 3, [
-        [GOLEM, 5, 2620, 0, [1, 3]], [CHERUB, 16, 500, 2500, [0, 2]], ['swarmer', 22, 320, 5000, [1, 3]]
+        [GOLEM, 5, 2620, 0, [1, 3]], [CHERUB, 9, 890, 2500, [0, 2]], [GARGOYLE, 5, 1500, 3000, [2, 0]], ['swarmer', 22, 320, 5000, [1, 3]]
       ]),
       wave(5, 'La Carillonneuse', 'Célestia joue pour elle seule. Quand elle fissure un miroir, vos rais s’éteignent.', 170, 3.2, [
         [CHERUB, 13, 550, 0, [1, 3]], [CENSER, 3, 2140, 2000, [0, 2]], ['runner', 16, 430, 4000, [2, 0]]
       ], 'celestia_bell'),
       wave(6, 'Sous les Rouages', 'La nef est ouverte. Le grand engrenage tourne : attendez la lentille, craignez le volet.', 135, 4.1, [
-        [CHERUB, 20, 430, 0, [0, 1, 2, 3]], [PENDULUM, 3, 2700, 2500, [1, 3]], ['swarmer', 27, 260, 4000, [0, 2]]
+        [CHERUB, 20, 430, 0, [0, 1, 2, 3]], [PENDULUM, 3, 2700, 2500, [1, 3]], [CANDLE, 3, 2300, 4500, [0, 2]], ['swarmer', 18, 390, 4000, [0, 2]]
       ]),
       wave(7, 'Procession Blanche', 'Les golems ouvrent la marche, l’encens les relève. Séparez-les ou ils ne tomberont pas.', 145, 4.6, [
-        [GOLEM, 7, 1760, 0, [0, 2]], [CENSER, 7, 1650, 1500, [0, 2]], ['runner', 24, 330, 5000, [1, 3]]
+        [GOLEM, 7, 1760, 0, [0, 2]], [CENSER, 4, 2700, 1500, [0, 2]], [CANDLE, 3, 3200, 2500, [2, 0]], [COURIER, 24, 330, 5000, [1, 3]]
       ]),
       wave(8, 'Le Balancier', 'Les penduliers s’arrêtent pour frapper. C’est à cet instant qu’ils sont vulnérables.', 155, 5, [
-        [PENDULUM, 9, 1380, 0, [1, 3, 0]], [CHERUB, 28, 320, 2000, [0, 2]], ['brute', 7, 1500, 4500, [2, 0]]
+        [PENDULUM, 9, 1380, 0, [1, 3, 0]], [CHERUB, 16, 560, 2000, [0, 2]], [GARGOYLE, 8, 1100, 2500, [2, 0]], [PENITENT, 7, 1500, 4500, [2, 0]]
       ]),
       wave(9, 'Office des Ténèbres', 'Toute la nécropole répond à l’appel. L’Archonte compte nos tours avant d’entrer.', 170, 4.7, [
-        [GOLEM, 9, 1470, 0, [0, 2, 1]], [CENSER, 7, 1470, 1500, [2, 0]], [PENDULUM, 7, 1580, 3500, [3, 1]],
+        [GOLEM, 7, 1890, 0, [0, 2, 1]], [PENITENT, 3, 3600, 1200, [1, 0]], [CENSER, 7, 1470, 1500, [2, 0]], [PENDULUM, 7, 1580, 3500, [3, 1]],
         [CHERUB, 28, 290, 6000, [1, 3]]
       ]),
       wave(10, 'Jugement de Midi', 'Aurélia-X rend la sentence elle-même. Elle a trois visages : tenez jusqu’au dernier.', 240, 3.8, [
@@ -478,6 +525,66 @@
       }
     }
   }
+  // --- Accessoires des unités sans dessin (repère du socle : 10 unités = le rayon) ---
+
+  const dashing = (run, enemy) => (run.clock + ((Number(enemy.animationPhase) || 0) * 0.5)) % 4 < 1;
+
+  function drawGlassHalo(ctx) {
+    ['#f43f5e', '#fbbf24', '#38bdf8', '#a78bfa', '#34d399'].forEach((color, index) => {
+      // Auréole de vitrail : un arc de verre cerné de plomb.
+      const from = Math.PI + (index * Math.PI / 5);
+      [['#422006', 4.4], [color, 2.6]].forEach(([stroke, width]) => {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        circle(ctx, 0, -5, 9, from + 0.05, from + (Math.PI / 5) - 0.05);
+        ctx.stroke();
+      });
+    });
+  }
+
+  function drawClockwork(ctx, enemy, engine) {
+    const turn = engine.prefersReducedMotion ? 0 : engine.animationClock * 4;
+    const fast = engine.dlcRun && dashing(engine.dlcRun, enemy);
+    ctx.fillStyle = fast ? '#fef9c3' : '#fbbf24';
+    ctx.strokeStyle = '#422006';
+    ctx.lineWidth = 1.1;
+    circle(ctx, -4, -7, 4.6);
+    ctx.fill();
+    ctx.stroke();
+    line(ctx, { x: -4, y: -7 }, { x: -4 + (Math.cos(turn) * 3.4), y: -7 + (Math.sin(turn) * 3.4) });
+    line(ctx, { x: -4, y: -7 }, { x: -4, y: -9.6 });
+    if (!fast) return;
+    ctx.strokeStyle = '#fde047';
+    [-3, 2, 7].forEach(y => line(ctx, { x: -14, y }, { x: -26, y }));
+  }
+
+  function drawCandle(ctx, enemy, engine) {
+    const flicker = engine.prefersReducedMotion ? 0 : Math.sin(engine.animationClock * 9) * 0.8;
+    ctx.fillStyle = '#fefce8';
+    ctx.strokeStyle = '#1e3a8a';
+    ctx.lineWidth = 1;
+    ctx.fillRect(5.6, -7, 2.8, 9);
+    ctx.strokeRect(5.6, -7, 2.8, 9);
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.35)';
+    circle(ctx, 7, -10, enemy.dlcCast.windup > 0 ? 8 : 5);
+    ctx.fill();
+    ctx.fillStyle = '#e0f2fe';
+    ctx.beginPath();
+    ctx.ellipse(7, -10, 1.4, 2.9 + (flicker * 0.7), 0, 0, TAU);
+    ctx.fill();
+  }
+
+  // Statue : un cerne de pierre tant qu’elle encaisse.
+  function drawStone(ctx, enemy) {
+    if (!(enemy.dlcStone > 0)) return;
+    ctx.fillStyle = 'rgba(214, 211, 209, 0.45)';
+    ctx.strokeStyle = '#fafaf9';
+    ctx.lineWidth = 1.6;
+    circle(ctx, 0, 0, 14);
+    ctx.fill();
+    ctx.stroke();
+  }
+
   // --- Boss ---------------------------------------------------------------
 
   // Célestia fissure le miroir intact le plus proche d’elle.

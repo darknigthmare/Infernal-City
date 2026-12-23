@@ -89,6 +89,8 @@ for (const pack of core.packs) {
       engine.citadel.maxHp = engine.citadel.hp = 1e7;
       for (let wave = 1; wave <= 10; wave++) {
         assert.equal(engine.wave, wave);
+        // Contrat lu par l’habillage d’interface et la radio.
+        assert.deepEqual([engine.dlcRun.pack.id, engine.dlcRun.pack.campaign.id, engine.activeCampaignId], [source.id, campaign.id, campaign.id]);
         assert.equal(engine.worldLayout.id, core.mapForWave(pack, wave).id);
         const definition = pack.waves[wave - 1];
         [...new Set(definition.groups.map(group => group.type)), ...(definition.boss ? [definition.boss] : [])].forEach(type => spawn(engine, type, 700, 380));
