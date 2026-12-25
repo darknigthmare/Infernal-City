@@ -286,6 +286,8 @@
 
 .tutorial-coach .btn-text {
   flex: 0 0 auto;
+  width: auto;
+  max-width: 45%;
   min-height: 40px;
 }
 
@@ -356,8 +358,9 @@
 
   .tutorial-coach {
     left: 5px;
-    bottom: calc(172px + env(safe-area-inset-bottom));
-    width: calc(100% - 10px);
+    /* Above the phase controls: the first step asks to tap a card below them. */
+    bottom: calc(296px + env(safe-area-inset-bottom));
+    width: min(420px, calc(100% - 70px));
     padding: 7px 9px;
   }
 
@@ -391,8 +394,25 @@
 @media (max-height: 500px) and (orientation: landscape) {
   .tactical-controls {
     /* The compact shell uses a 52px build bar above a 52px hero deck. */
-    bottom: calc(124px + env(safe-area-inset-bottom));
-    width: 280px;
+    top: auto;
+    bottom: calc(118px + env(safe-area-inset-bottom));
+    transform: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: 168px;
+    padding: 4px;
+  }
+
+  .tactical-controls :is(.tactical-phase, .launch-wave-btn) {
+    grid-column: 1 / -1;
+  }
+
+  .tactical-phase {
+    padding: 0 4px;
+  }
+
+  .tactical-control-btn {
+    min-height: 44px;
   }
 
   .tutorial-coach {
@@ -482,7 +502,7 @@
   position: absolute;
   top: 86px;
   left: 50%;
-  z-index: 16;
+  z-index: 26;
   display: grid;
   justify-items: center;
   gap: 3px;
@@ -668,9 +688,86 @@
   color: #e2e8f0;
 }
 
+/* Sous-titre des voix : au-dessus des consoles en combat, en haut de l’écran quand un dialogue est ouvert. */
+.voice-subtitle {
+  position: fixed;
+  left: 50%;
+  bottom: calc(238px + env(safe-area-inset-bottom));
+  z-index: 150;
+  width: max-content;
+  max-width: min(560px, calc(100% - 24px));
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(2, 6, 15, 0.92);
+  color: #f8fafc;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity 0.18s ease;
+}
+
+.voice-subtitle.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+body:has(.modal-overlay.active) .voice-subtitle {
+  top: calc(10px + env(safe-area-inset-top));
+  bottom: auto;
+}
+
+@media (max-width: 600px) {
+  .voice-subtitle {
+    bottom: calc(296px + env(safe-area-inset-bottom));
+  }
+
+  /* Le titre et la fermeture du dialogue touchent le haut de l’écran. */
+  body:has(.modal-overlay.active) .voice-subtitle {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+.voice-subtitle strong {
+  display: block;
+  color: #fcd34d;
+  font-size: 0.76rem;
+}
+
+.voice-setting-note {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.voice-setting-note button {
+  font-size: 0.78rem;
+}
+
+.voice-setting-note p {
+  flex: 1 1 240px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
 @media (max-height: 500px) and (orientation: landscape) {
   .comms-transmission {
     display: none;
+  }
+
+  .voice-subtitle {
+    bottom: calc(112px + env(safe-area-inset-bottom));
+    font-size: 0.86rem;
   }
 
   .tactical-banner {
@@ -716,7 +813,8 @@
   top: 74px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 11;
+  /* Au-dessus du panneau de mission, sous la bannière d’alerte. */
+  z-index: 25;
   width: min(460px, calc(100% - 36px));
   padding: 7px 14px 9px;
   pointer-events: none;
@@ -1838,6 +1936,56 @@ button.adult-scene-card:focus-visible {
   line-height: 1.4;
 }
 
+.research-tree {
+  display: grid;
+  gap: 8px;
+}
+
+.dlc-card:has(.research-tree) {
+  grid-column: 1 / -1;
+}
+
+.research-tree section {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.research-tree h4 {
+  margin: 0;
+  color: #67e8f9;
+  font-size: 0.85rem;
+}
+
+.research-tree button {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  text-align: left;
+  text-transform: none;
+}
+
+.research-tree small {
+  color: #fbbf24;
+  font-size: 0.74rem;
+}
+
+.research-tree .btn-primary:disabled {
+  opacity: 1;
+}
+
+.research-tree .btn-primary small {
+  color: inherit;
+}
+
+@media (min-width: 760px) {
+  .research-tree {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .dlc-badge {
   display: inline-block;
   font-size: 0.68rem;
@@ -1850,10 +1998,33 @@ button.adult-scene-card:focus-visible {
   width: fit-content;
 }
 
+@media (prefers-reduced-motion: reduce) {
   .citadel-danger-vignette,
   .comms-signal i,
   #btn-overdrive:not(:disabled),
   #btn-hero-skill:not(:disabled) {
     animation: none;
   }
+}
+
+/* Barre du haut sur ordinateur : la radio et le bouton du QG cèdent la place
+   aux compteurs, qui restent sur une ligne et entiers. */
+@media (min-width: 1100px) {
+  #hud-header .hud-stat { flex-shrink: 0; white-space: nowrap; }
+  #radio-station-select { width: 132px; min-width: 0; flex: 0 1 132px; }
+  #hud-header .btn-primary-hq { white-space: nowrap; padding-inline: 12px; font-size: 0.72rem; }
+}
+
+/* Écran étroit : l’affinité et le score, sans usage en plein combat, cèdent
+   leur place aux boutons, qui sortaient du cadre. */
+@media (min-width: 1100px) and (max-width: 1399px) {
+  #affinity-hud-stat { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  #hud-score-stat { display: none; }
+}
+
+/* Sur téléphone, un message radio passe au-dessus des commandes de combat. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .comms-transmission { bottom: calc(296px + env(safe-area-inset-bottom)); }
 }

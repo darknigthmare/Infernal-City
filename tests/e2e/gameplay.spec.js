@@ -337,3 +337,271 @@ test('un terrain Haven, une unité aérienne et les effets tactiques utilisent l
   expect(geometry.selected).toBe('haven_abyssal_reactor');
   await testInfo.attach('haven-aerien-effets-tactiques', { body: await page.screenshot(), contentType: 'image/png' });
 });
+
+test('le moteur atmosphérique compile ses shaders et survit à une perte de contexte', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('infernal_city_graphics_v1', 'balanced'));
+  await openBriefing(page);
+  const supported = await page.evaluate(() => Boolean(
+    document.createElement('canvas').getContext('webgl2')?.getExtension('EXT_color_buffer_float')
+  ));
+  test.skip(!supported, 'WebGL2 flottant absent de ce navigateur');
+  const result = await page.evaluate(async () => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    const api = window.INFERNAL_CITY_ATMOSPHERE_GL;
+    const renderer = api.createRenderer({ allowSoftware: true });
+    const extension = renderer.canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+    const frame = {
+      quality: window.INFERNAL_CITY_GRAPHICS.tiers.balanced, view: [0, 0, 1200, 800], width: 300, height: 200,
+      bodies: new Float32Array([600, 400, 60, 0, 1, 0, 0]), bodyCount: 1, arena: [0, 0, 1200, 800],
+      camera: [600, 400], cameraHeight: 1300, terrain: null,
+      sky: {
+        sun: [0.6, 0, 0.8], sunColor: [0.2, 0.2, 0.2], ambient: [0.2, 0.2, 0.2], fogColor: [1, 1, 1],
+        rainColor: [1, 1, 1], wind: [0, 0], slant: [0, 0], time: 1, cover: 0, fog: 0, rain: 0, wetness: 0, strike: [0, 0, 0]
+      }
+    };
+    const pixels = () => {
+      renderer.render(frame);
+      const copy = document.createElement('canvas');
+      copy.width = renderer.canvas.width;
+      copy.height = renderer.canvas.height / 3;
+      const ctx = copy.getContext('2d');
+      ctx.drawImage(renderer.canvas, 0, 0);
+      const at = (x, y) => [...ctx.getImageData(Math.floor(copy.width * x), Math.floor(copy.height * y), 1, 1).data];
+      return { near: at(0.5, 0.4), far: at(0.03, 0.05) };
+    };
+    const first = pixels();
+    const wait = name => new Promise(resolve => renderer.canvas.addEventListener(name, resolve, { once: true }));
+    let event = wait('webglcontextlost');
+    extension.loseContext();
+    await event;
+    const whileLost = renderer.render(frame);
+    // The browser accepts a restore only once the loss event has finished.
+    await new Promise(resolve => setTimeout(resolve, 50));
+    event = wait('webglcontextrestored');
+    extension.restoreContext();
+    await event;
+    return { first, whileLost, second: pixels(), live: game.renderAtmosphereGround(game.getBattlefieldView()) };
+  });
+  expect(result.first.near[1], 'la source verte éclaire son voisinage').toBeGreaterThan(result.first.far[1] + 20);
+  expect(result.first.near[1]).toBeGreaterThan(result.first.near[0] + 20);
+  expect(result.whileLost).toBe(false);
+  expect(result.second).toEqual(result.first);
+  expect(result.live, 'le jeu utilise bien le moteur').toBe(true);
+});
+
+test('Assaut Inversé : lancer un siège depuis le hub, déployer une escouade puis revenir au QG', async ({ page }) => {
+  await beginCampaign(page);
+  const campaignState = () => page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.coins, game.wave, game.citadel.hp, game.citadel.maxHp, game.selectedLayoutId, game.runMode, game.gameplayPhase];
+  });
+  const before = await campaignState();
+  await page.locator('#btn-open-hq').click();
+  await page.locator('#btn-dlc-hub-toggle').click();
+  await page.locator('#ra-boss-select').selectOption('vexara');
+  await page.locator('.ra-siege-list [data-siege="1"]').click();
+
+  await expect(page.locator('#ra-bar')).toBeVisible();
+  await expect(page.locator('#ra-citadel')).toHaveAttribute('role', 'progressbar');
+  await expect(page.locator('.build-tower-card').first()).toBeHidden();
+  await page.locator('.ra-gate[data-side="west"]').click();
+  await expect(page.locator('.ra-gate[data-side="west"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.ra-squad[data-card="sq_vanguard"]').click();
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
+
+  await page.keyboard.press('Escape');
+  const menu = page.locator('#reverse-assault-modal');
+  await expect(menu).toHaveClass(/active/);
+  await menu.getByRole('button', { name: 'RETOUR AU QG' }).click();
+  await expect(page.locator('#dlc-hub-modal')).toHaveClass(/active/);
+  await expect(page.locator('#ra-bar')).toHaveCount(0);
+  await page.locator('#dlc-hub-modal .btn-close').click();
+  await page.locator('#hq-menu-modal .btn-close').first().click();
+  await expect(page.locator('.tactical-controls')).toContainText('PAUSE');
+  expect(await campaignState()).toEqual(before);
+});
+
+test('Acte III : verrouillé par défaut, puis lancé à la vague 21 après les Dix Trônes', async ({ page }) => {
+  await openBriefing(page);
+  const option = page.locator('#campaign-select option[value="abyss_fall"]');
+  await expect(option).toHaveJSProperty('disabled', true);
+  await expect(option).toContainText('Terminez d’abord Les Dix Trônes');
+
+  await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    game.completedCampaignIds.add('four_gates').add('ten_thrones');
+    game.saveProgress();
+  });
+  await openBriefing(page);
+  await expect(option).toHaveJSProperty('disabled', false);
+  await page.locator('#guided-tutorial-toggle').uncheck();
+  await page.locator('#campaign-select').selectOption('abyss_fall');
+  await expect(page.locator('#campaign-objective')).toContainText('Vague 30');
+  await page.locator('#btn-start-campaign').click();
+
+  await expect(page.locator('#cinematic-title')).toHaveText('Chute de l’Abîme');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#cinematic-modal')).not.toHaveClass(/active/);
+  await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 21');
+  await placeDefenses(page, 1);
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('COMBAT · VAGUE 21');
+  await expect(page.locator('#comms-line-txt')).toContainText('les Trônes ont signé un pacte');
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
+});
+
+test('Épilogue : verrouillé, puis les dix Trônes ralliés ouvrent la vague 31, ses souveraines et ses renforts', async ({ page }) => {
+  await openBriefing(page);
+  const option = page.locator('#campaign-select option[value="zenith_judgement"]');
+  await expect(option).toHaveJSProperty('disabled', true);
+  await expect(option).toContainText('Terminez l’Acte III');
+
+  await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    game.completedCampaignIds.add('four_gates').add('ten_thrones').add('abyss_fall');
+    ['ossuary', 'nhalzara', 'astarra', 'umbrael', 'pestifera', 'vexara', 'kalix', 'malika', 'noctis'].forEach(id => game.rallyThrone(id));
+    game.saveProgress();
+  });
+  await openBriefing(page);
+  await expect(option).toContainText('9/10');
+  await page.locator('#btn-briefing-eclipse').click();
+  await page.locator('[data-throne="xyra"]').click();
+  await page.locator('#btn-recruit-yes').click();
+  const table = page.locator('#eclipse-table-modal');
+  await expect(table).toHaveClass(/active/);
+  await expect(table.locator('.eclipse-throne[aria-pressed="true"]')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(table).not.toHaveClass(/active/);
+  await expect(option).toHaveJSProperty('disabled', false);
+
+  await page.locator('#guided-tutorial-toggle').uncheck();
+  await page.locator('#campaign-select').selectOption('zenith_judgement');
+  await expect(page.locator('#campaign-objective')).toContainText('Vague 45');
+  await page.locator('#btn-start-campaign').click();
+  await expect(page.locator('#cinematic-title')).toHaveText('Le Jugement du Zénith');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 31');
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('COMBAT · VAGUE 31');
+  const call = page.locator('#btn-eclipse-call');
+  await expect(call).toHaveAttribute('aria-disabled', 'false', { timeout: 20000 });
+  const box = await call.boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await call.click();
+  expect(await page.evaluate(() => {
+    const { eclipseRun } = window.__INFERNAL_CITY_GAME__;
+    return [eclipseRun.sovereigns.length, eclipseRun.squads.length > 0, eclipseRun.cooldown > 30];
+  })).toEqual([2, true, true]);
+});
+
+test('DLC Cathédrale Astrale : lancer la campagne depuis le hub, poser ses tours et combattre', async ({ page }) => {
+  await beginCampaign(page);
+  await page.locator('#btn-open-hq').click();
+  await page.locator('#btn-dlc-hub-toggle').click();
+  const panel = page.locator('[data-dlc-campaign="astral_cathedral"]');
+  await expect(panel).toContainText('Réservés à cette campagne');
+  await panel.getByRole('radio', { name: /Béatrice/u }).check();
+  await panel.getByRole('button', { name: 'LANCER LA CAMPAGNE' }).click();
+
+  await expect(page.locator('#cinematic-title')).toHaveText('La Cathédrale qui sonne midi');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#cinematic-modal')).not.toHaveClass(/active/);
+  await expect(page.locator('#tactical-phase-txt')).toContainText('DÉPLOIEMENT · VAGUE 1');
+  await expect(page.locator('.build-tower-card')).toHaveCount(22);
+  await expect(page.locator('#hero-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
+  // Le premier message radio garde son portrait, même s’il part avant la planche.
+  await expect(page.locator('#comms-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
+  await page.locator('.build-tower-card[data-tower-id="solar_organ"]').click();
+  await placeDefenses(page, 1);
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#tactical-phase-txt')).toContainText('COMBAT · VAGUE 1');
+  await expect(page.locator('#comms-line-txt')).toContainText('Les cloches sonnent');
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.enemies.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.selectedHero.id, game.worldLayout.id, game.placedTowers[0].id];
+  })).toEqual(['beatrice', 'astral_parvis_solaire', 'solar_organ']);
+
+  // Quitter le pack rend la campagne principale telle qu’elle était.
+  await page.evaluate(() => window.__INFERNAL_CITY_GAME__.openMissionBriefing());
+  expect(await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.activeCampaignId, game.selectedHero.id, game.dlcRun];
+  })).toEqual(['four_gates', 'aria', null]);
+});
+
+test('DLC Abysses : lancer la campagne, poser la Tour Sonar, puis fermer un sas du doigt', async ({ page }) => {
+  await beginCampaign(page);
+  await page.locator('#btn-open-hq').click();
+  await page.locator('#btn-dlc-hub-toggle').click();
+  const panel = page.locator('[data-dlc-campaign="bioluminescent_abyss"]');
+  await panel.getByRole('radio', { name: /Thalassa/u }).check();
+  await panel.getByRole('button', { name: 'LANCER LA CAMPAGNE' }).click();
+  await expect(page.locator('#cinematic-title')).toHaveText('Le chant sous la coque');
+  await page.locator('#btn-cinematic-continue').click();
+  await expect(page.locator('#comms-avatar-img')).toHaveAttribute('src', /^data:image\/png/u);
+  await page.locator('.build-tower-card[data-tower-id="sonar_tower"]').click();
+  await placeDefenses(page, 1);
+  await page.locator('#btn-launch-wave').click();
+  await expect(page.locator('#comms-line-txt')).toContainText('La coque grince');
+  expect(await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    return [game.selectedHero.id, game.worldLayout.id, game.placedTowers[0].id];
+  })).toEqual(['thalassa', 'abyss_fosse_de_corail', 'sonar_tower']);
+
+  const lock = await page.evaluate(() => {
+    const game = window.__INFERNAL_CITY_GAME__;
+    game.restoreRunCheckpoint({ ...game.createRunCheckpoint(), nextWave: 6, completedWave: 5 });
+    game.isPaused = false;
+    game.launchPreparedWave();
+    const { x, y } = game.dlcRun.pack.maps[1].locks[1];
+    const view = game.getBattlefieldView(game.canvas.width, game.canvas.height);
+    const box = game.canvas.getBoundingClientRect();
+    return {
+      x: box.x + (((view.screenCenterX + ((x - view.worldCenterX) * view.scale)) * box.width) / game.canvas.width),
+      y: box.y + (((view.screenCenterY + ((y - view.worldCenterY) * view.scale)) * box.height) / game.canvas.height)
+    };
+  });
+  await page.mouse.click(lock.x, lock.y);
+  await expect.poll(() => page.evaluate(() => window.__INFERNAL_CITY_GAME__.dlcRun.locks[1].closed)).toBeGreaterThan(0);
+});
+
+test('DLC Jardin, Désert, Arctique et Palais : chaque campagne se lance et ses deux cartes tournent', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await beginCampaign(page);
+  for (const id of ['ashen_garden', 'glass_desert', 'cryo_bastion', 'brass_palace']) {
+    await page.locator('#btn-open-hq').click();
+    const panel = page.locator(`[data-dlc-campaign="${id}"]`);
+    if (!await panel.isVisible()) await page.locator('#btn-dlc-hub-toggle').click();
+    await panel.getByRole('button', { name: /^LANCER LA CAMPAGNE/u }).click();
+    await page.locator('#btn-cinematic-continue').click();
+    await page.locator('#btn-launch-wave').click();
+    const first = await page.evaluate(() => window.__INFERNAL_CITY_GAME__.worldLayout.id);
+    const state = await page.evaluate(async () => {
+      const game = window.__INFERNAL_CITY_GAME__;
+      game.restoreRunCheckpoint({ ...game.createRunCheckpoint(), nextWave: 10, completedWave: 9 });
+      game.isPaused = false;
+      game.launchPreparedWave();
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      return { campaign: game.activeCampaignId, wave: game.wave, layout: game.worldLayout.id, enemies: game.enemies.length, clock: game.runElapsedSeconds };
+    });
+    expect(state).toMatchObject({ campaign: id, wave: 10 });
+    expect(state.layout).not.toBe(first);
+    expect(state.enemies).toBeGreaterThan(0);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Tutoriel : le panneau reste compact et laisse les commandes accessibles', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#btn-enter-adult').click();
+  await page.locator('#guided-tutorial-toggle').check();
+  await page.locator('#btn-start-campaign').click();
+  const coach = page.locator('#tutorial-coach');
+  await expect(coach).toBeVisible();
+  const box = await coach.boundingBox();
+  expect(box.height).toBeLessThan(150);
+  const deck = await page.locator('#hud-build-bar').boundingBox();
+  expect(box.y + box.height).toBeLessThanOrEqual(deck.y);
+});

@@ -31,8 +31,6 @@
     'bossControlResistanceMultiplier',
     'milestoneMetaMultiplier'
   ]);
-  const SPECIALIST_TYPES = new Set(['flying', 'bulwark', 'artillery', 'splitter']);
-  const HEAVY_TYPES = new Set(['brute', 'bulwark']);
   const IMMEDIATE_SPLASH_TOWERS = new Set(['gravity', 'emp', 'sonic']);
 
   if (root.INFERNAL_CITY_INFINITUM_RUNTIME?.installed === true) return;
@@ -81,12 +79,13 @@
       : enemy?.type === 'flying' || enemy?.traits?.includes?.('flying');
   }
 
+  // Les rangs de légion portent leur rôle dans `traits` : le moteur connaît les deux conventions.
   function isSpecialist(enemy) {
-    return Boolean(enemy && (SPECIALIST_TYPES.has(enemy.type) || enemy.traits?.includes?.('specialist')));
+    return Boolean(enemy && (proto.isSpecialistEnemy(enemy) || enemy.traits?.includes?.('specialist')));
   }
 
   function isHeavy(enemy) {
-    return Boolean(enemy && (HEAVY_TYPES.has(enemy.type) || enemy.traits?.includes?.('heavy')));
+    return Boolean(enemy && proto.isHeavyEnemy(enemy));
   }
 
   function withSplashContext(engine, callback) {
@@ -179,7 +178,7 @@
   const baseGetAdjustedWaveGroupCount = proto.getAdjustedWaveGroupCount;
   proto.getAdjustedWaveGroupCount = function getAdjustedWaveGroupCountInfinitum(group) {
     const count = baseGetAdjustedWaveGroupCount.call(this, group);
-    if (!HEAVY_TYPES.has(group?.type)) return count;
+    if (!isHeavy({ type: group?.type, traits: EXPANSION?.enemyDefinitions?.[group?.type]?.traits })) return count;
     return Math.max(1, Math.min(160, Math.round(
       count * boundedProduct(this, 'heavyCountMultiplier', 0.25, 4)
     )));

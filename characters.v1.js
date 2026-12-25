@@ -30,7 +30,7 @@
       age: 30,
       style: 'cyberpunk',
       abilityName: 'Faille Chromatique',
-      abilityDesc: 'Ouvre une brèche de données qui ralentit et expose les assaillantes.',
+      abilityDesc: 'Ouvre une brèche de données qui ralentit et expose les assaillants.',
       cooldown: 11,
       startingWeapon: 'railgun',
       unlockRule: { type: 'default', threshold: 0, label: 'Disponible dès le premier briefing.' },
@@ -296,7 +296,7 @@
       age: 38,
       style: 'dieselpunk nordique',
       abilityName: 'Serment du Blizzard',
-      abilityDesc: 'Invoque un front cryonique qui gèle les projectiles et ralentit les lourdes.',
+      abilityDesc: 'Invoque un front cryonique qui gèle les projectiles et ralentit les unités lourdes.',
       cooldown: 14,
       startingWeapon: 'vulcan',
       unlockRule: { type: 'boss_defeated', bossId: 'pestifera', threshold: 1, label: 'Vaincre Pestifera.' },
@@ -372,7 +372,7 @@
       age: 34,
       style: 'biopunk Art nouveau',
       abilityName: 'Floraison Verdigris',
-      abilityDesc: 'Fait croître un jardin corrosif qui soigne les alliées et dissout les armures.',
+      abilityDesc: 'Fait croître un jardin corrosif qui soigne les défenses et dissout les armures.',
       cooldown: 15,
       startingWeapon: 'flamethrower',
       unlockRule: { type: 'boss_defeated', bossId: 'kalix', threshold: 1, label: 'Vaincre Kali-X.' },
@@ -415,7 +415,7 @@
       role: 'accélération et maintenance',
       passive: ['brass-maintenance', 'Maintenance Brassheart', 'aurelia_brass_maintenance', 'Les défenses tombées sous 70 % d’intégrité se réparent lentement.', { regenerationPerSecond: 4, healthThreshold: 0.7 }],
       active: ['chrono-valve', 'Chrono-Soupape', 'aurelia_chrono_valve', 'Accélère temporairement les défenses dans une zone ciblée.', 13000, 'ground_point', { radius: 170, durationMs: 7000, fireRateMultiplier: 0.72, cooldownReductionMs: 400 }],
-      ultimate: ['golden-minute', 'La Minute Dorée', 'aurelia_golden_minute', 'Suspend les ennemies tandis que les machines continuent de tirer.', { enemyFreezeMs: 4500, defenseFireRateMultiplier: 0.62, defenseBuffMs: 6000 }]
+      ultimate: ['golden-minute', 'La Minute Dorée', 'aurelia_golden_minute', 'Suspend les ennemis tandis que les machines continuent de tirer.', { enemyFreezeMs: 4500, defenseFireRateMultiplier: 0.62, defenseBuffMs: 6000 }]
     },
     maris: {
       role: 'artillerie de route et butin',
@@ -425,7 +425,7 @@
     },
     zahra: {
       role: 'illusion et redirection',
-      passive: ['desert-footprints', 'Traces du Désert', 'zahra_desert_footprints', 'Les ennemies redirigées restent révélées et ralenties.', { revealDurationMs: 8000, slowMultiplier: 0.8, redirectedDamageTakenMultiplier: 1.12 }],
+      passive: ['desert-footprints', 'Traces du Désert', 'zahra_desert_footprints', 'Les ennemis redirigés restent révélés et ralentis.', { revealDurationMs: 8000, slowMultiplier: 0.8, redirectedDamageTakenMultiplier: 1.12 }],
       active: ['thousand-skies-mirage', 'Mirage des Mille-Ciels', 'zahra_thousand_skies_mirage', 'Un palais illusoire détourne les unités terrestres.', 12000, 'ground_point', { radius: 150, durationMs: 6500, tauntStrength: 1, burnDamagePerSecond: 38 }],
       ultimate: ['palace-of-dawn', 'Palais de l’Aube', 'zahra_palace_of_dawn', 'Chaque route reçoit un mirage qui absorbe une vague de projectiles.', { decoyHpPerRoute: 700, projectileAbsorptions: 12, durationMs: 8000 }]
     },
@@ -438,7 +438,7 @@
     isolde: {
       role: 'affaiblissement et protection',
       passive: ['mourning-harmony', 'Harmonie du Deuil', 'isolde_mourning_harmony', 'Les élites blessées infligent moins de dégâts à la Citadelle.', { healthThreshold: 0.5, enemyDamageMultiplier: 0.78, eliteOnly: 1 }],
-      active: ['mourne-requiem', 'Requiem Mourne', 'isolde_mourne_requiem', 'Une onde affaiblit les ennemies et répare les barrières.', 13000, 'ground_point', { radius: 210, enemyDamageMultiplier: 0.72, durationMs: 6000, barrierHealPercent: 0.22 }],
+      active: ['mourne-requiem', 'Requiem Mourne', 'isolde_mourne_requiem', 'Une onde affaiblit les ennemis et répare les barrières.', 13000, 'ground_point', { radius: 210, enemyDamageMultiplier: 0.72, durationMs: 6000, barrierHealPercent: 0.22 }],
       ultimate: ['choir-of-the-last', 'Chœur des Dernières', 'isolde_choir_of_last', 'Toutes les routes subissent une pulsation funèbre cumulative.', { pulseCount: 5, pulseDamage: 95, intervalMs: 700, finalFearMs: 3200 }]
     },
     hana: {
@@ -449,20 +449,20 @@
     },
     freyja: {
       role: 'contrôle cryonique et endurance',
-      passive: ['rimebound-oath', 'Serment du Givre', 'freyja_rimebound_oath', 'Les lourdes ralenties perdent progressivement leur armure.', { stackReduction: 0.12, maximumStacks: 4, stackDurationMs: 5000 }],
+      passive: ['rimebound-oath', 'Serment du Givre', 'freyja_rimebound_oath', 'Les unités lourdes ralenties perdent progressivement leur armure.', { stackReduction: 0.12, maximumStacks: 4, stackDurationMs: 5000 }],
       active: ['blizzard-oath', 'Serment du Blizzard', 'freyja_blizzard_oath', 'Un front de froid progresse depuis le point choisi.', 14000, 'ground_point', { radius: 175, durationMs: 7000, slowMultiplier: 0.5, projectileFreezeMs: 2500 }],
       ultimate: ['fimbul-countercharge', 'Contre-Charge Fimbul', 'freyja_fimbul_countercharge', 'Repousse toutes les hordes puis brise les armures gelées.', { pushDistance: 150, frozenDamage: 420, armorBreak: 0.3, armorBreakMs: 6500 }]
     },
     vega: {
       role: 'anti-ombre et perforation solaire',
       passive: ['heliosphere-vigil', 'Vigie Héliosphérique', 'vega_heliosphere_vigil', 'Les défenses plasma infligent davantage de dégâts aux ombres et aux cibles marquées.', { plasmaDamageMultiplier: 1.18, markedOrShadowRequired: 1 }],
-      active: ['heliosphere-lance', 'Lance Héliosphérique', 'vega_heliosphere_lance', 'Une lance solaire perce les ennemies entre Vega et la cible.', 12000, 'drag_line', { length: 680, width: 48, damage: 390, armorPierce: 0.42 }],
+      active: ['heliosphere-lance', 'Lance Héliosphérique', 'vega_heliosphere_lance', 'Une lance solaire perce les ennemis entre Vega et la cible.', 12000, 'drag_line', { length: 680, width: 48, damage: 390, armorPierce: 0.42 }],
       ultimate: ['solari-corona', 'Couronne Solari', 'vega_solari_corona', 'Une couronne solaire frappe trois fois et dissipe les projectiles.', { pulseCount: 3, globalDamage: 180, intervalMs: 800, projectileClearRadius: 1200 }]
     },
     amara: {
       role: 'corrosion et régénération',
       passive: ['symbiotic-garden', 'Jardin Symbiotique', 'amara_symbiotic_garden', 'Les zones persistantes alliées soignent légèrement les défenses voisines.', { healPerTick: 3, radius: 125, tickIntervalMs: 500 }],
-      active: ['verdigris-bloom', 'Floraison Verdigris', 'amara_verdigris_bloom', 'Un jardin corrosif soigne les alliées et dissout les armures.', 15000, 'ground_point', { radius: 155, durationMs: 8500, damagePerSecond: 62, armorReduction: 0.24, defenseHealPerSecond: 8 }],
+      active: ['verdigris-bloom', 'Floraison Verdigris', 'amara_verdigris_bloom', 'Un jardin corrosif soigne les défenses et dissout les armures.', 15000, 'ground_point', { radius: 155, durationMs: 8500, damagePerSecond: 62, armorReduction: 0.24, defenseHealPerSecond: 8 }],
       ultimate: ['garden-after-ruin', 'Le Jardin après la Ruine', 'amara_garden_after_ruin', 'Toutes les anciennes zones d’impact fleurissent simultanément.', { gardenCount: 8, radius: 115, durationMs: 7000, damagePerSecond: 78, citadelHealPercent: 0.16 }]
     }
   };
@@ -489,7 +489,7 @@
     pestifera: ['plague-corrosive-bloom', 'Floraison Corrosive', 'Pestifera contamine plusieurs défenses investies avec des miasmes persistants.', 'Ne concentrez pas tous vos Bio-Coins dans un seul îlot et protégez les cibles contaminées.'],
     vexara: ['dreadtide-artillery', 'Bordée de l’Abîme', 'Vexara bombarde la défense la plus coûteuse avec des obus de zone incapacitants.', 'Isolez votre pièce maîtresse et interceptez les obus avant leur impact.'],
     kalix: ['quantum-time-distortion', 'Distorsion Kali', 'Kali-X suspend brièvement les défenses les plus investies.', 'Diversifiez les cadences et gardez une seconde ligne autonome durant la distorsion.'],
-    malika: ['ash-djinn-mirage', 'Palais des Mirages', 'Malika matérialise des doubles de cendre autour de sa position.', 'Éliminez les mirages fragiles avec de la zone avant de reprendre le focus sur la Sultane.'],
+    malika: ['ash-djinn-mirage', 'Palais des Mirages', 'Malika matérialise des doubles de cendre autour de sa position.', 'Éliminez les mirages fragiles avec de la zone avant de reprendre le tir sur la Sultane.'],
     noctis: ['nightmare-mind-control', 'Emprise Nocturne', 'Madame Noctis retourne temporairement les défenses majeures contre Haven.', 'L’Aegis absorbe les tirs sous emprise ; répartissez les investissements pour limiter la trahison.']
   };
 
@@ -628,7 +628,7 @@
           ? 'Décalez-vous avant la volée ciblée et gardez les barrières hors de son axe.'
           : 'Conservez une voie latérale libre.',
         patternTypes.includes('summon')
-          ? 'Éliminez les renforts avant de reprendre le focus sur le Trône.'
+          ? 'Éliminez les renforts avant de reprendre le tir sur le Trône.'
           : 'Punissez la fin de son télégraphe.',
         patternTypes.includes('ring') || patternTypes.includes('spiral')
           ? 'Traversez les intervalles du motif au lieu de reculer en ligne droite.'
@@ -925,18 +925,28 @@
     wave: (index + 1) * 2,
     bossId,
     routePolicy: index % 2 === 0 ? 'primary' : 'farthest',
-    deterministic: true
+    deterministic: true,
+    // The first Thrones meet a bare opening arsenal, so their health ramps up. Umbrael,
+    // Vexara and Malika hide or flatten the defenses: at full health their duels last too long.
+    hpMultiplier: [0.5, 0.6, 0.75, 0.9, 0.65, 0.8, 0.5, 0.75, 0.7, 0.85][index] || 1
   }));
 
   const tenThronesCampaign = {
     id: 'ten_thrones',
     name: 'Les Dix Trônes',
-    description: 'Vingt vagues déterministes ; une souveraine antagoniste apparaît à chaque vague paire.',
+    description: 'Vingt vagues déterministes ; une souveraine antagoniste apparaît à chaque vague paire. Départ avec 400 Bio-Coins supplémentaires ; chaque Trône abattu rend 15 % d’intégrité à la Citadelle.',
     finalWave: 20,
     finalBossName: 'Madame Noctis',
     deterministic: true,
     seedPolicy: 'infernal-city.ten-thrones.v1',
     bossSchedule,
+    // The city plate is twice as wide as the keep these volleys were written for, so it
+    // catches whole fans of bullets, and no defense can intercept them.
+    citadelVolleyMultiplier: 0.24,
+    // Opened by winning the Four Gates: Haven starts with a veteran's reserves and
+    // uses the respite after each fallen Throne to patch its hull.
+    openingCoins: 400,
+    throneRepairRatio: 0.25,
     completionRewards: {
       score: 12000,
       metaCoins: 500,

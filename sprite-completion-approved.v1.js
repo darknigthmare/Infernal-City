@@ -30,6 +30,12 @@
       "usage": "combat",
       "drawScale": 1.1143,
       "drawScaleSha256": "f416ad41b9080d1d38d0dae65552d15c38766923dcda0ff93ef4fc6474fe0876",
+      "drawAnchor": [
+        -0.0075,
+        -0.0012,
+        0.0486,
+        0.0036
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -60,6 +66,12 @@
       "usage": "combat",
       "drawScale": 1.3267,
       "drawScaleSha256": "177b1238c1960e02b7d163d71c27ebc3ce7abf595d0eb85313807e308b3bd5cb",
+      "drawAnchor": [
+        0.0199,
+        -0.0016,
+        0.2014,
+        -0.0355
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -90,6 +102,12 @@
       "usage": "combat",
       "drawScale": 1.0979,
       "drawScaleSha256": "18c00c4ada9b2bb0943c947eb3b691863e86a5803f4bbc38f08dbbe824724b98",
+      "drawAnchor": [
+        0.0001,
+        0.0005,
+        0.0463,
+        -0.0049
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -120,6 +138,12 @@
       "usage": "combat",
       "drawScale": 0.9097,
       "drawScaleSha256": "4769e085b75874ecd0be128f4e8b7c3c732aaf52d5d2933d9aa78d0e267223ad",
+      "drawAnchor": [
+        0.0463,
+        -0.0018,
+        -0.0012,
+        -0.0028
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -150,6 +174,12 @@
       "usage": "combat",
       "drawScale": 0.9376,
       "drawScaleSha256": "90b641834b6f49e2d893cccdb0f0a55c619b120bc05e123f944c81f79202eb14",
+      "drawAnchor": [
+        0.0199,
+        0.0016,
+        0.0598,
+        0.0003
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -180,6 +210,12 @@
       "usage": "combat",
       "drawScale": 0.9318,
       "drawScaleSha256": "60ed8bf0ce3cfd5d57c2be7dd7ee8c754ed8450193df4f3d89f4763eecfd0359",
+      "drawAnchor": [
+        -0.0007,
+        -0.0001,
+        0.0008,
+        0.0006
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -858,6 +894,12 @@
       "usage": "combat",
       "drawScale": 1.1128,
       "drawScaleSha256": "6e611c1857d120a11924cbe54d65033866edfc24ed306f0ba0adbadace964548",
+      "drawAnchor": [
+        0.0316,
+        0.0005,
+        0.0279,
+        -0.0019
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -884,6 +926,12 @@
       "usage": "combat",
       "drawScale": 1.0237,
       "drawScaleSha256": "c57c97698b21e15f9a2fc39222b048eba7d82f0a4998e85fb82050c6b0bb42da",
+      "drawAnchor": [
+        0.0339,
+        0.0012,
+        -0.0292,
+        -0.001
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -910,6 +958,12 @@
       "usage": "combat",
       "drawScale": 1.3908,
       "drawScaleSha256": "d3440cdba49816b7b7f32d88e551017696b2f88346f823f4e1879c9a5803688c",
+      "drawAnchor": [
+        0.0782,
+        -0.021,
+        0.0507,
+        -0.0223
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -936,6 +990,12 @@
       "usage": "combat",
       "drawScale": 1.1976,
       "drawScaleSha256": "759d793a0b54e2c936709a3d045c471a3a72eb6897f6764732be946d28b3d945",
+      "drawAnchor": [
+        0.0554,
+        -0.0072,
+        0.0274,
+        -0.0064
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -962,6 +1022,12 @@
       "usage": "combat",
       "drawScale": 1.4437,
       "drawScaleSha256": "54a861a7df2ebc363080ddab140f1945056210d7328e14af78a7745bfaefc2a5",
+      "drawAnchor": [
+        0.0008,
+        -0.0021,
+        0.019,
+        -0.001
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -988,6 +1054,12 @@
       "usage": "combat",
       "drawScale": 1.4363,
       "drawScaleSha256": "300a139458d512b439fb9a0239a760800faff568104d1ee4e24c52959f477e9f",
+      "drawAnchor": [
+        0.155,
+        -0.0484,
+        0.0554,
+        -0.0173
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1014,6 +1086,12 @@
       "usage": "combat",
       "drawScale": 1.3859,
       "drawScaleSha256": "cefe4a1642ed3ad05a11002542f5d056b785b03d0438d9e67bd8ebe7a3e9c15a",
+      "drawAnchor": [
+        0.0502,
+        -0.0081,
+        0.0499,
+        -0.0084
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1040,6 +1118,12 @@
       "usage": "combat",
       "drawScale": 1.5235,
       "drawScaleSha256": "13bcf12664a2c1ef55fd0abc0dab6c34dd1ce930d135929b1706fd10db440a1f",
+      "drawAnchor": [
+        0.0783,
+        -0.0056,
+        0.0221,
+        0.0061
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1066,6 +1150,12 @@
       "usage": "combat",
       "drawScale": 1.4263,
       "drawScaleSha256": "626ddaf72d22830b22cde8ba2427e61dccf1788621d111eeb5d7b1134b05361f",
+      "drawAnchor": [
+        0.1094,
+        -0.023,
+        0.0598,
+        -0.0134
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1092,6 +1182,12 @@
       "usage": "combat",
       "drawScale": 1.5027,
       "drawScaleSha256": "5879babd3b2bcbbbaf34c59b50b0d6eaa8af14893a248524a1075c6161d4e022",
+      "drawAnchor": [
+        0.0748,
+        -0.0022,
+        0.0307,
+        -0.0014
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1118,6 +1214,12 @@
       "usage": "combat",
       "drawScale": 1.3395,
       "drawScaleSha256": "323d5d05d3aa6f044e1363a32ef6022ebc0c2957c9213ca322228da6896fbaca",
+      "drawAnchor": [
+        0.0223,
+        0,
+        0.0136,
+        -0.0087
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1144,6 +1246,12 @@
       "usage": "combat",
       "drawScale": 1.5025,
       "drawScaleSha256": "723bfbbad7a5b17108ffcc2d759321bd5eb9906fb9c5138c19cfd21409739b1e",
+      "drawAnchor": [
+        0.0842,
+        -0.0151,
+        0.0031,
+        -0.0054
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1170,6 +1278,12 @@
       "usage": "combat",
       "drawScale": 1.5704,
       "drawScaleSha256": "6a42d257d1bf7052a131504598625a8bb57612a5a9afe78a298e89e5fc483e26",
+      "drawAnchor": [
+        0.0961,
+        -0.026,
+        0.0294,
+        -0.0326
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1196,6 +1310,12 @@
       "usage": "combat",
       "drawScale": 1.6706,
       "drawScaleSha256": "c7f44c408f44d7f27dd0bd2f01c7837d901988143362ab0109fd7b0a81849c56",
+      "drawAnchor": [
+        0.1463,
+        -0.0359,
+        0.0859,
+        -0.0637
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1222,6 +1342,12 @@
       "usage": "combat",
       "drawScale": 1.6663,
       "drawScaleSha256": "85001a5da2648246da41790f74d6d00c6a770b11467c1a68b8c74d370b8001d5",
+      "drawAnchor": [
+        0.0948,
+        -0.0003,
+        0.0469,
+        -0.0069
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1248,6 +1374,12 @@
       "usage": "combat",
       "drawScale": 1.1217,
       "drawScaleSha256": "0947d960a9a3c1b7cf2a877a806b05744a13aca5efff89f330afb6ff9f8b39c6",
+      "drawAnchor": [
+        0.0849,
+        -0.0203,
+        0.0329,
+        -0.0091
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1274,6 +1406,12 @@
       "usage": "combat",
       "drawScale": 1.191,
       "drawScaleSha256": "5961473ada87f009fa87abb53898e3e3116692941bc8013e7f9939b58b841bcf",
+      "drawAnchor": [
+        0.0317,
+        -0.0006,
+        0.038,
+        -0.0003
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1300,6 +1438,12 @@
       "usage": "combat",
       "drawScale": 1.1661,
       "drawScaleSha256": "e5b185420217b8f11b599b1f06f856f38ddcdef98f1056b03576944eaf6fbbbb",
+      "drawAnchor": [
+        0.0598,
+        -0.0072,
+        0.0467,
+        -0.0184
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1326,6 +1470,12 @@
       "usage": "combat",
       "drawScale": 1.3885,
       "drawScaleSha256": "05a7e190244e788a6689ee4c38d21be1f9845ffda26af3bdc6cd84ea6fa25545",
+      "drawAnchor": [
+        0.074,
+        -0.0031,
+        0.0119,
+        -0.0008
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1352,6 +1502,12 @@
       "usage": "combat",
       "drawScale": 1.2909,
       "drawScaleSha256": "12872d3be89467076baa35b14ac79ed22efb8e132ff5708ecf862ddba3825fe8",
+      "drawAnchor": [
+        0.0878,
+        -0.0061,
+        0.0287,
+        -0.0011
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1378,6 +1534,12 @@
       "usage": "combat",
       "drawScale": 1.4465,
       "drawScaleSha256": "b01fcfd06f1f34909e6e5df6943932424d79a0c0c547611db9762ad709e5cc7d",
+      "drawAnchor": [
+        0.0463,
+        -0.0096,
+        0.068,
+        0.0006
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1404,6 +1566,12 @@
       "usage": "combat",
       "drawScale": 1.8892,
       "drawScaleSha256": "a2cc2a2a8b0ea694a3357b9beb8e4af12009c1e8baa7b183da64620179edc08c",
+      "drawAnchor": [
+        0.104,
+        -0.0287,
+        0.0889,
+        -0.032
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1430,6 +1598,12 @@
       "usage": "combat",
       "drawScale": 1.5923,
       "drawScaleSha256": "4f1fff6bd626012e750ff41e2e90762d9d2d828ebd2fa5ab51552042f0555faf",
+      "drawAnchor": [
+        0.1779,
+        -0.0217,
+        0.0661,
+        -0.0114
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1456,6 +1630,12 @@
       "usage": "combat",
       "drawScale": 1.4259,
       "drawScaleSha256": "46e0fb31c9aa449cc8a03251db6dc10c2cb4deca6a98837f6d078db21a08e781",
+      "drawAnchor": [
+        0.2341,
+        -0.0593,
+        0.1213,
+        -0.0631
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1482,6 +1662,12 @@
       "usage": "combat",
       "drawScale": 1.6887,
       "drawScaleSha256": "95e16eafd4e397d1708ee970d229ab7831ecb4ef24e190aca82667db2d02011b",
+      "drawAnchor": [
+        0.0784,
+        -0.001,
+        0.0372,
+        -0.002
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1508,6 +1694,12 @@
       "usage": "combat",
       "drawScale": 1.396,
       "drawScaleSha256": "34feaa485d2cfa061753daeba71816b07ca70cd349cc434594b235cf25bffd0e",
+      "drawAnchor": [
+        0.0264,
+        -0.0007,
+        0.0452,
+        -0.0016
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1534,6 +1726,12 @@
       "usage": "combat",
       "drawScale": 1.4188,
       "drawScaleSha256": "06df2989f2f18cfca0ddff93fc19be0f1f54951c74a149ac5096b751177ffe6b",
+      "drawAnchor": [
+        0.0018,
+        -0.0009,
+        0.0356,
+        -0.0027
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1560,6 +1758,12 @@
       "usage": "combat",
       "drawScale": 1.7679,
       "drawScaleSha256": "a33376b68636144fb694d991f70a65a0994c0ea3578902ac7bc4a4719baf4abf",
+      "drawAnchor": [
+        0.0348,
+        -0.0021,
+        0.0447,
+        -0.0015
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1586,6 +1790,12 @@
       "usage": "combat",
       "drawScale": 1.6169,
       "drawScaleSha256": "e719767d4cb9b20cc08280b68674421d58c62e2b7fdc7d38d134265fb6e8c6f7",
+      "drawAnchor": [
+        0.0187,
+        0.0006,
+        0.0258,
+        -0.0002
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1612,6 +1822,12 @@
       "usage": "combat",
       "drawScale": 1.5193,
       "drawScaleSha256": "97bff2ad693ac22bc2fa624c22e3288879499723013d731c9eda229a7501b96d",
+      "drawAnchor": [
+        0.0329,
+        0.0011,
+        0.023,
+        -0.0024
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1638,6 +1854,12 @@
       "usage": "combat",
       "drawScale": 1.0141,
       "drawScaleSha256": "d625a180a1077ba55aa91baaf2a3f4f83627563ca3883bae91de41af8ece5503",
+      "drawAnchor": [
+        -0.0142,
+        0.0029,
+        0.0079,
+        -0.0048
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1664,6 +1886,12 @@
       "usage": "combat",
       "drawScale": 1.3677,
       "drawScaleSha256": "058e7c4064d8d50bc5c6170f11ca326f04ea0f645155e5b217deead8fc8184cc",
+      "drawAnchor": [
+        0.0162,
+        0.002,
+        0.0082,
+        -0.0087
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1690,6 +1918,12 @@
       "usage": "combat",
       "drawScale": 1.1694,
       "drawScaleSha256": "e89065e1bab068a5ddb3c453be99452f5bdb292b6a4b1fa0d6253b54b0237238",
+      "drawAnchor": [
+        0.0291,
+        0.0008,
+        0.0179,
+        -0.0044
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1716,6 +1950,12 @@
       "usage": "combat",
       "drawScale": 1.2301,
       "drawScaleSha256": "148376555e86f4bab99df7dba7da5aad28e06c182f42af5be3695d2891021cd3",
+      "drawAnchor": [
+        0.0134,
+        0.0015,
+        -0.0115,
+        -0.0048
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1742,6 +1982,12 @@
       "usage": "combat",
       "drawScale": 1.4967,
       "drawScaleSha256": "4d72ff8a35ea30b2a0e7ef3383b1ebefc59a4a55affc7c0a5bacdcb80ed2831c",
+      "drawAnchor": [
+        0.0117,
+        0.0005,
+        0.0077,
+        -0.001
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1768,6 +2014,12 @@
       "usage": "combat",
       "drawScale": 1.2399,
       "drawScaleSha256": "c0a16ae1615d56932a47eeb31c36c08c990c965ea177cff75cdb184653bc911c",
+      "drawAnchor": [
+        0.1001,
+        -0.015,
+        0.0173,
+        0.0001
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1794,6 +2046,12 @@
       "usage": "combat",
       "drawScale": 1.3444,
       "drawScaleSha256": "27aee4c8ef126c695ad27244ca7d899bfa4c997ca41933085e62dd3ff07de67e",
+      "drawAnchor": [
+        0.0852,
+        -0.0106,
+        0.0488,
+        -0.0205
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1820,6 +2078,12 @@
       "usage": "combat",
       "drawScale": 1.6706,
       "drawScaleSha256": "773031b08a2237ddb617db1ad14748b87f4abe43fe219a6ed6dfb61680719ec3",
+      "drawAnchor": [
+        0.0183,
+        -0.0004,
+        0.0228,
+        -0.0091
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1846,6 +2110,12 @@
       "usage": "combat",
       "drawScale": 1.3523,
       "drawScaleSha256": "df325f499cf087b27feceae279df07fa7127d07d54435322eb7fe08f26efa98c",
+      "drawAnchor": [
+        0.0864,
+        -0.0158,
+        0.0416,
+        -0.0159
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1872,6 +2142,12 @@
       "usage": "combat",
       "drawScale": 1.5847,
       "drawScaleSha256": "0fe4c2d4ec4120320da34378979ce272cd0eec00913cca5b5ae00277f556fa7c",
+      "drawAnchor": [
+        0.075,
+        -0.0003,
+        0.0456,
+        -0.0018
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1898,6 +2174,12 @@
       "usage": "combat",
       "drawScale": 1.2295,
       "drawScaleSha256": "0968babfafaa4edaaad56ab6c526b02b32e669b617a09583f5dc33bab71aa37b",
+      "drawAnchor": [
+        0.0489,
+        -0.0042,
+        0.0173,
+        -0.001
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1924,6 +2206,12 @@
       "usage": "combat",
       "drawScale": 1.5936,
       "drawScaleSha256": "a413f8815894d3040cbb1dda50b97f84844e8c7502526bc7eb7b808c756ca563",
+      "drawAnchor": [
+        0.0189,
+        0.002,
+        0.0151,
+        -0.0063
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1950,6 +2238,12 @@
       "usage": "combat",
       "drawScale": 1.4215,
       "drawScaleSha256": "2c8406457481fe3ad7f1ee6f02abea5beebc70fba7177d956a7154f19f1c5a10",
+      "drawAnchor": [
+        0.0484,
+        -0.0007,
+        0.0071,
+        0.0003
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -1976,6 +2270,12 @@
       "usage": "combat",
       "drawScale": 1.3715,
       "drawScaleSha256": "3d91833969a54a0db38f6d122d5e378c8d1c3420edccc4e6b061a7a5b1a7a476",
+      "drawAnchor": [
+        0.0336,
+        -0.0024,
+        0.0657,
+        -0.0011
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2002,6 +2302,12 @@
       "usage": "combat",
       "drawScale": 1.2254,
       "drawScaleSha256": "0569c6f2c22bc95b696fd0012c34f2c6bb73ed961d29586d3cd3cc59fc9a3a9a",
+      "drawAnchor": [
+        0.0365,
+        0.0002,
+        0.0341,
+        -0.0031
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2028,6 +2334,12 @@
       "usage": "combat",
       "drawScale": 0.9484,
       "drawScaleSha256": "8366b819ba2b8630cd6a10436e9dd71c2a5e710f2930994bd687437a768d712f",
+      "drawAnchor": [
+        0.0109,
+        -0.0001,
+        -0.0005,
+        -0.0027
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2054,6 +2366,12 @@
       "usage": "combat",
       "drawScale": 1.0475,
       "drawScaleSha256": "14e28256607e7bdcc444ff53934d1a62eb38338f2dd883f16a194040d3988293",
+      "drawAnchor": [
+        0.0479,
+        -0.0017,
+        0.0146,
+        -0.0004
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2080,6 +2398,12 @@
       "usage": "combat",
       "drawScale": 1.3761,
       "drawScaleSha256": "83458cbd5a0299f239049bb9f30776162ae02d4c28a0e2182b04f4110ac45891",
+      "drawAnchor": [
+        0.0905,
+        -0.0221,
+        0.02,
+        -0.0043
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2106,6 +2430,12 @@
       "usage": "combat",
       "drawScale": 1.1567,
       "drawScaleSha256": "406c72eab69363c30e292b4b309ce14a4f277c7bfc18a97d1be4a85573f0fc13",
+      "drawAnchor": [
+        0.0295,
+        -0.0055,
+        0.0109,
+        0.0004
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2132,6 +2462,12 @@
       "usage": "combat",
       "drawScale": 1.2352,
       "drawScaleSha256": "f94818b1469f2ffd6f7c0cc44d517cc802bec6e1c4b3812b7eb80b3ff8a47776",
+      "drawAnchor": [
+        0.0793,
+        -0.0017,
+        -0.0055,
+        -0.0043
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2158,6 +2494,12 @@
       "usage": "combat",
       "drawScale": 1.3834,
       "drawScaleSha256": "5038d185fc259f568dfc1abb8a953be474684b9877c189508af8a8fd95e45957",
+      "drawAnchor": [
+        0.0193,
+        -0.003,
+        0.0494,
+        -0.005
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2184,6 +2526,12 @@
       "usage": "combat",
       "drawScale": 1.363,
       "drawScaleSha256": "8f75c27f206573b49e796d04ca5cd0d2f40efce2150c35c5cf1b799a0d92eb90",
+      "drawAnchor": [
+        0.0348,
+        0.0023,
+        0.0219,
+        -0.0032
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2210,6 +2558,12 @@
       "usage": "combat",
       "drawScale": 1.2993,
       "drawScaleSha256": "71cc2c4b3665ebc3636ac6ae50831442dec6903202c62ce17fed10c507f65f9f",
+      "drawAnchor": [
+        0.0191,
+        0.0001,
+        0.0002,
+        0.001
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2236,6 +2590,12 @@
       "usage": "combat",
       "drawScale": 1.2013,
       "drawScaleSha256": "468cbf031c662b568b4358c976450c450349ff719d84f910bd544a8cef4d4cf2",
+      "drawAnchor": [
+        0.0572,
+        -0.0022,
+        0.0328,
+        -0.0039
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2262,6 +2622,12 @@
       "usage": "combat",
       "drawScale": 1.0462,
       "drawScaleSha256": "5274005fa438a685002cedf00efe9f3e9c136dd6e204a1292b1c203b2cb9af99",
+      "drawAnchor": [
+        -0.0011,
+        0.0024,
+        -0.0031,
+        0.0042
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2288,6 +2654,12 @@
       "usage": "combat",
       "drawScale": 1.1918,
       "drawScaleSha256": "8d440c2f8162b9a6072ba19a690aaacf57b13bd4e25c51885c240f483206543c",
+      "drawAnchor": [
+        0.0205,
+        -0.0021,
+        0.0401,
+        -0.0013
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2314,6 +2686,12 @@
       "usage": "combat",
       "drawScale": 1.0581,
       "drawScaleSha256": "a6ec7f25d8f0f0b98c1d3c9b3ae7094b475455573af474b3ef4ac7c8e386582a",
+      "drawAnchor": [
+        -0.0026,
+        0.0017,
+        0.0006,
+        -0.0023
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2344,6 +2722,12 @@
       "usage": "combat",
       "drawScale": 0.995,
       "drawScaleSha256": "5d22973f310bde9355fb1f430fa9d97ab955d19f80d674d45fe6d382d97c29a3",
+      "drawAnchor": [
+        0.0556,
+        -0.0127,
+        0.0497,
+        -0.0078
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2374,6 +2758,12 @@
       "usage": "combat",
       "drawScale": 0.9797,
       "drawScaleSha256": "db9620601542b6113997543ba97093671c1f4abd457bc0fbd36024df6213f243",
+      "drawAnchor": [
+        0.1436,
+        -0.0248,
+        0.0987,
+        -0.0295
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2404,6 +2794,12 @@
       "usage": "combat",
       "drawScale": 0.9749,
       "drawScaleSha256": "090ee910d85ec5f0f5fd0866ce0dc15c78bc6402aa913f0d2f8ca6c1acbe18a6",
+      "drawAnchor": [
+        0.0872,
+        -0.0047,
+        0.1277,
+        -0.0189
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2434,6 +2830,12 @@
       "usage": "combat",
       "drawScale": 1.6267,
       "drawScaleSha256": "55685b4e90ffa952c4f047ad423e49e21e49cd67eae60bd53c24276cd7930946",
+      "drawAnchor": [
+        0.1564,
+        -0.0417,
+        0.1429,
+        -0.0214
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2464,6 +2866,12 @@
       "usage": "combat",
       "drawScale": 1.5197,
       "drawScaleSha256": "2734dddc16ff81fd8c431caeb81bbd03cea6ebf363cb180c45d90d9290bcc30e",
+      "drawAnchor": [
+        0.2111,
+        -0.032,
+        0.1804,
+        -0.0349
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2494,6 +2902,12 @@
       "usage": "combat",
       "drawScale": 0.9827,
       "drawScaleSha256": "1c75f32effbba57b4556d1b77578672afbf8fc5dbcd2a33e4cf2e2cbf56e6c07",
+      "drawAnchor": [
+        0.0231,
+        0.0008,
+        0.1414,
+        0.0007
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2524,6 +2938,12 @@
       "usage": "combat",
       "drawScale": 0.9744,
       "drawScaleSha256": "27b88882a0cb44e86f2c7fbc3706f005b38eb21e746c60e2ce988a7d743f1183",
+      "drawAnchor": [
+        0.148,
+        -0.0387,
+        0.335,
+        -0.083
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2554,6 +2974,12 @@
       "usage": "combat",
       "drawScale": 0.8098,
       "drawScaleSha256": "b822af60082194b64e0475817d95ef922a9468c198bdf62d79a41e350c268dd5",
+      "drawAnchor": [
+        0.0584,
+        -0.0009,
+        0.1038,
+        -0.0177
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2584,6 +3010,12 @@
       "usage": "combat",
       "drawScale": 1.7402,
       "drawScaleSha256": "17cac4b191bf62df5111be5f20a03f78e46661e58c9ccddd831756358f58a6dc",
+      "drawAnchor": [
+        0.0458,
+        -0.0125,
+        0.1184,
+        -0.0465
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2614,6 +3046,12 @@
       "usage": "combat",
       "drawScale": 1.1452,
       "drawScaleSha256": "873bdc8ae2d9ee33410cd3202ee5fc79c16de16d22509323918612ff5d7242f5",
+      "drawAnchor": [
+        0.0883,
+        -0.0051,
+        0.1132,
+        -0.0062
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2644,6 +3082,12 @@
       "usage": "combat",
       "drawScale": 1.3586,
       "drawScaleSha256": "31810ac58558dc8a395f16908a7a58a5556a3fd3146dc411eccc3ad02532dce5",
+      "drawAnchor": [
+        0.2043,
+        -0.0537,
+        0.23,
+        -0.0575
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2674,6 +3118,12 @@
       "usage": "combat",
       "drawScale": 1.1851,
       "drawScaleSha256": "befc6e65e5ec4269bf5779a045b8a16c8492c7a6615c4c849f69d966d6052ddf",
+      "drawAnchor": [
+        0.0456,
+        -0.0019,
+        0.1249,
+        -0.0033
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2704,6 +3154,12 @@
       "usage": "combat",
       "drawScale": 1.4985,
       "drawScaleSha256": "d8a9b535a752d0bc0e5519a80cb3f618812949e910dc36d77b3aa6be7fcd978e",
+      "drawAnchor": [
+        0.1282,
+        -0.0329,
+        0.1555,
+        -0.0474
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2734,6 +3190,12 @@
       "usage": "combat",
       "drawScale": 1.1766,
       "drawScaleSha256": "3397842201532f495534245f37bd9dcc3d3a0cb28a39b5cf28b0aab6c0fc38fd",
+      "drawAnchor": [
+        0.0563,
+        0.0007,
+        0.1203,
+        -0.0016
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2764,6 +3226,12 @@
       "usage": "combat",
       "drawScale": 0.9561,
       "drawScaleSha256": "7d0514690fa9226e5d3a566b78b759ba8f6c95d99220855021ce4e8921f13392",
+      "drawAnchor": [
+        0.0684,
+        -0.008,
+        0.1141,
+        -0.0131
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2794,6 +3262,12 @@
       "usage": "combat",
       "drawScale": 0.97,
       "drawScaleSha256": "8b2ec9eb37f273c1ada4497f0d60abd839bc6f410bea872307059e63928f984b",
+      "drawAnchor": [
+        0.1361,
+        -0.0132,
+        0.1418,
+        -0.0403
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2824,6 +3298,12 @@
       "usage": "combat",
       "drawScale": 0.9879,
       "drawScaleSha256": "a131d14c036f294ae223c8614b77efa93cc5dee4017a5dba749551b5727a57d0",
+      "drawAnchor": [
+        0.2331,
+        0.0016,
+        0.0731,
+        -0.0045
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2854,6 +3334,12 @@
       "usage": "combat",
       "drawScale": 1.4407,
       "drawScaleSha256": "e475555bfca97ab510b569827790c158cefa55f2fe7a2e1026da572541341f79",
+      "drawAnchor": [
+        0.1009,
+        -0.025,
+        0.1707,
+        -0.049
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2884,6 +3370,12 @@
       "usage": "combat",
       "drawScale": 1.8463,
       "drawScaleSha256": "3f5172e9c2d5e40476f5e9e85e18a10be8e1581156c9d4d6148066223d272bb7",
+      "drawAnchor": [
+        0.2187,
+        -0.0608,
+        0.1933,
+        -0.058
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true
@@ -2914,6 +3406,12 @@
       "usage": "combat",
       "drawScale": 1.2974,
       "drawScaleSha256": "5269d7867952b502bd61c62c5add89e7edeaaddde2e4c21576264a5d8c9e15ed",
+      "drawAnchor": [
+        0.0279,
+        0.0015,
+        0.0719,
+        0.0002
+      ],
       "approved": true,
       "source": "built-in image_gen",
       "nativeBytesPreserved": true

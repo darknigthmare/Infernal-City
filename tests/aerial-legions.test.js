@@ -233,7 +233,7 @@ test('completion uses approved native fractional cells while retaining health an
   assert.equal(call[4], spec.height / 4);
   assert.equal(spec.drawScaleSha256, spec.sha256);
   assert.ok(spec.drawScale > 1 && spec.drawScale < 1.6, 'hash-bound scale compensates only native gutters');
-  assert.ok(Math.abs(call[7] - 54 * spec.drawScale) < 1e-8);
+  assert.ok(Math.abs(call[7] - 54 * engine.unitVisualScale * spec.drawScale) < 1e-8);
   assert.ok(!Number.isInteger(call[3]), 'native atlas cell is intentionally fractional');
   assert.equal(row(call), 0);
   assert.equal(rects.length, 2, 'the real body renderer retains both HP bar rectangles');

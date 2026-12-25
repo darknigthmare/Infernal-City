@@ -92,6 +92,7 @@
     ctx.save();
     ctx.globalAlpha = 0.95;
     ctx.drawImage(image, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, w, h);
+    this.groundPlate = { image, rect: [(w - (iw * scale)) / 2, (h - (ih * scale)) / 2, iw * scale, ih * scale] };
     ctx.restore();
     const prop = ready(this, specFor(`props/${map.biomeKey}_monument`));
     if (prop) {

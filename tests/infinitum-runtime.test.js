@@ -74,6 +74,8 @@ function loadRuntime() {
     }
     getRunRandom() { return this.randomValues.shift() ?? 0.99; }
     isEnemyFlying(enemy) { return enemy?.type === 'flying'; }
+    isHeavyEnemy(enemy) { return ['brute', 'bulwark'].includes(enemy?.type) || enemy?.traits?.includes('heavy') === true; }
+    isSpecialistEnemy(enemy) { return ['flying', 'bulwark', 'artillery', 'splitter'].includes(enemy?.type); }
     spawnEnemy(type, routeIndex = 0) {
       const enemy = { type, routeIndex, hp: 100, maxHp: 100, speed: 10, baseSpeed: 10, damage: 20, traits: [], radius: 10 };
       this.enemies.push(enemy);

@@ -407,7 +407,7 @@
       attack: attack('melee', 'nearest_defense', 'physical', 'Enchaîne trois tailles de sabre contre la même défense.'),
       mechanics: [mechanic('cutlass_combo', 'attack_combo', 'consecutive_hits', 'defense', { hitsRequired: 3, finalHitMultiplier: 1.8, comboWindowMs: 2100 })],
       synergies: [synergy(['dreadtide_abyss_harpooner'], 'Une cible harponnée ne peut esquiver son coup final.', { finalHitMultiplier: 2.1 })],
-      counterplay: 'Le repoussement réinitialise son combo avant la troisième frappe.', lore: 'Sa lame porte un récif entier de dents et de coquillages.'
+      counterplay: 'Le repoussement réinitialise son enchaînement avant la troisième frappe.', lore: 'Sa lame porte un récif entier de dents et de coquillages.'
     },
     {
       id: 'dreadtide_abyss_harpooner', factionId: 'dreadtide', name: 'Harponneur Abyssal', role: 'displacer', tier: 3,

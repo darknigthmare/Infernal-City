@@ -93,7 +93,7 @@ test('cinematics, adult archives and playful Game Over have accessible surfaces'
   ].forEach(id => assert.ok(hasId(id), `${id}: missing`));
 
   assert.match(html, /id="adult-scenes-modal" role="dialog" aria-modal="true"/);
-  assert.match(html, /60 parenthèses privées et 60 CG Éros Time OpenAI/);
+  assert.match(html, /60 parenthèses privées et 60 CG Éros Time\./);
   assert.match(html, /20 séquences Éros Time, 60 CG avec 2 à 6 hommes adultes et toute intimité hors champ/);
   assert.match(html, /id="cg-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="cg-story-title-txt" aria-describedby="cg-story-desc-txt"/);
   assert.match(html, /id="cg-sequence-status" role="status" aria-live="polite"/);
@@ -254,7 +254,7 @@ test('card headings do not skip directly from modal h2 titles to h4', () => {
 
 test('PWA 3.1 keeps atlases and CG in a separate runtime cache', () => {
   assert.match(worker, /RELEASE_VERSION = '3\.1\.0'/);
-  assert.match(worker, /CACHE_REVISION = 'sprites-20261124-continuation'/);
+  assert.match(worker, /CACHE_REVISION = 'domaines-20261223'/);
   assert.match(worker, /CACHE_NAME = `\$\{CACHE_PREFIX\}core-\$\{RELEASE_VERSION\}-\$\{CACHE_REVISION\}`/);
   assert.match(worker, /MEDIA_CACHE_NAME = `\$\{CACHE_PREFIX\}media-\$\{RELEASE_VERSION\}-\$\{CACHE_REVISION\}`/);
   assert.match(worker, /MAX_MEDIA_CACHE_ENTRIES = 320/);

@@ -94,8 +94,14 @@
       ctx.shadowColor = options.shadowColor;
       ctx.shadowBlur = options.shadowBlur || 0;
     }
-    ctx.drawImage(image, column * cellWidth, safeRow * cellHeight, cellWidth, cellHeight,
-      -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+    // The sheets slide across their cells: pin the body on the entity, not the cell.
+    const [ax, axStep, ay, ayStep] = spec.drawAnchor || [0, 0, 0, 0];
+    const left = -drawWidth * (0.5 + ax + (axStep * column));
+    const top = -drawHeight * (0.5 + ay + (ayStep * safeRow));
+    const lod = engine.getSpriteLod?.(image, cellWidth, drawWidth) || image;
+    const ratio = lod === image ? 1 : lod.width / (image.naturalWidth || image.width);
+    ctx.drawImage(lod, column * cellWidth * ratio, safeRow * cellHeight * ratio, cellWidth * ratio, cellHeight * ratio,
+      left, top, drawWidth, drawHeight);
     ctx.restore();
     return true;
   }
@@ -255,7 +261,7 @@
     pushTransient(engine, {
       key: `${enemy.isBoss ? 'bosses' : 'enemies'}/${enemy.type}`,
       stateName: enemy.isBoss ? 'defeat' : 'death_dissolve', x: enemy.x, y: enemy.y,
-      size: sprite?.size || enemy.radius * 2,
+      size: (sprite?.size || enemy.radius * 2) * (enemy.isBoss ? 1 : (engine.unitVisualScale || 1)),
       minSize: enemy.isBoss ? 52 : 26, duration: enemy.isBoss ? 1.4 : 0.8,
       rotation: sprite?.rotate ? facing + (sprite.rotationOffset || 0) : undefined,
       flipX: !sprite?.rotate && Math.cos(facing) < 0
@@ -293,8 +299,8 @@
     const result = baseSell.call(this, defense);
     if (result?.ok) pushTransient(this, {
       key: `towers/${defense.id}`, stateName: 'recycle', x: defense.x, y: defense.y,
-      size: TOWER_SPRITE_DATA[defense.id]?.size || 56, minSize: 26, duration: 0.7,
-      rotation: TOWER_SPRITE_DATA[defense.id]?.rotate ? defense.facingAngle || 0 : undefined
+      size: (TOWER_SPRITE_DATA[defense.id]?.size || 56) * (this.unitVisualScale || 1), minSize: 26, duration: 0.7,
+      flipX: this.isTowerMirrored?.(defense)
     });
     return result;
   };

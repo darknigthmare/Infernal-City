@@ -141,7 +141,8 @@ function loadGameModule(seed = {}) {
       WEAPONS_DATA,
       HERO_CLASSES,
       ACHIEVEMENTS,
-      GALLERY_ITEMS
+      GALLERY_ITEMS,
+      dlcPacks: DLC_PACKS
     };
   `;
   vm.runInContext(EXPANSION_SOURCE, context, { filename: 'expansion.v1.js' });
@@ -149,6 +150,7 @@ function loadGameModule(seed = {}) {
   vm.runInContext(CHARACTER_SOURCE, context, { filename: 'characters.v1.js' });
   vm.runInContext(VN_EXPANSION_SOURCE, context, { filename: 'vn-expansion.v1.js' });
   vm.runInContext(ADULT_SCENES_SOURCE, context, { filename: 'adult-scenes.v1.js' });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'dlc-packs.v1.js'), 'utf8'), context, { filename: 'dlc-packs.v1.js' });
   vm.runInContext(`${GAME_SOURCE}\n${exportHook}`, context, { filename: 'game.v9.js' });
 
   return {
@@ -638,7 +640,7 @@ test('la Tour monte sans retour avant le palier 10 puis restaure la vague suspen
 
 test('les defenses evoluent jusqu au niveau 3 sans double multiplication des degats', () => {
   const {
-    GameEngine, TOWER_TYPES, DEFENSE_MAX_LEVEL
+    GameEngine, TOWER_TYPES
   } = loadGameModule();
   const engine = createEngine(GameEngine);
   const defense = engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, 200, 200);
@@ -656,7 +658,7 @@ test('les defenses evoluent jusqu au niveau 3 sans double multiplication des deg
   assert.equal(levelTwo.requiresSpecialization, true);
   assert.equal(levelTwo.specializationOptions.length, 2);
   assert.equal(defense.damage, 23.25);
-  assert.equal(defense.range, 264);
+  assert.equal(defense.range, 303);
   assert.equal(defense.fireRate, 264);
   assert.equal(engine.getDefenseUpgradeCost(defense), 53);
 
@@ -671,9 +673,10 @@ test('les defenses evoluent jusqu au niveau 3 sans double multiplication des deg
 
   const levelThree = engine.upgradeDefense(defense);
   assert.equal(levelThree.ok, true);
-  assert.equal(defense.level, DEFENSE_MAX_LEVEL);
+  assert.equal(defense.level, engine.getDefenseMaxLevel());
+  assert.equal(engine.getDefenseMaxLevel(), 3);
   assert.equal(defense.damage, 43.2);
-  assert.equal(defense.range, 276);
+  assert.equal(defense.range, 317);
   assert.equal(defense.fireRate, 164);
   assert.equal(engine.getDefenseUpgradeCost(defense), null);
 });
@@ -1103,6 +1106,108 @@ test('la camera couvre toute la largeur puis cadre les quatre approches sur dema
   assert.match(indexSource, /id="short-landscape-notice"/);
   assert.match(GAME_SOURCE, /this\.requiresPortraitOrientation = false/);
   assert.match(GAME_SOURCE, /!this\.requiresPortraitOrientation/);
+});
+
+test('la citadelle, les niveaux et les unites partagent une echelle coherente', () => {
+  const { GameEngine, EXPANSION, TOWER_TYPES } = loadGameModule();
+  const engine = createEngine(GameEngine);
+  engine.battlefieldViewScale = 1.2;
+  Object.values(EXPANSION.worldLayouts).forEach(layout => {
+    engine.applyWorldLayout(layout.id, { force: true, repositionUnits: false });
+    const { x, y, radius } = engine.citadel;
+    assert.ok(radius * 2 >= engine.getUnitVisualSize(56, 0) * 8, `${layout.id}: la cité domine les tourelles`);
+    // The full silhouette stays on the authored plate.
+    const bounds = layout.approachBounds;
+    assert.ok(x - radius > bounds.minX && x + radius < bounds.maxX, layout.id);
+    assert.ok(y - radius > bounds.minY && y + radius < bounds.maxY, layout.id);
+    // Every layout keeps enough room to fortify around the larger footprint.
+    engine.placedTowers = [];
+    for (let index = 0; index < 20; index++) {
+      const angle = index * Math.PI / 10;
+      const spot = engine.findValidDefensePlacement(x + Math.cos(angle) * (radius + 40), y + Math.sin(angle) * (radius + 40));
+      assert.ok(spot, `${layout.id}: emplacement ${index}`);
+      engine.placedTowers.push(engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, spot.x, spot.y));
+    }
+  });
+
+  // Citadel weapons keep their authored reach, measured from the rampart.
+  engine.applyWorldLayout('convergence', { force: true, repositionUnits: false });
+  engine.projectiles = [];
+  engine.fireWeapon(engine.weapons.vulcan, { x: 900, y: 400 });
+  assert.equal(engine.projectiles[0].x, engine.citadel.x + engine.citadelOutset);
+
+  engine.camera.zoom = 1;
+  engine.resetBattlefieldCamera();
+  assert.equal(engine.camera.zoom, 1.5);
+});
+
+test('la cité se dégrade avec son intégrité et garde un repli sans image', () => {
+  const { GameEngine } = loadGameModule();
+  const engine = createEngine(GameEngine);
+  const keys = ['citadel_city', 'citadel_city_ruined', 'citadel_city_lights'];
+  engine.ctx = { save() {}, restore() {} };
+  engine.companionFxImages = Object.fromEntries(keys.map(key => [key, { key }]));
+  let calls = [];
+  engine.drawAtlasFrame = (image, data, frame, x, y, size, options) => {
+    if (image) calls.push({ key: image.key, src: data.src, alpha: options.alpha ?? 1 });
+    return Boolean(image);
+  };
+  const at = ratio => { calls = []; assert.equal(engine.drawCitadelCity(600, 400, 156, ratio), true); return calls; };
+  const lightsOf = list => list.find(call => call.key === 'citadel_city_lights').alpha;
+  assert.deepEqual(at(1).map(call => call.key), ['citadel_city', 'citadel_city_lights']);
+  const intactLights = lightsOf(calls);
+  at(0.5).forEach(call => assert.ok(fs.existsSync(path.join(ROOT, call.src)), call.src));
+  const half = calls.find(call => call.key === 'citadel_city_ruined').alpha;
+  assert.ok(half > 0.5 && half < 0.65);
+  assert.equal(at(0.1).find(call => call.key === 'citadel_city_ruined').alpha, 1);
+  assert.ok(lightsOf(calls) < intactLights * 0.5);
+  engine.companionFxImages = {};
+  assert.equal(engine.drawCitadelCity(600, 400, 156, 1), false);
+});
+
+test('les quatorze recherches du Bastion tiennent leur promesse et s’achètent dans l’ordre', () => {
+  const { GameEngine, dlcPacks } = loadGameModule();
+  const tree = dlcPacks.freeExpansions.flatMap(pack => pack.researchTree || []);
+  assert.equal(tree.length, 14);
+  const engine = createEngine(GameEngine);
+  engine.saveProgress = () => {};
+  engine.metaCoins = 5000;
+  engine.dlcResearchUnlocked = [];
+  engine.startNewGame({ difficulty: 'standard' });
+  const base = { hp: engine.citadel.maxHp, coins: engine.coins };
+  const defense = engine.createPlacedDefense({ ...engine.selectedTowerToBuild }, 200, 200);
+  engine.placedTowers = [defense];
+  const before = { ...defense, upgrade: engine.getDefenseUpgradeCost(defense), sale: engine.getDefenseSellValue(defense) };
+  const hit = () => { const hp = engine.citadel.hp; engine.damageCitadel(20); return hp - engine.citadel.hp; };
+
+  assert.equal(engine.purchaseResearch('res_aegis_capacitor'), false, 'le prérequis est exigé');
+  engine.metaCoins = 39;
+  assert.equal(engine.purchaseResearch('res_wall_plating'), false, 'le prix est exigé');
+  engine.metaCoins = 5000;
+  tree.forEach(node => assert.equal(engine.purchaseResearch(node.id), true, node.id));
+  assert.equal(engine.purchaseResearch('res_wall_plating'), false);
+  assert.equal(engine.metaCoins, 5000 - tree.reduce((sum, node) => sum + node.cost, 0));
+
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) <= 1, `${actual} ~ ${expected}`);
+  close(engine.citadel.maxHp, base.hp * 1.1);
+  close(defense.damage, before.damage * 1.06);
+  close(defense.range, before.range * 1.06);
+  close(defense.fireRate, before.fireRate / 1.06);
+  close(engine.getDefenseUpgradeCost(defense), before.upgrade * 0.9);
+  assert.equal(engine.getDefenseSellValue(defense), Math.floor(defense.investedCost * 0.7));
+  assert.ok(Math.abs(hit() - 17) < 1e-9);
+  engine.citadel.hp = engine.citadel.maxHp * 0.2;
+  assert.ok(Math.abs(hit() - 13.6) < 1e-9);
+  engine.frenzyMeter = 0;
+  engine.gainFrenzy(10);
+  assert.ok(Math.abs(engine.frenzyMeter - 11.5) < 1e-9);
+
+  engine.startNewGame({ difficulty: 'standard' });
+  close(engine.citadel.maxHp, base.hp * 1.1);
+  assert.equal(engine.coins, base.coins + 60);
+
+  engine.dailyChallenge = { id: 'test' };
+  tree.forEach(node => assert.equal(engine.hasResearch(node.id), false, `${node.id} reste neutre en défi quotidien`));
 });
 
 test('zoom ancre et pan borne preservent les coordonnees logiques', () => {
@@ -3725,4 +3830,43 @@ test('checkpoint et rotation replacent chaque tour dans une position tactique va
     });
     assert.equal(validation.ok, true, `rotation: ${validation.reason}`);
   });
+});
+
+test('les niveaux Prestige se débloquent par la recherche et ajoutent un module passif', () => {
+  const { GameEngine, TOWER_TYPES, DEFENSE_MAX_LEVEL } = loadGameModule();
+  const engine = createEngine(GameEngine);
+  const upgradeTo = level => { while (defense.level < level) assert.equal(engine.upgradeDefense(defense).ok, true); };
+  engine.coins = 100000;
+  engine.dlcResearchUnlocked = [];
+  const defense = engine.createPlacedDefense(TOWER_TYPES.vulcan_turret, 200, 200);
+  engine.placedTowers = [defense];
+  upgradeTo(3);
+  assert.equal(engine.upgradeDefense(defense).reason, 'max', 'sans recherche, le niveau 3 reste le plafond');
+
+  engine.dlcResearchUnlocked = ['res_prestige_iv'];
+  const three = { ...defense };
+  assert.equal(engine.upgradeDefense(defense).requiresModule, false);
+  assert.ok(defense.damage > three.damage && defense.range > three.range && defense.fireRate < three.fireRate);
+  assert.equal(engine.upgradeDefense(defense).reason, 'max');
+  assert.equal(engine.chooseDefensePrestigeModule(defense, 'egide').ok, false, 'module réservé au niveau 5');
+
+  engine.dlcResearchUnlocked.push('res_prestige_v');
+  assert.equal(engine.upgradeDefense(defense).requiresModule, true);
+  assert.equal(defense.level, DEFENSE_MAX_LEVEL);
+  const twin = { ...defense };
+  const base = defense.damage;
+  assert.equal(engine.chooseDefensePrestigeModule(defense, 'surcharge').ok, true);
+  assert.ok(Math.abs(defense.damage - base * 1.18) < 0.02);
+  assert.equal(engine.chooseDefensePrestigeModule(defense, 'egide').ok, false, 'choix définitif');
+
+  engine.placedTowers = [twin];
+  engine.chooseDefensePrestigeModule(twin, 'egide');
+  twin.hp = twin.maxHp / 2;
+  twin.disabledTimer = 1;
+  engine.updatePlacedTowers(0.25);
+  assert.ok(Math.abs(twin.disabledTimer - 0.5) < 1e-9);
+  assert.ok(twin.hp > twin.maxHp / 2);
+
+  engine.dailyChallenge = { id: 'daily' };
+  assert.equal(engine.getDefenseMaxLevel(), 3, 'le défi quotidien reste neutre');
 });

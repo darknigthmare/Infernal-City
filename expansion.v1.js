@@ -47,7 +47,7 @@
       previewSrc: terrainSrc,
       dailyEligible: false,
       clearBiomeOnSelect: true,
-      citadel: { x: 600, y: 400, radius: 76, facing: 'south' },
+      citadel: { x: 600, y: 400, radius: 156, facing: 'south' },
       // The native 1536 x 1024 plate maps uniformly to this 1800 x 1200
       // rectangle. Cardinal routes follow its four open entrances.
       approachBounds: bounds(-300, -200, 1500, 1000),
@@ -78,9 +78,9 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/infernal-city-approach-terrain.webp',
       previewSrc: 'assets/environment/infernal-city-approach-terrain.webp',
-      citadel: { x: 600, y: 400, radius: 76, facing: 'south' },
+      citadel: { x: 600, y: 400, radius: 156, facing: 'south' },
       approachBounds: bounds(-320, -320, 1520, 1120),
-      buildBounds: bounds(240, 140, 960, 660),
+      buildBounds: bounds(190, 70, 1010, 730),
       spawnRoutes: [
         route('convergence_north', 'north', point(600, -300), [
           point(600, -300), point(600, 40), point(530, 170), point(545, 285), point(600, 400)
@@ -105,7 +105,7 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/map-western-wall.webp',
       previewSrc: 'assets/environment/map-western-wall.webp',
-      citadel: { x: 140, y: 400, radius: 78, facing: 'east' },
+      citadel: { x: 140, y: 400, radius: 156, facing: 'east' },
       approachBounds: bounds(-120, -160, 1520, 960),
       buildBounds: bounds(235, 92, 1080, 708),
       spawnRoutes: [
@@ -132,7 +132,7 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/map-southern-watch.webp',
       previewSrc: 'assets/environment/map-southern-watch.webp',
-      citadel: { x: 600, y: 125, radius: 76, facing: 'south' },
+      citadel: { x: 600, y: 125, radius: 156, facing: 'south' },
       approachBounds: bounds(-180, -140, 1380, 1120),
       buildBounds: bounds(185, 215, 1015, 690),
       spawnRoutes: [
@@ -159,7 +159,7 @@
       world: { ...WORLD },
       terrainSrc: 'assets/environment/map-twin-rift.webp',
       previewSrc: 'assets/environment/map-twin-rift.webp',
-      citadel: { x: 165, y: 400, radius: 80, facing: 'east' },
+      citadel: { x: 165, y: 400, radius: 160, facing: 'east' },
       approachBounds: bounds(-120, -240, 1520, 1040),
       buildBounds: bounds(245, 105, 1060, 695),
       spawnRoutes: [
@@ -602,10 +602,10 @@
       active: {
         id: 'flame_vortex',
         name: 'Vortex Enflammé',
-        description: 'Crée un vortex ciblé qui attire les unités légères et applique des brûlures cumulables.',
+        description: 'Crée un vortex ciblé qui attire les unités légères et les brûle tant qu’elles y restent.',
         cooldownMs: 14000,
         targeting: 'ground_point',
-        effect: { radius: 145, durationMs: 6500, damagePerSecond: 72, pullStrength: 0.5, burnStacksPerSecond: 1 }
+        effect: { radius: 145, durationMs: 6500, damagePerSecond: 72, pullStrength: 0.5 }
       },
       ultimate: {
         id: 'phoenix_covenant',
@@ -623,7 +623,7 @@
       passive: {
         id: 'lunar_forecast',
         name: 'Prévision Lunaire',
-        description: 'Révèle la composition de la prochaine vague et augmente la portée des défenses contre les ennemis ralentis.',
+        description: 'Augmente de 14 % la portée des défenses contre les ennemis ralentis.',
         modifiers: { revealWavesAhead: 1, rangeVsSlowedMultiplier: 1.14 }
       },
       active: {
@@ -683,7 +683,7 @@
       active: {
         id: 'blood_pact',
         name: 'Pacte de Sang',
-        description: 'Sacrifie une part des points de vie d’une défense pour décupler ses tirs et lui donner du vol de vie.',
+        description: 'Sacrifie une part des points de vie d’une défense pour renforcer ses tirs et lui donner du vol de vie.',
         cooldownMs: 13000,
         targeting: 'defense',
         effect: { defenseHpCostPercent: 0.22, damageMultiplier: 1.75, fireRateMultiplier: 0.65, lifesteal: 0.18, durationMs: 7500 }
@@ -711,7 +711,7 @@
       {
         id: 'vulcan_suppressor',
         name: 'Doctrine Suppressive',
-        description: 'Des rafales larges marquent et ralentissent les unités légères au prix de dégâts directs.',
+        description: 'Des rafales larges ralentissent les cibles touchées au prix de dégâts directs.',
         modifiers: { damageMultiplier: 0.9, fireRateMultiplier: 0.82, rangeMultiplier: 1.2, slowMultiplier: 0.78 },
         traits: ['suppression_mark', 'light_enemy_slow', 'priority_runner']
       }
@@ -743,7 +743,7 @@
       {
         id: 'railgun_hunter',
         name: 'Pylône Chasseur',
-        description: 'Verrouille les unités aériennes ou d’artillerie et accélère après chaque élimination.',
+        description: 'Verrouille les unités aériennes ou d’artillerie, tire plus vite et frappe plus fort élites et Trônes.',
         modifiers: { damageMultiplier: 1.22, fireRateMultiplier: 0.9, rangeMultiplier: 1.18, eliteDamageMultiplier: 1.25 },
         traits: ['priority_flying', 'priority_artillery', 'kill_haste']
       }
@@ -961,7 +961,7 @@
         id: 'orbital_judgement',
         name: 'Jugement Zénithal',
         description: 'Un rayon prolongé suit l’ennemi le plus dangereux et augmente continuellement ses dégâts.',
-        modifiers: { damageMultiplier: 1.38, fireRateMultiplier: 1.22, trackingDurationMs: 4200, rampDamagePerSecond: 0.2 },
+        modifiers: { damageMultiplier: 1.38, fireRateMultiplier: 1.22, rampDamagePerSecond: 0.2 },
         traits: ['elite_tracking', 'focus_ramp', 'boss_hunter']
       },
       {

@@ -57,7 +57,11 @@
         ? entry.drawScale : 1;
       let approvedSpec = approvedSpecs.get(entry);
       if (!approvedSpec || approvedSpec.drawScale !== drawScale) {
-        approvedSpec = Object.freeze({ ...spec, drawScale });
+        // Where the body stands inside its cells: [x, x per column, y, y per row].
+        const drawAnchor = entry.drawScaleSha256 === entry.sha256 && Array.isArray(entry.drawAnchor)
+          && entry.drawAnchor.length === 4 && entry.drawAnchor.every(value => Number.isFinite(value) && Math.abs(value) < 0.5)
+          ? entry.drawAnchor : null;
+        approvedSpec = Object.freeze({ ...spec, drawScale, drawAnchor });
         approvedSpecs.set(entry, approvedSpec);
       }
       return approvedSpec;

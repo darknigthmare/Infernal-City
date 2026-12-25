@@ -24,12 +24,12 @@ test('all paid DLC Valkyries and Bosses are 18+ adults (2 Valkyries + 2 Bosses e
     assert.equal(dlc.heroines.length, 2, `${dlc.id} has 2 Valkyries`);
     for (const h of dlc.heroines) {
       assert.equal(h.isAdult, true);
-      assert.ok(h.age >= 18, `${h.name} age >= 18`);
+      assert.ok(h.age >= 27, `${h.name} age >= 27`);
     }
     assert.equal(dlc.bosses.length, 2, `${dlc.id} has 2 Bosses`);
     for (const b of dlc.bosses) {
       assert.equal(b.isAdult, true);
-      assert.ok(b.age >= 18, `${b.name} age >= 18`);
+      assert.ok(b.age >= 27, `${b.name} age >= 27`);
       assert.equal(b.phases.length, 3, `${b.name} has 3 phases`);
     }
     assert.equal(dlc.maps.length, 2);
@@ -42,5 +42,5 @@ test('reverse-TD POV boss expansion covers all 10 Thrones plus Leviathan', () =>
   assert.ok(reign);
   assert.equal(reign.modeType, 'reverse_tower_defense');
   assert.equal(reign.playableBosses.length, 11);
-  assert.equal(reign.totalSiegeMissions, 30);
+  assert.equal(reign.totalSiegeMissions, 33);
 });

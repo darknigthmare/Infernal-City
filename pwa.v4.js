@@ -52,6 +52,9 @@
     showStatus('offline', 'MODE HORS LIGNE', 'Le pack local permet de continuer la campagne et les modes déjà installés.');
   }
 
+  // La première installation prend aussi le contrôle : seul un remplacement justifie un rechargement.
+  let hadController = Boolean(navigator.serviceWorker.controller);
+
   window.addEventListener('load', async () => {
     try {
       const registration = await navigator.serviceWorker.register('./sw.js', {
@@ -72,6 +75,10 @@
 
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (reloading) return;
+        if (!hadController) {
+          hadController = true;
+          return;
+        }
         reloading = true;
         window.location.reload();
       });

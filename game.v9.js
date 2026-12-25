@@ -16,16 +16,30 @@ const BATTLEFIELD_WORLD_HEIGHT = 800;
 const BATTLEFIELD_SPAWN_VISUAL_GUTTER = 12;
 const BATTLEFIELD_PROJECTILE_PADDING = 120;
 const DEFENSE_MIN_SCREEN_HIT_DIAMETER = 44;
+// Human-scale units against a city-scale Citadel. The logical arena is unchanged:
+// sprites shrink and the default framing closes in by the same amount, so units
+// keep their on-screen size while the Citadel and the terrain grow around them.
+const UNIT_VISUAL_SCALE = 0.68;
+const BATTLEFIELD_PLAY_ZOOM = 1.5;
+// Weapon ranges and orbits were authored from the centre of a 76-unit Citadel.
+const CITADEL_AUTHORED_RADIUS = 76;
 const MIN_TOWER_SCREEN_SIZE = 30;
 const MIN_ENEMY_SCREEN_SIZE = 14;
 const MIN_BOSS_SCREEN_SIZE = 46;
-const MIN_HERO_SCREEN_SIZE = 46;
+// Below the boss floor: on a phone the commander must not outgrow the mini-bosses.
+const MIN_HERO_SCREEN_SIZE = 34;
 const SPAWN_GATE_WORLD_SIZE = 132;
 const SPAWN_GATE_SECTORS = ['north', 'east', 'south', 'west'];
 const GAMEPAD_DEADZONE = 0.18;
 const GAMEPAD_CAMERA_SPEED = 520;
 const GAMEPAD_CURSOR_SPEED = 280;
+// Mortier Plasma, Piège Inferno and Drone Laser: the defenses that burn (TOWER_TYPES[].type).
+const THERMAL_TOWER_TYPES = new Set(['plasma', 'fire', 'drone']);
 const SPECIALIST_ENEMY_TYPES = ['flying', 'bulwark', 'artillery', 'splitter'];
+const HAVEN_RADIO_IDS = [
+  'synthwave', 'gothic', 'industrial', 'chillwave', 'heavy',
+  'celestial', 'abyssal', 'flora', 'desert', 'arctic', 'brass'
+];
 const BOSS_PHASE_THRESHOLDS = [0.66, 0.33];
 const LAYOUT_TERRAIN_SOURCES = {
   convergence: 'assets/environment/infernal-city-approach-terrain.webp',
@@ -34,18 +48,20 @@ const LAYOUT_TERRAIN_SOURCES = {
   twin_rift: 'assets/environment/map-twin-rift.webp'
 };
 
-const CAMPAIGN_STORY_DISPATCHES = Object.freeze({
+const CAMPAIGN_STORY_DISPATCHES = Object.freeze({ four_gates: Object.freeze({
   1: 'Quatre Portes · Secteur 01 : les avant-gardes infernales sondent le périmètre d’Haven. Verrouillez les approches.',
   3: 'Relais de la Muraille : les meutes rapides contournent nos premiers bastions. Croisez les tirs de couverture.',
   5: 'Première brèche contenue : nos batteries tiennent, mais l’ennemi déploie déjà ses unités blindées sur les axes.',
   8: 'Alerte tactique Quatre Portes : signatures d’artillerie lourde repérées. Surveillez les tirs de siège longue portée.',
   10: 'Cœur du siège d’Haven : les lignes extérieures ploient sous la pression. Maintenez le réseau énergétique intact.',
   12: 'Assaut coordonné sur les quatre quadrants : aucune porte ne doit céder avant la relève de la garde.',
-  15: 'Climax des Quatre Portes : l’état-major infernal engage sa réserve souveraine. Toute la puissance d’Haven sur la brèche !',
-  16: 'Ouverture des Dix Trônes : au-delà des portes brisées, les seigneurs de guerre prennent personnellement le commandement.',
+  15: 'Dernier assaut des Quatre Portes : le Léviathan approche. Toute la puissance d’Haven sur la brèche !'
+}), ten_thrones: Object.freeze({
+  1: 'Ouverture des Dix Trônes : au-delà des portes brisées, les seigneurs de guerre prennent personnellement le commandement.',
+  11: 'Cinq Trônes repoussés, cinq encore debout. Les cours suivantes connaissent désormais nos lignes.',
   18: 'Protocole Dix Trônes : les régiments d’élite convergent vers la Citadelle. Optimisez chaque tourelle et chaque relais.',
   20: 'Assaut final des Dix Trônes : le dernier sceau vacille. Tenez Haven jusqu’à l’aube, Commandant.'
-});
+}) });
 
 // The expansion normally arrives from expansion.v1.js. This deliberately small
 // contract keeps the engine bootable when that optional data pack is blocked,
@@ -153,26 +169,26 @@ const DIFFICULTY_DATA = {
 
 // 20 Deployable Defense Towers & Traps
 const TOWER_TYPES = {
-  vulcan_turret: { id: 'vulcan_turret', name: 'Tourelle Minigun', icon: '🔫', cost: 30, damage: 15, fireRate: 300, range: 240, type: 'bullet', desc: 'Tirs cinétiques rapides.' },
-  plasma_mortar: { id: 'plasma_mortar', name: 'Mortier Plasma', icon: '🔮', cost: 60, damage: 40, fireRate: 900, range: 320, type: 'plasma', desc: 'Tirs d\'artillerie plasma à dégâts de zone.' },
-  railgun_pylon: { id: 'railgun_pylon', name: 'Pylône Railgun', icon: '⚡', cost: 90, damage: 110, fireRate: 1600, range: 420, type: 'rail', desc: 'Faisceaux laser transperçants à longue portée.' },
-  flame_trap: { id: 'flame_trap', name: 'Piège Inferno', icon: '🔥', cost: 45, damage: 6, fireRate: 100, range: 180, type: 'fire', desc: 'Cône continu de flammes incandescantes.' },
-  tesla_spire: { id: 'tesla_spire', name: 'Spire Tesla', icon: '⚡', cost: 75, damage: 35, fireRate: 700, range: 260, type: 'tesla', desc: 'Éclairs électriques se propageant entre démons.' },
-  cryo_cannon: { id: 'cryo_cannon', name: 'Canon Cryo', icon: '❄️', cost: 50, damage: 12, fireRate: 500, range: 250, type: 'cryo', desc: 'Ralentit et gèle les hordes démoniaques.' },
-  acid_trap: { id: 'acid_trap', name: 'Flaque d\'Acide', icon: '🧪', cost: 35, damage: 10, fireRate: 200, range: 150, type: 'acid', desc: 'Flaque corrosive rongeant l\'armure.' },
-  laser_drone: { id: 'laser_drone', name: 'Drone Laser', icon: '🛸', cost: 80, damage: 25, fireRate: 400, range: 300, type: 'drone', desc: 'Drone volant d\'attaque rapide.' },
+  vulcan_turret: { id: 'vulcan_turret', name: 'Tourelle Minigun', icon: '🔫', cost: 30, damage: 15, fireRate: 300, range: 275, type: 'bullet', desc: 'Tirs cinétiques rapides.' },
+  plasma_mortar: { id: 'plasma_mortar', name: 'Mortier Plasma', icon: '🔮', cost: 60, damage: 40, fireRate: 900, range: 370, type: 'plasma', desc: 'Tirs d\'artillerie plasma à dégâts de zone.' },
+  railgun_pylon: { id: 'railgun_pylon', name: 'Pylône Railgun', icon: '⚡', cost: 90, damage: 110, fireRate: 1600, range: 485, type: 'rail', desc: 'Faisceaux de particules transperçants à longue portée.' },
+  flame_trap: { id: 'flame_trap', name: 'Piège Inferno', icon: '🔥', cost: 45, damage: 6, fireRate: 100, range: 205, type: 'fire', desc: 'Cône continu de flammes incandescentes.' },
+  tesla_spire: { id: 'tesla_spire', name: 'Spire Tesla', icon: '⚡', cost: 75, damage: 35, fireRate: 700, range: 300, type: 'tesla', desc: 'Éclairs électriques se propageant entre démons.' },
+  cryo_cannon: { id: 'cryo_cannon', name: 'Canon Cryo', icon: '❄️', cost: 50, damage: 12, fireRate: 500, range: 290, type: 'cryo', desc: 'Obus cryogéniques : cible ralentie de 55 % pendant 2,8 s.' },
+  acid_trap: { id: 'acid_trap', name: 'Flaque d\'Acide', icon: '🧪', cost: 35, damage: 10, fireRate: 200, range: 170, type: 'acid', desc: 'Projette des flaques corrosives persistantes ; sans effet sur les volants.' },
+  laser_drone: { id: 'laser_drone', name: 'Drone Laser', icon: '🛸', cost: 80, damage: 25, fireRate: 400, range: 345, type: 'drone', desc: 'Drone volant d\'attaque rapide.' },
   landmine: { id: 'landmine', name: 'Mine Explosive', icon: '💣', cost: 25, damage: 150, fireRate: 0, range: 40, type: 'mine', desc: 'Détonne au contact du premier démon.' },
   aegis_barrier: { id: 'aegis_barrier', name: 'Barrière Aegis', icon: '🛡️', cost: 40, damage: 0, fireRate: 0, range: 60, type: 'barrier', hp: 300, desc: 'Mur de force bloquant les vagues.' },
-  gravity_well: { id: 'gravity_well', name: 'Puits de Gravité', icon: '🌀', cost: 100, damage: 20, fireRate: 800, range: 280, type: 'gravity', desc: 'Attire et compresse les monstres.' },
-  missile_pod: { id: 'missile_pod', name: 'Pod de Missiles', icon: '🚀', cost: 110, damage: 85, fireRate: 1200, range: 380, type: 'missile', desc: 'Roquettes explosives à dégâts de zone.' },
-  bio_siphon: { id: 'bio_siphon', name: 'Pique Siphon', icon: '💉', cost: 65, damage: 18, fireRate: 400, range: 200, type: 'siphon', desc: 'Vole la vie des monstres pour soigner la Citadelle.' },
-  magnet_drone: { id: 'magnet_drone', name: 'Drone Aimant', icon: '🧲', cost: 50, damage: 0, fireRate: 0, range: 400, type: 'magnet', desc: 'Attire automatiquement tous les Bio-Coins.' },
-  sawblade_turret: { id: 'sawblade_turret', name: 'Lance-Lames', icon: '⚙️', cost: 70, damage: 45, fireRate: 600, range: 260, type: 'saw', desc: 'Projette des scies perforant deux cibles.' },
-  emp_tower: { id: 'emp_tower', name: 'Tour EMP', icon: '📡', cost: 85, damage: 15, fireRate: 1400, range: 300, type: 'emp', desc: 'Onde de choc étourdissant les démons 2s.' },
-  orbital_beam: { id: 'orbital_beam', name: 'Canon Orbital', icon: '🛰️', cost: 150, damage: 250, fireRate: 2500, range: 500, type: 'orbital', desc: 'Rayon laser dévastateur descendu des cieux.' },
+  gravity_well: { id: 'gravity_well', name: 'Puits de Gravité', icon: '🌀', cost: 100, damage: 20, fireRate: 800, range: 320, type: 'gravity', desc: 'Attire et compresse les monstres.' },
+  missile_pod: { id: 'missile_pod', name: 'Pod de Missiles', icon: '🚀', cost: 110, damage: 85, fireRate: 1200, range: 435, type: 'missile', desc: 'Roquettes explosives à dégâts de zone.' },
+  bio_siphon: { id: 'bio_siphon', name: 'Pique Siphon', icon: '💉', cost: 65, damage: 18, fireRate: 400, range: 230, type: 'siphon', desc: 'Vole la vie des monstres pour soigner la Citadelle.' },
+  magnet_drone: { id: 'magnet_drone', name: 'Drone Aimant', icon: '🧲', cost: 50, damage: 0, fireRate: 0, range: 460, type: 'magnet', desc: 'Récupère les caisses et bonus tombés dans son rayon.' },
+  sawblade_turret: { id: 'sawblade_turret', name: 'Lance-Lames', icon: '⚙️', cost: 70, damage: 45, fireRate: 600, range: 300, type: 'saw', desc: 'Projette des scies perforant deux cibles.' },
+  emp_tower: { id: 'emp_tower', name: 'Tour EMP', icon: '📡', cost: 85, damage: 15, fireRate: 1400, range: 345, type: 'emp', desc: 'Onde de choc étourdissant les démons 2s.' },
+  orbital_beam: { id: 'orbital_beam', name: 'Canon Orbital', icon: '🛰️', cost: 150, damage: 250, fireRate: 2500, range: 575, type: 'orbital', desc: 'Rayon laser dévastateur descendu des cieux.' },
   napalm_mine: { id: 'napalm_mine', name: 'Mine Napalm', icon: '💥', cost: 45, damage: 100, fireRate: 0, range: 70, type: 'napalm', desc: 'Laisse une zone de feu persistant.' },
-  blood_shrine: { id: 'blood_shrine', name: 'Autel de Sang', icon: '🍷', cost: 95, damage: 30, fireRate: 500, range: 250, type: 'shrine', desc: 'Augmente les dégâts de la Valkyrie active.' },
-  sonic_cannon: { id: 'sonic_cannon', name: 'Canon Sonique', icon: '📢', cost: 75, damage: 22, fireRate: 750, range: 220, type: 'sonic', desc: 'Onde sonique repoussant les monstres.' }
+  blood_shrine: { id: 'blood_shrine', name: 'Autel de Sang', icon: '🍷', cost: 95, damage: 30, fireRate: 500, range: 290, type: 'shrine', desc: 'Augmente les dégâts de la Valkyrie active.' },
+  sonic_cannon: { id: 'sonic_cannon', name: 'Canon Sonique', icon: '📢', cost: 75, damage: 22, fireRate: 750, range: 255, type: 'sonic', desc: 'Onde sonique repoussant les monstres.' }
 };
 
 // Power-Up Drops
@@ -182,10 +198,15 @@ const POWERUP_TYPES = [
   { id: 'quad', icon: '⚡', name: 'DÉGÂTS QUADRUPLES', color: '#f59e0b' },
   { id: 'magnet', icon: '🧲', name: 'AIMANT TOTAL', color: '#a855f7' },
   { id: 'invincible', icon: '🛡️', name: 'BOUCLIER TOTAL', color: '#10b981' },
-  { id: 'frenzy', icon: '🔥', name: 'OVERDRIVE RECHARGE', color: '#ec4899' }
+  { id: 'frenzy', icon: '🔥', name: 'OVERDRIVE RECHARGÉ', color: '#ec4899' }
 ];
 
-const DEFENSE_MAX_LEVEL = 3;
+// Levels 4 and 5 are Prestige tiers, each unlocked by its own Bastion research.
+const DEFENSE_MAX_LEVEL = 5;
+const DEFENSE_PRESTIGE_MODULES = [
+  { id: 'surcharge', name: 'Noyau Surchargé', description: '+18 % dégâts et puissance auxiliaire' },
+  { id: 'egide', name: 'Noyau d’Égide', description: 'Répare 3 % de durabilité par seconde, neutralisations deux fois plus courtes' }
+];
 const DEFENSE_SELL_RATIO = 0.6;
 const DEFENSE_PLACEMENT_CLEARANCE = 8;
 const CITADEL_DEFENSE_CLEARANCE = 10;
@@ -196,9 +217,11 @@ const MAX_FLOATING_TEXTS = 240;
 const DEFENSE_LEVEL_STATS = {
   1: { damage: 1, range: 1, fireRate: 1, hp: 1, effect: 1 },
   2: { damage: 1.55, range: 1.1, fireRate: 0.88, hp: 1.45, effect: 1.5 },
-  3: { damage: 2.25, range: 1.2, fireRate: 0.76, hp: 2, effect: 2 }
+  3: { damage: 2.25, range: 1.2, fireRate: 0.76, hp: 2, effect: 2 },
+  4: { damage: 2.9, range: 1.26, fireRate: 0.7, hp: 2.6, effect: 2.3 },
+  5: { damage: 3.6, range: 1.32, fireRate: 0.65, hp: 3.2, effect: 2.6 }
 };
-const DEFENSE_UPGRADE_COST_MULTIPLIERS = { 1: 1.25, 2: 1.75 };
+const DEFENSE_UPGRADE_COST_MULTIPLIERS = { 1: 1.25, 2: 1.75, 3: 2.6, 4: 3.6 };
 const LOOT_CONFIG = { maxCrates: 32, maxPowerups: 32, lifetime: 20 };
 const SPRITE_ATLAS_COLUMNS = 4;
 const SPRITE_ATLAS_ROWS = 4;
@@ -224,27 +247,29 @@ const VN_NARRATIVE_CGS = {
 
 // OpenAI-authored defense atlases. Every row is one defense and every column
 // is a gameplay phase: idle, charge, fire and recoil/cooldown.
+// Defenses are painted in three-quarter view, standing on their base: they never
+// spin. `aims` is the side the barrel points to in the artwork (1 right, -1 left).
 const TOWER_SPRITE_DATA = {
-  vulcan_turret: { src: 'assets/animations/towers/tower-atlas-01.png', row: 0, size: 56, rotate: true },
-  plasma_mortar: { src: 'assets/animations/towers/tower-atlas-01.png', row: 1, size: 58, rotate: true },
-  railgun_pylon: { src: 'assets/animations/towers/tower-atlas-01.png', row: 2, size: 58, rotate: true },
+  vulcan_turret: { src: 'assets/animations/towers/tower-atlas-01.png', row: 0, size: 56, rotate: false, aims: -1 },
+  plasma_mortar: { src: 'assets/animations/towers/tower-atlas-01.png', row: 1, size: 58, rotate: false },
+  railgun_pylon: { src: 'assets/animations/towers/tower-atlas-01.png', row: 2, size: 58, rotate: false, aims: 1 },
   flame_trap: { src: 'assets/animations/towers/tower-atlas-01.png', row: 3, size: 48, rotate: false },
   tesla_spire: { src: 'assets/animations/towers/tower-atlas-02.png', row: 0, size: 58, rotate: false, ambient: true },
-  cryo_cannon: { src: 'assets/animations/towers/tower-atlas-02.png', row: 1, size: 58, rotate: true },
+  cryo_cannon: { src: 'assets/animations/towers/tower-atlas-02.png', row: 1, size: 58, rotate: false, aims: 1 },
   acid_trap: { src: 'assets/animations/towers/tower-atlas-02.png', row: 2, size: 48, rotate: false, ambient: true },
-  laser_drone: { src: 'assets/animations/towers/tower-atlas-02.png', row: 3, size: 54, rotate: true },
+  laser_drone: { src: 'assets/animations/towers/tower-atlas-02.png', row: 3, size: 54, rotate: false, aims: 1 },
   landmine: { src: 'assets/animations/towers/tower-atlas-03.png', row: 0, size: 44, rotate: false },
   aegis_barrier: { src: 'assets/animations/towers/tower-atlas-03.png', row: 1, size: 64, rotate: false, ambient: true },
   gravity_well: { src: 'assets/animations/towers/tower-atlas-03.png', row: 2, size: 58, rotate: false, ambient: true },
-  missile_pod: { src: 'assets/animations/towers/tower-atlas-03.png', row: 3, size: 58, rotate: true },
-  bio_siphon: { src: 'assets/animations/towers/tower-atlas-04.png', row: 0, size: 56, rotate: true },
+  missile_pod: { src: 'assets/animations/towers/tower-atlas-03.png', row: 3, size: 58, rotate: false, aims: 1 },
+  bio_siphon: { src: 'assets/animations/towers/tower-atlas-04.png', row: 0, size: 56, rotate: false },
   magnet_drone: { src: 'assets/animations/towers/tower-atlas-04.png', row: 1, size: 54, rotate: false, ambient: true },
-  sawblade_turret: { src: 'assets/animations/towers/tower-atlas-04.png', row: 2, size: 58, rotate: true },
+  sawblade_turret: { src: 'assets/animations/towers/tower-atlas-04.png', row: 2, size: 58, rotate: false },
   emp_tower: { src: 'assets/animations/towers/tower-atlas-04.png', row: 3, size: 58, rotate: false, ambient: true },
-  orbital_beam: { src: 'assets/animations/towers/tower-atlas-05.png', row: 0, size: 64, rotate: true },
+  orbital_beam: { src: 'assets/animations/towers/tower-atlas-05.png', row: 0, size: 64, rotate: false },
   napalm_mine: { src: 'assets/animations/towers/tower-atlas-05.png', row: 1, size: 46, rotate: false },
   blood_shrine: { src: 'assets/animations/towers/tower-atlas-05.png', row: 2, size: 62, rotate: false, ambient: true },
-  sonic_cannon: { src: 'assets/animations/towers/tower-atlas-05.png', row: 3, size: 58, rotate: true }
+  sonic_cannon: { src: 'assets/animations/towers/tower-atlas-05.png', row: 3, size: 58, rotate: false, aims: 1 }
 };
 
 // OpenAI-generated enemy animation rows. Collision radii remain gameplay-driven
@@ -305,6 +330,9 @@ const COMPANION_FX_SPRITE_DATA = {
   loot_crate: { src: 'assets/animations/fx/loot-crates-atlas.png', columns: 8, rows: 2, size: 36, fps: 10 },
   combat_fx: { src: 'assets/animations/fx/combat-fx-atlas.png', columns: 8, rows: 4, size: 64, fps: 16 },
   citadel_core: { src: 'assets/animations/citadel/citadel-core-atlas.png', columns: 8, rows: 2, size: 104, fps: 10 },
+  citadel_city: { src: 'assets/environment/citadel/haven-city.webp', columns: 1, rows: 1, size: 332, fps: 0 },
+  citadel_city_ruined: { src: 'assets/environment/citadel/haven-city-ruined.webp', columns: 1, rows: 1, size: 332, fps: 0 },
+  citadel_city_lights: { src: 'assets/environment/citadel/haven-city-lights.webp', columns: 1, rows: 1, size: 332, fps: 0 },
   citadel_bastion: { src: 'assets/animations/citadel/citadel-bastion-atlas.png', columns: 8, rows: 2, size: 230, fps: 8 },
   citadel_shield: { src: 'assets/animations/citadel/citadel-shield-atlas.png', columns: 8, rows: 2, size: 264, fps: 10 },
   powerups: { src: 'assets/animations/fx/powerups-atlas.png', columns: 8, rows: 6, size: 38, fps: 12 },
@@ -444,12 +472,26 @@ const HERO_CLASSES = {
   )
 };
 
+// The founding six show the power their kit really fires, not an older decoy blurb.
+Object.values(HERO_CLASSES).forEach(hero => {
+  const active = EXPANSION?.heroKits?.[hero.id]?.active;
+  if (!active) return;
+  hero.abilityName = active.name || hero.abilityName;
+  hero.abilityDesc = active.description || hero.abilityDesc;
+  hero.cooldown = Number(active.cooldownMs) / 1000 || hero.cooldown;
+});
+
+const BOSS_PATTERN_LABELS = Object.freeze({
+  aimed: 'tirs visés', summon: 'renforts', spiral: 'spirale de tirs',
+  ring: 'anneau de tirs', hazard: 'zones dangereuses', teleport: 'téléportation'
+});
+
 // Achievement definitions
 const ACHIEVEMENTS = [
   { id: 'first_blood', name: 'Premier Sang', desc: 'Éliminer votre premier démon.', unlocked: false, reward: 50 },
-  { id: 'wave_5', name: 'Vanguard Defender', desc: 'Survivre jusqu\'à la Vague 5.', unlocked: false, reward: 100 },
-  { id: 'wave_10', name: 'Master Sweeper', desc: 'Survivre jusqu\'à la Vague 10.', unlocked: false, reward: 200 },
-  { id: 'wave_15', name: 'Titan Slayer', desc: 'Survivre au Mega-Boss Léviathan à la Vague 15.', unlocked: false, reward: 500 },
+  { id: 'wave_5', name: 'Garde du Rempart', desc: 'Survivre jusqu\'à la Vague 5.', unlocked: false, reward: 100 },
+  { id: 'wave_10', name: 'Balayeur de Hordes', desc: 'Survivre jusqu\'à la Vague 10.', unlocked: false, reward: 200 },
+  { id: 'wave_15', name: 'Tombeur de Titan', desc: 'Vaincre le Titan Léviathan à la Vague 15.', unlocked: false, reward: 500 },
   { id: 'frenzy_master', name: 'Frénésie Totale', desc: 'Activer le Mode Overdrive 3 fois.', unlocked: false, reward: 150 },
   { id: 'super_weapon', name: 'Arsenal Suprême', desc: 'Faire évoluer une arme en Super-Arme.', unlocked: false, reward: 250 },
   { id: 'builder', name: 'Architecte de Citadelle', desc: 'Construire 10 tourelles de défense.', unlocked: false, reward: 150 },
@@ -1167,8 +1209,11 @@ class GameEngine {
     // Canvas pixels are only a viewport. Gameplay always stays in a fixed
     // 1200×800 logical arena, so rotating/resizing cannot teleport a distant
     // horde toward the Citadel or distort projectile trajectories.
-    this.canvas.width = newWidth;
-    this.canvas.height = newHeight;
+    // HiDPI screens get more canvas pixels; sizes and speeds expressed in screen
+    // pixels are multiplied by this ratio wherever they meet canvas pixels.
+    this.canvasPixelRatio = this.getCanvasPixelRatio?.() || 1;
+    this.canvas.width = Math.round(newWidth * this.canvasPixelRatio);
+    this.canvas.height = Math.round(newHeight * this.canvasPixelRatio);
     const layout = this.getWorldLayout();
     this.worldWidth = Number(layout.world?.width) || BATTLEFIELD_WORLD_WIDTH;
     this.worldHeight = Number(layout.world?.height) || BATTLEFIELD_WORLD_HEIGHT;
@@ -1178,8 +1223,8 @@ class GameEngine {
       this.buildCursor.x = this.citadel.x + 120;
       this.buildCursor.y = this.citadel.y;
     }
-    this.constrainBattlefieldCamera(newWidth, newHeight);
-    this.updateBattlefieldCameraControls(newWidth, newHeight);
+    this.constrainBattlefieldCamera(this.canvas.width, this.canvas.height);
+    this.updateBattlefieldCameraControls(this.canvas.width, this.canvas.height);
     requestAnimationFrame(() => this.syncMissionStatusPosition());
   }
 
@@ -1372,7 +1417,7 @@ class GameEngine {
     const metrics = this.getBattlefieldCameraMetrics(width, height);
     this.camera.x = this.citadel?.x ?? (metrics.worldWidth / 2);
     this.camera.y = this.citadel?.y ?? (metrics.worldHeight / 2);
-    this.camera.zoom = 1;
+    this.camera.zoom = BATTLEFIELD_PLAY_ZOOM;
     this.constrainBattlefieldCamera(width, height, metrics);
     this.updateBattlefieldCameraControls(width, height);
     return this.camera;
@@ -1421,8 +1466,9 @@ class GameEngine {
     let shakeX = 0;
     let shakeY = 0;
     if (!this.prefersReducedMotion && this.cameraShake > 0.1) {
-      shakeX = (Math.random() - 0.5) * 2 * this.cameraShake;
-      shakeY = (Math.random() - 0.5) * 2 * this.cameraShake;
+      const shake = 2 * this.cameraShake * (this.canvasPixelRatio || 1);
+      shakeX = (Math.random() - 0.5) * shake;
+      shakeY = (Math.random() - 0.5) * shake;
     }
     this.ctx.translate(view.screenCenterX + shakeX, view.screenCenterY + shakeY);
     this.ctx.scale(view.scale, view.scale);
@@ -1435,9 +1481,22 @@ class GameEngine {
     return Math.max(safeBaseSize, Math.max(0, Number(minScreenSize) || 0) / safeScale);
   }
 
+  get unitVisualScale() {
+    return UNIT_VISUAL_SCALE;
+  }
+
+  getUnitVisualSize(baseWorldSize, minScreenSize, scale) {
+    return this.getReadableWorldSize(baseWorldSize * UNIT_VISUAL_SCALE, minScreenSize, scale);
+  }
+
+  // Distance between the authored 76-unit Citadel and the current rampart.
+  get citadelOutset() {
+    return Math.max(0, (Number(this.citadel?.radius) || 0) - CITADEL_AUTHORED_RADIUS);
+  }
+
   getDefenseHitRadius(defense, view = this.getBattlefieldView()) {
     const collisionRadius = Math.max(26, (Number(defense?.radius) || 18) + 8);
-    const minScreenRadiusInWorld = (DEFENSE_MIN_SCREEN_HIT_DIAMETER / 2)
+    const minScreenRadiusInWorld = (DEFENSE_MIN_SCREEN_HIT_DIAMETER / 2) * (this.canvasPixelRatio || 1)
       / Math.max(0.01, Number(view?.scale) || 1);
     return Math.max(collisionRadius, minScreenRadiusInWorld);
   }
@@ -1459,7 +1518,7 @@ class GameEngine {
     const spawnViewScale = this.getBattlefieldView(
       this.canvas?.width || width,
       this.canvas?.height || height
-    ).scale;
+    ).scale / (this.canvasPixelRatio || 1);
     const spriteVisualRadius = this.getReadableWorldSize(
       baseVisualSize,
       isBossVisual ? MIN_BOSS_SCREEN_SIZE : MIN_ENEMY_SCREEN_SIZE,
@@ -1492,12 +1551,46 @@ class GameEngine {
     return { x: -offset, y: height / 2 };
   }
 
+  // Terrain assombri dont les bords se fondent dans le décor extérieur au lieu
+  // de s'arrêter net. Calculé une fois par carte.
+  featherGroundPlate(image) {
+    if (this.featheredPlate?.source === image) return this.featheredPlate.canvas;
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    const canvas = document.createElement?.('canvas');
+    const context = canvas?.getContext?.('2d');
+    if (!context?.createLinearGradient) return image;
+    canvas.width = width;
+    canvas.height = height;
+    context.drawImage(image, 0, 0, width, height);
+    context.fillStyle = 'rgba(1, 4, 12, 0.28)';
+    context.fillRect(0, 0, width, height);
+    context.globalCompositeOperation = 'destination-in';
+    [[width, 0, 0.07], [0, height, 0.07]].forEach(([x, y, edge]) => {
+      const fade = context.createLinearGradient(0, 0, x, y);
+      fade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      fade.addColorStop(edge, '#000');
+      fade.addColorStop(1 - edge, '#000');
+      fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      context.fillStyle = fade;
+      context.fillRect(0, 0, width, height);
+    });
+    this.featheredPlate = { source: image, canvas };
+    return canvas;
+  }
+
   syncMissionStatusPosition() {
     const header = document.getElementById('hud-header');
     const status = document.getElementById('mission-status-panel');
     if (!header || !status) return;
     const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
-    status.style.top = `${Math.max(76, headerBottom + 8)}px`;
+    const top = Math.max(76, headerBottom + 8);
+    status.style.top = `${top}px`;
+    const banner = document.getElementById('tactical-banner');
+    if (banner) banner.style.top = `${top}px`;
+    // La barre de boss se range sous les objectifs, jamais par-dessus.
+    const bossBar = document.getElementById('boss-hud-bar');
+    if (bossBar) bossBar.style.top = `${Math.max(top, Math.ceil(status.getBoundingClientRect().bottom) + 6)}px`;
   }
 
   preloadSpriteAsset(src, label) {
@@ -1598,6 +1691,30 @@ class GameEngine {
   getEffectiveShopUpgrade(key) {
     if (this.dailyChallenge) return 0;
     return Math.max(0, Number(this.shopUpgrades?.[key]) || 0);
+  }
+
+  hasResearch(id) {
+    return !this.dailyChallenge && Boolean(this.dlcResearchUnlocked?.includes(id));
+  }
+
+  purchaseResearch(id) {
+    const node = (DLC_PACKS.freeExpansions || []).flatMap(pack => pack.researchTree || []).find(entry => entry.id === id);
+    if (!Array.isArray(this.dlcResearchUnlocked)) this.dlcResearchUnlocked = [];
+    if (!node || this.dlcResearchUnlocked.includes(id) || (this.metaCoins || 0) < node.cost
+      || (node.requires && !this.dlcResearchUnlocked.includes(node.requires))) return false;
+    this.metaCoins -= node.cost;
+    this.dlcResearchUnlocked.push(id);
+    if (id === 'res_wall_plating' && this.hasResearch(id) && this.citadel) {
+      const boost = Math.round(this.citadel.maxHp * 0.1);
+      this.citadel.maxHp += boost;
+      this.citadel.hp += boost;
+    }
+    this.placedTowers.forEach(defense => this.applyDefenseLevelStats(defense, defense.level));
+    audio.playTowerUpgrade?.();
+    this.showFeedback(`Recherche débloquée : ${node.name}`, '#38bdf8');
+    this.saveProgress?.();
+    this.updateHUD();
+    return true;
   }
 
   isSideModeForPermanentProgression() {
@@ -1790,7 +1907,7 @@ class GameEngine {
     if (Number(checkpoint.version) !== RUN_CHECKPOINT_VERSION) return null;
     if (!DIFFICULTY_DATA[checkpoint.difficulty]) return null;
     const nextWave = Math.floor(Number(checkpoint.nextWave));
-    const checkpointCampaign = CHARACTER_EXPANSION?.campaigns?.[checkpoint.activeCampaignId];
+    const checkpointCampaign = this.getCampaignDefinition(checkpoint.activeCampaignId ?? null);
     const checkpointFinalWave = Number(checkpointCampaign?.finalWave) || CAMPAIGN_FINAL_WAVE;
     if (!Number.isFinite(nextWave) || nextWave < 2 || nextWave > checkpointFinalWave) return null;
     if (!Array.isArray(checkpoint.placedTowers) || !checkpoint.weapons || typeof checkpoint.weapons !== 'object') return null;
@@ -1834,6 +1951,7 @@ class GameEngine {
       const specialization = this.getDefenseSpecializationOptions(defense)
         .find(option => option.id === candidate.specializationId);
       if (specialization && level >= 2) defense.specializationId = specialization.id;
+      if (level >= 5 && DEFENSE_PRESTIGE_MODULES.some(option => option.id === candidate.prestigeModule)) defense.prestigeModule = candidate.prestigeModule;
       this.applyDefenseLevelStats(defense, level);
       defense.investedCost = Math.max(defense.baseCost, Math.min(1000000, Math.floor(Number(candidate.investedCost) || defense.baseCost)));
       defense.hp = Math.max(1, Math.min(defense.maxHp, Number(candidate.hp) || defense.maxHp));
@@ -2037,7 +2155,7 @@ class GameEngine {
           this.applyWorldLayout(this.selectedLayoutId, { force: true, repositionUnits: false });
         }
         if (Array.isArray(data.mapRotation)) this.setMapRotation(data.mapRotation);
-        this.activeCampaignId = CHARACTER_EXPANSION?.campaigns?.[data.activeCampaignId]
+        this.activeCampaignId = this.getCampaignDefinition(data.activeCampaignId ?? null)
           ? data.activeCampaignId
           : 'four_gates';
         this.defeatedBossIds = Array.isArray(data.defeatedBossIds)
@@ -2144,7 +2262,7 @@ class GameEngine {
         if (data.selectedHeroId && HERO_CLASSES[data.selectedHeroId] && HERO_CLASSES[data.selectedHeroId].unlocked !== false) {
           this.selectedHero = HERO_CLASSES[data.selectedHeroId];
         }
-        if (['synthwave', 'gothic', 'industrial', 'chillwave', 'heavy'].includes(data.radioStation)) {
+        if (HAVEN_RADIO_IDS.includes(data.radioStation)) {
           this.preferredRadioStation = data.radioStation;
         }
         audio.isMuted = data.sfxMuted === true;
@@ -2571,8 +2689,8 @@ class GameEngine {
     const cameraY = Math.max(-1, Math.min(1, axis(1) + dpadY));
     if (cameraX || cameraY) {
       this.panBattlefieldCameraBy(
-        -cameraX * GAMEPAD_CAMERA_SPEED * dt,
-        -cameraY * GAMEPAD_CAMERA_SPEED * dt
+        -cameraX * GAMEPAD_CAMERA_SPEED * dt * (this.canvasPixelRatio || 1),
+        -cameraY * GAMEPAD_CAMERA_SPEED * dt * (this.canvasPixelRatio || 1)
       );
     }
 
@@ -2588,11 +2706,11 @@ class GameEngine {
       };
       this.buildCursor.x = Math.max(
         buildBounds.minX,
-        Math.min(buildBounds.maxX, this.buildCursor.x + ((cursorX * GAMEPAD_CURSOR_SPEED * dt) / view.scale))
+        Math.min(buildBounds.maxX, this.buildCursor.x + ((cursorX * GAMEPAD_CURSOR_SPEED * dt * (this.canvasPixelRatio || 1)) / view.scale))
       );
       this.buildCursor.y = Math.max(
         buildBounds.minY,
-        Math.min(buildBounds.maxY, this.buildCursor.y + ((cursorY * GAMEPAD_CURSOR_SPEED * dt) / view.scale))
+        Math.min(buildBounds.maxY, this.buildCursor.y + ((cursorY * GAMEPAD_CURSOR_SPEED * dt * (this.canvasPixelRatio || 1)) / view.scale))
       );
       this.buildCursor.visible = true;
     }
@@ -2878,6 +2996,10 @@ class GameEngine {
   showCommanderComms(eventKey, customLine = '') {
     const panel = document.getElementById('comms-transmission');
     if (!panel) return;
+    // Téléphone : toujours au-dessus des commandes de combat, une ou deux rangées.
+    const controls = document.getElementById('tactical-controls')?.getBoundingClientRect?.();
+    const phone = window.innerWidth <= 640 && window.innerHeight > window.innerWidth;
+    if (panel.style) panel.style.bottom = phone && controls?.height ? `${Math.round(window.innerHeight - controls.top + 6)}px` : '';
     const hero = this.selectedHero || HERO_CLASSES.aria;
     const heroVoices = {
       aria: { deploy: 'Boucliers Aegis synchronisés. Aucune brèche ne passera.', overdrive: 'Formation serrée ! Puissance maximale sur Haven !', wave_clear: 'Périmètre intact. Consolidons nos lignes.' },
@@ -2890,8 +3012,8 @@ class GameEngine {
       aurelia: { deploy: 'Chaudières à pression nominale. Les tourelles tiendront.', overdrive: 'Plein régime sur tous les pistons du Bastion !', wave_clear: 'Réparations automatiques en cours.' },
       maris: { deploy: 'Marée montante sur le secteur. Prête à briser l’assaut.', overdrive: 'Que le raz-de-marée abyssal les emporte !', wave_clear: 'Les eaux se retirent, Haven tient bon.' },
       zahra: { deploy: 'Les Mille-Ciels guident nos tirs depuis la haute tour.', overdrive: 'Tempête solaire sur tout le périmètre !', wave_clear: 'L’horizon est dégagé.' },
-      mircalla: { deploy: 'Fils de soie tendus. Chaque intrus sera piégé.', overdrive: 'Danse macabre activée !', wave_clear: 'Le théâtre est silencieux.' },
-      isolde: { deploy: 'Lame froide, esprit clair. En position.', overdrive: 'Exécution implacable sur les cibles lourdes !', wave_clear: 'Menace écartée.' },
+      mircalla: { deploy: 'Mes sentinelles de porcelaine sont à leurs postes. Aucun tir ne passera.', overdrive: 'Que toute la maison de poupée s’éveille !', wave_clear: 'Le théâtre est silencieux.' },
+      isolde: { deploy: 'Ma voix porte jusqu’aux portes. Que l’ennemi écoute son requiem.', overdrive: 'Que le dernier chœur les brise !', wave_clear: 'Le silence revient. Je garde la note pour nos morts.' },
       hana: { deploy: 'Lame Kurogane prête. J’attends l’ouverture.', overdrive: 'Frappe éclair sans retenue !', wave_clear: 'Travail propre.' },
       freyja: { deploy: 'Givre du Nord déployé sur les chaussées.', overdrive: 'Blizzard absolu sur Haven !', wave_clear: 'Le froid retombe sur le secteur.' },
       vega: { deploy: 'Balises solaires actives. Aucune ombre ne m’échappe.', overdrive: 'Supernova tactique déclenchée !', wave_clear: 'Visibilité totale rétablie.' },
@@ -2920,9 +3042,10 @@ class GameEngine {
       const src = hero.activeSkin === 'alt' && hero.altAvatar ? hero.altAvatar : hero.avatar;
       if (src) avatar.src = src;
     }
-    const dispatchLine = (!customLine && eventKey === 'wave_start' && CAMPAIGN_STORY_DISPATCHES[this.wave])
-      ? CAMPAIGN_STORY_DISPATCHES[this.wave]
-      : '';
+    // Story lines belong to one campaign: other modes and the endless tail stay generic.
+    const tellsStory = !customLine && eventKey === 'wave_start'
+      && !this.isTowerMode && !this.dailyChallenge && !this.endlessMode && !this.activeBossHuntId;
+    const dispatchLine = (tellsStory && CAMPAIGN_STORY_DISPATCHES[this.activeCampaignId || 'four_gates']?.[this.wave]) || '';
     if (callsign) callsign.textContent = `${String(hero.name || 'VALKYRIE').toUpperCase()} // CANAL HAVEN`;
     if (lineNode) lineNode.textContent = customLine || dispatchLine || linesByEvent[eventKey] || linesByEvent.deploy;
     panel.dataset.tone = toneByEvent[eventKey] || 'cyan';
@@ -2962,6 +3085,7 @@ class GameEngine {
   isEnemyFlying(enemy) {
     if (!enemy) return false;
     if (enemy.type === 'flying' || EXPANSION?.enemyDefinitions?.[enemy.type]?.baseType === 'flying') return true;
+    if (!enemy.isBoss && enemy.traits?.includes('flying')) return true;
     const definition = this.getBossDefinition(enemy.bossDefinitionId || enemy.type);
     return definition?.traits?.includes('flying') === true;
   }
@@ -3007,9 +3131,9 @@ class GameEngine {
           this.futureCampaignSaveRaw ? `campagne v${this.futureCampaignSaveVersion || 'inconnue'}` : null,
           this.futureNarrativeSaveRaw ? 'progression narrative incompatible' : null
         ].filter(Boolean).join(' et ');
-        saveWarningMessage.textContent = `${protectedAreas} conservée sans modification. Exportez le backup brut avant toute réinitialisation.`;
+        saveWarningMessage.textContent = `${protectedAreas} conservée sans modification. Exportez la copie de secours avant toute réinitialisation.`;
       } else {
-        saveWarningMessage.textContent = 'La sauvegarde locale est partiellement invalide ou indisponible. Vous pouvez continuer sans checkpoint ou la réinitialiser explicitement.';
+        saveWarningMessage.textContent = 'La sauvegarde locale est partiellement invalide ou indisponible. Vous pouvez continuer sans point de contrôle ou la réinitialiser explicitement.';
       }
     }
     this.updateDifficultyDescription(selectedDifficulty);
@@ -3021,7 +3145,7 @@ class GameEngine {
     if (checkpoint) {
       const summary = document.getElementById('checkpoint-summary');
       if (summary) {
-        summary.textContent = `Vague ${checkpoint.nextWave} · Citadelle ${Math.ceil(checkpoint.citadelHp)} HP · ${this.formatRunTime(checkpoint.runElapsedSeconds)}`;
+        summary.textContent = `Vague ${checkpoint.nextWave} · Citadelle ${Math.ceil(checkpoint.citadelHp)} PV · ${this.formatRunTime(checkpoint.runElapsedSeconds)}`;
       }
     }
     this.resumeWasOffered = Boolean(checkpoint);
@@ -3035,7 +3159,7 @@ class GameEngine {
   }
 
   updateCampaignDescription(campaignId) {
-    const campaign = CHARACTER_EXPANSION?.campaigns?.[campaignId];
+    const campaign = this.getCampaignDefinition(campaignId);
     const description = document.getElementById('campaign-description');
     const objective = document.getElementById('campaign-objective');
     if (description) {
@@ -3170,7 +3294,7 @@ class GameEngine {
     if (this.canvas) {
       this.canvas.tabIndex = 0;
       this.canvas.setAttribute('role', 'application');
-      this.canvas.setAttribute('aria-label', 'Champ de bataille. Faites glisser ou utilisez W A S D pour déplacer la caméra. Utilisez la molette, un pincement, plus ou moins pour zoomer, et zéro pour tout cadrer. Un clic ou toucher bref construit ou gère une défense. Les flèches déplacent le curseur de construction.');
+      this.canvas.setAttribute('aria-label', 'Champ de bataille. Faites glisser ou utilisez Z Q S D (ou W A S D selon le clavier choisi) pour déplacer la caméra. Utilisez la molette, un pincement, plus ou moins pour zoomer, et zéro pour tout cadrer. Un clic ou toucher bref construit ou gère une défense. Les flèches déplacent le curseur de construction.');
       this.canvas.setAttribute('aria-keyshortcuts', 'B W A S D + - 0');
       this.cameraPointers = new Map();
       this.cameraGesture = null;
@@ -3487,6 +3611,16 @@ class GameEngine {
         this.triggerOverdrive();
         return;
       }
+      // E, not Q: the default ZQSD layout already pans the camera with Q.
+      if (!activeModal && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'e' || e.key === 'E')) {
+        e.preventDefault();
+        if (this.activeHeroTargeting) this.cancelHeroAbilityTargeting();
+        else {
+          this.triggerHeroAbility();
+          if (this.activeHeroTargeting) this.canvas?.focus?.({ preventScroll: true });
+        }
+        return;
+      }
 
       if (!activeModal && document.activeElement === this.canvas) {
         if (e.key === 'u' || e.key === 'U') {
@@ -3511,7 +3645,7 @@ class GameEngine {
 
       if (document.activeElement === this.canvas) {
         const view = this.getBattlefieldView();
-        const cameraStep = e.shiftKey ? 140 : 70;
+        const cameraStep = (e.shiftKey ? 140 : 70) * (this.canvasPixelRatio || 1);
         const cameraKey = e.key.toLowerCase();
         if (cameraKey === 'a') this.panBattlefieldCameraBy(cameraStep, 0);
         else if (cameraKey === 'd') this.panBattlefieldCameraBy(-cameraStep, 0);
@@ -3520,13 +3654,17 @@ class GameEngine {
         else {
           // Keep keyboard travel constant in screen pixels despite the long-range
           // tactical zoom used for the five-times-deeper approaches.
-          const step = (e.shiftKey ? 50 : 20) / Math.max(0.01, view.scale);
+          const step = ((e.shiftKey ? 50 : 20) * (this.canvasPixelRatio || 1)) / Math.max(0.01, view.scale);
           if (e.key === 'ArrowLeft') this.buildCursor.x -= step;
           else if (e.key === 'ArrowRight') this.buildCursor.x += step;
           else if (e.key === 'ArrowUp') this.buildCursor.y -= step;
           else if (e.key === 'ArrowDown') this.buildCursor.y += step;
           else if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
+            if (this.activeHeroTargeting) {
+              this.executeHeroAbilityAt(this.buildCursor.x, this.buildCursor.y);
+              return;
+            }
             const existingDefense = this.findPlacedDefenseAt(this.buildCursor.x, this.buildCursor.y);
             if (existingDefense) {
               this.openDefenseManagementModal(existingDefense);
@@ -3734,7 +3872,7 @@ class GameEngine {
       card.setAttribute('aria-label', `${t.name}, coût ${t.cost} Bio-Coins. ${t.desc}`);
       card.setAttribute('aria-pressed', String(isSelected));
       card.tabIndex = isSelected ? 0 : -1;
-      const iconPath = ['assets', 'icons', 'towers', `${t.id}.png`].join('/');
+      const iconPath = t.iconSrc || ['assets', 'icons', 'towers', `${t.id}.png`].join('/');
       card.innerHTML = `<span class="icon" aria-hidden="true"><img src="${iconPath}" alt="" decoding="async"></span><span class="tower-name">${t.name}</span><span class="cost">${t.cost}🪙</span>`;
       card.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -3802,7 +3940,7 @@ class GameEngine {
     const ariaModifiers = ariaPassive?.modifiers || {};
     const isInsideAriaAegis = ariaPassive
       && Math.hypot(x - this.citadel.x, y - this.citadel.y)
-        <= (Number(ariaModifiers.radius) || 250);
+        <= (Number(ariaModifiers.radius) || 250) + this.citadelOutset;
     const baseHp = Math.round(
       (towerType.hp || 180)
         * (isInsideAriaAegis ? (Number(ariaModifiers.defenseHpMultiplier) || 1.16) : 1)
@@ -3857,16 +3995,17 @@ class GameEngine {
     const specialization = this.getDefenseSpecializationOptions(defense)
       .find(option => option.id === defense?.specializationId);
     const modifiers = specialization?.modifiers || {};
+    const surcharge = level >= 5 && defense?.prestigeModule === 'surcharge' ? 1.18 : 1;
     return {
       level,
-      damage: Math.round(baseDamage * levelStats.damage * (Number(modifiers.damageMultiplier) || 1) * 100) / 100,
+      damage: Math.round(baseDamage * levelStats.damage * surcharge * (Number(modifiers.damageMultiplier) || 1) * (this.hasResearch('res_ballistics') ? 1.06 : 1) * 100) / 100,
       fireRate: baseFireRate > 0
-        ? Math.max(70, Math.round(baseFireRate * levelStats.fireRate * (Number(modifiers.fireRateMultiplier) || 1)))
+        ? Math.max(70, Math.round(baseFireRate * levelStats.fireRate * (Number(modifiers.fireRateMultiplier) || 1) / (this.hasResearch('res_overclock') ? 1.06 : 1)))
         : 0,
-      range: Math.round(baseRange * levelStats.range * (Number(modifiers.rangeMultiplier) || 1)),
+      range: Math.round(baseRange * levelStats.range * (Number(modifiers.rangeMultiplier) || 1) * (this.hasResearch('res_optics') ? 1.06 : 1)),
       maxHp: Math.round(baseMaxHp * levelStats.hp * (Number(modifiers.hpMultiplier) || 1)),
       radius: Math.max(12, Math.round(baseRadius * (Number(modifiers.widthMultiplier) || 1))),
-      effectPower: levelStats.effect * (Number(modifiers.effectMultiplier) || 1)
+      effectPower: Math.round(levelStats.effect * surcharge * (Number(modifiers.effectMultiplier) || 1) * 100) / 100
     };
   }
 
@@ -3934,11 +4073,23 @@ class GameEngine {
     return defense;
   }
 
+  getDefenseMaxLevel() {
+    return this.hasResearch('res_prestige_v') ? 5 : (this.hasResearch('res_prestige_iv') ? 4 : 3);
+  }
+
+  chooseDefensePrestigeModule(defense, moduleId) {
+    const module = DEFENSE_PRESTIGE_MODULES.find(option => option.id === moduleId);
+    if (!module || !defense || defense.level < 5 || defense.prestigeModule) return { ok: false };
+    defense.prestigeModule = module.id;
+    this.applyDefenseLevelStats(defense, defense.level);
+    return { ok: true, module };
+  }
+
   getDefenseUpgradeCost(defense) {
-    if (!defense || defense.level >= DEFENSE_MAX_LEVEL) return null;
+    if (!defense || defense.level >= this.getDefenseMaxLevel()) return null;
     const typeData = TOWER_TYPES[defense.id] || {};
     const baseCost = Number.isFinite(defense.baseCost) ? defense.baseCost : (Number(typeData.cost) || 0);
-    return Math.ceil(baseCost * DEFENSE_UPGRADE_COST_MULTIPLIERS[defense.level]);
+    return Math.ceil(baseCost * DEFENSE_UPGRADE_COST_MULTIPLIERS[defense.level] * (this.hasResearch('res_field_forge') ? 0.9 : 1));
   }
 
   getDefenseSellValue(defense) {
@@ -3946,7 +4097,7 @@ class GameEngine {
     const typeData = TOWER_TYPES[defense.id] || {};
     const baseCost = Number.isFinite(defense.baseCost) ? defense.baseCost : (Number(typeData.cost) || 0);
     const investedCost = Number.isFinite(defense.investedCost) ? Math.max(baseCost, defense.investedCost) : baseCost;
-    return Math.floor(investedCost * DEFENSE_SELL_RATIO);
+    return Math.floor(investedCost * (this.hasResearch('res_salvage') ? 0.7 : DEFENSE_SELL_RATIO));
   }
 
   upgradeDefense(defense) {
@@ -3967,6 +4118,7 @@ class GameEngine {
       cost,
       level: defense.level,
       requiresSpecialization: defense.pendingSpecialization,
+      requiresModule: defense.level >= 5 && !defense.prestigeModule,
       specializationOptions
     };
   }
@@ -4008,7 +4160,7 @@ class GameEngine {
 
     const isPassive = ['barrier', 'magnet', 'shrine'].includes(defense.type);
     const cadence = !isPassive && defense.fireRate > 0 ? `${(1000 / defense.fireRate).toFixed(2)} tirs/s` : 'Effet passif';
-    const durability = defense.type === 'barrier' ? `${Math.round(defense.hp)} / ${defense.maxHp} HP` : `${defense.maxHp} HP`;
+    const durability = defense.type === 'barrier' ? `${Math.round(defense.hp)} / ${defense.maxHp} PV` : `${defense.maxHp} PV`;
     const stats = [
       ['Dégâts', !isPassive && defense.damage > 0 ? `${Math.round(defense.damage * 100) / 100}` : '—'],
       ['Cadence', cadence],
@@ -4018,7 +4170,7 @@ class GameEngine {
     ];
 
     title.textContent = defense.name;
-    levelText.textContent = `Niveau ${defense.level} / ${DEFENSE_MAX_LEVEL}${defense.isStarter ? ' · Défense initiale' : ''}`;
+    levelText.textContent = `Niveau ${defense.level} / ${Math.max(defense.level, this.getDefenseMaxLevel())}${defense.isStarter ? ' · Défense initiale' : ''}`;
     statsContainer.replaceChildren();
     stats.forEach(([label, value]) => {
       const row = document.createElement('div');
@@ -4070,8 +4222,33 @@ class GameEngine {
         });
       }
     }
+    if (defense.level >= 5 && specializationOptions) {
+      const heading = document.createElement('p');
+      const selected = DEFENSE_PRESTIGE_MODULES.find(option => option.id === defense.prestigeModule);
+      heading.textContent = selected ? `Module Prestige : ${selected.name} — ${selected.description}` : 'Choisissez un module Prestige :';
+      specializationOptions.appendChild(heading);
+      if (!selected) {
+        DEFENSE_PRESTIGE_MODULES.forEach(option => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn-secondary';
+          button.dataset.prestigeModule = option.id;
+          button.textContent = `${option.name} — ${option.description}`;
+          button.addEventListener('click', () => {
+            if (!this.chooseDefensePrestigeModule(defense, option.id).ok) return;
+            audio.playTowerUpgrade?.();
+            this.showFeedback(`${defense.name} · ${option.name}`, '#fbbf24');
+            this.renderDefenseManagementModal(defense);
+            this.updateHUD();
+          });
+          specializationOptions.appendChild(button);
+        });
+      }
+    }
     investmentText.textContent = `Valeur investie : ${defense.investedCost} 🪙 · Revente : ${this.getDefenseSellValue(defense)} 🪙`;
-    status.textContent = '';
+    status.textContent = defense.level >= 3 && defense.level < DEFENSE_MAX_LEVEL && defense.level >= this.getDefenseMaxLevel() && !this.dailyChallenge
+      ? `Niveau ${defense.level + 1} : recherche Prestige à débloquer dans les extensions du QG.`
+      : '';
 
     const upgradeCost = this.getDefenseUpgradeCost(defense);
     upgradeButton.disabled = upgradeCost === null || this.coins < upgradeCost;
@@ -4133,6 +4310,12 @@ class GameEngine {
     if (result.requiresSpecialization) {
       this.renderDefenseManagementModal(defense);
       this.announce(`Choisissez une spécialisation pour ${defense.name}.`);
+      return;
+    }
+    if (result.requiresModule) {
+      this.renderDefenseManagementModal(defense);
+      this.announce(`Choisissez un module Prestige pour ${defense.name}.`);
+      document.querySelector('[data-prestige-module]')?.focus?.();
       return;
     }
     this.closeModal('defense-management-modal', false);
@@ -4249,7 +4432,7 @@ class GameEngine {
     const requestedDifficulty = options.difficulty || this.difficulty || 'standard';
     this.difficulty = DIFFICULTY_DATA[requestedDifficulty] ? requestedDifficulty : 'standard';
     const requestedCampaignId = options.campaignId || this.activeCampaignId || 'four_gates';
-    this.activeCampaignId = CHARACTER_EXPANSION?.campaigns?.[requestedCampaignId]
+    this.activeCampaignId = this.getCampaignDefinition(requestedCampaignId)
       ? requestedCampaignId
       : 'four_gates';
     if (!options.preserveCheckpoint) this.clearRunCheckpoint();
@@ -4267,7 +4450,9 @@ class GameEngine {
       this.dailyRetryAvailable = false;
     }
     this.resizeCanvas();
-    this.citadel.maxHp = Math.round((500 + (this.getEffectiveShopUpgrade('hpBonus') * 50)) * DIFFICULTY_DATA[this.difficulty].citadelHp);
+    this.resetBattlefieldCamera();
+    this.citadel.maxHp = Math.round((500 + (this.getEffectiveShopUpgrade('hpBonus') * 50)) * DIFFICULTY_DATA[this.difficulty].citadelHp
+      * (this.hasResearch('res_wall_plating') ? 1.1 : 1));
     this.citadel.hp = this.citadel.maxHp;
 
     this.endlessMode = false;
@@ -4287,7 +4472,7 @@ class GameEngine {
     this.score = 0;
     this.combatCombo = 0;
     this.combatComboTimer = 0;
-    this.coins = 400;
+    this.coins = 400 + (this.hasResearch('res_supply_depot') ? 60 : 0);
     this.xp = 0;
     this.level = 1;
     this.nextLevelXp = 100;
@@ -4536,8 +4721,8 @@ class GameEngine {
       '#10b981'
     );
     audio.playWaveClear?.();
-    if (this.dlcResearchUnlocked?.includes('res_repair_drones')) {
-      this.healCitadel(12);
+    if (this.hasResearch('res_repair_drones')) {
+      this.healCitadel(8);
     }
     if (!this.prefersReducedMotion && this.particles.length < 220) {
       this.particles.push({
@@ -4545,7 +4730,7 @@ class GameEngine {
         x: this.citadel.x,
         y: this.citadel.y,
         radius: 40,
-        maxRadius: 240,
+        maxRadius: 240 + this.citadelOutset,
         life: 0.55,
         maxLife: 0.55,
         color: '#10b981'
@@ -4738,7 +4923,7 @@ class GameEngine {
     if (ending) {
       ending.textContent = this.selectedHero.romanceOptIn && this.selectedHero.privateMomentUnlocked
         ? `${this.selectedHero.name} vous retrouve au sommet de Haven. Vos limites et votre signal d’arrêt sont confirmés une dernière fois ; la porte se referme sur un baiser choisi, puis l’épilogue se fond au noir.`
-        : `${this.selectedHero.name} vous rejoint au sommet de Haven. Votre victoire scelle une confiance entre égales, sans transformer le pacte militaire en promesse romantique.`;
+        : `${this.selectedHero.name} vous rejoint au sommet de Haven. Votre victoire scelle une confiance réciproque, sans transformer le pacte militaire en promesse romantique.`;
     }
     this.recordRunHistory({ victory: true });
     this.saveProgress();
@@ -4979,7 +5164,7 @@ class GameEngine {
     if (this.selectedHero?.id === 'isolde') {
       const modifiers = this.getHeroKit('isolde')?.passive?.modifiers || {};
       this.enemies.forEach(enemy => {
-        const isElite = enemy.isBoss || SPECIALIST_ENEMY_TYPES.includes(enemy.type);
+        const isElite = enemy.isBoss || this.isSpecialistEnemy(enemy);
         if (!isElite || enemy.hp / Math.max(1, enemy.maxHp) > Number(modifiers.healthThreshold || 0.5)) return;
         enemy.damageDebuffMultiplier = Math.min(
           Number(enemy.damageDebuffMultiplier) || 1,
@@ -4990,8 +5175,7 @@ class GameEngine {
     }
 
     if (this.abilityCooldownTimer > 0) {
-      const weatherCdMult = this.getActiveTacticalWeather?.() === 'ion_storm' ? 1.15 : 1.0;
-      this.abilityCooldownTimer -= dt * weatherCdMult;
+      this.abilityCooldownTimer -= dt * this.getWeatherAbilityRecharge();
       if (this.abilityCooldownTimer <= 0) {
         this.abilityCooldownTimer = 0;
         const btn = document.getElementById('btn-hero-skill');
@@ -5113,7 +5297,7 @@ class GameEngine {
     this.mercenaries.forEach((m, index) => {
       const prevAngle = Number.isFinite(m.angle) ? m.angle : (index * ((Math.PI * 2) / 3));
       m.angle = prevAngle + (dt * 0.42);
-      const patrolRadius = 125 + (index * 22);
+      const patrolRadius = 125 + this.citadelOutset + (index * 22);
       m.x = this.citadel.x + Math.cos(m.angle) * patrolRadius;
       m.y = this.citadel.y + Math.sin(m.angle) * patrolRadius;
       if (m.attackAnimationTimer > 0) m.attackAnimationTimer = Math.max(0, m.attackAnimationTimer - dt);
@@ -5154,8 +5338,8 @@ class GameEngine {
   updatePetDrones(dt) {
     this.petDrones.forEach((d) => {
       d.angle += dt * 1.5;
-      d.x = this.citadel.x + Math.cos(d.angle) * 90;
-      d.y = this.citadel.y + Math.sin(d.angle) * 90;
+      d.x = this.citadel.x + Math.cos(d.angle) * (90 + this.citadelOutset);
+      d.y = this.citadel.y + Math.sin(d.angle) * (90 + this.citadelOutset);
       if (d.attackAnimationTimer > 0) d.attackAnimationTimer = Math.max(0, d.attackAnimationTimer - dt);
 
       d.timer += dt * 1000;
@@ -5201,7 +5385,7 @@ class GameEngine {
       const rate = Math.max(60, wp.fireRate * (1 - rateBonus));
 
       if (this.weaponTimers[wp.id] >= rate) {
-        const target = this.findTarget(this.citadel.x, this.citadel.y, wp.range);
+        const target = this.findTarget(this.citadel.x, this.citadel.y, wp.range + this.citadelOutset);
         if (target) {
           this.fireWeapon(wp, target);
           this.weaponTimers[wp.id] = Math.max(0, this.weaponTimers[wp.id] - rate);
@@ -5210,6 +5394,13 @@ class GameEngine {
         }
       }
     });
+  }
+
+  // Legion ranks carry their role in `traits`; the founding units carry it in their type.
+  isSpecialistEnemy(enemy) {
+    return SPECIALIST_ENEMY_TYPES.includes(enemy?.type)
+      || Boolean(enemy?.traits?.includes('elite'))
+      || (enemy?.type !== 'brute' && Boolean(this.isHeavyEnemy(enemy)));
   }
 
   isHeavyEnemy(enemy) {
@@ -5351,8 +5542,10 @@ class GameEngine {
         t.animationTimer = Math.max(t.animationTimer || 0, 0.12);
         continue;
       }
+      const aegisCore = t.level >= 5 && t.prestigeModule === 'egide';
+      if (aegisCore && t.hp > 0) t.hp = Math.min(t.maxHp, t.hp + t.maxHp * 0.03 * dt);
       if (t.disabledTimer > 0) {
-        t.disabledTimer = Math.max(0, t.disabledTimer - dt);
+        t.disabledTimer = Math.max(0, t.disabledTimer - dt * (aegisCore ? 2 : 1));
         t.animationTimer = Math.max(t.animationTimer || 0, 0.12);
         continue;
       }
@@ -5393,6 +5586,12 @@ class GameEngine {
             groundOnly: true,
             sourceDefense: t
           });
+          const knockback = Number(specialization?.modifiers?.knockbackDistance) || 0;
+          if (knockback > 0) {
+            this.getEnemiesInRange(t.x, t.y, explosionRadius, t).forEach(enemy => {
+              this.displaceEnemy(enemy, t.x, t.y, knockback);
+            });
+          }
           t.remainingCharges--;
           if (t.remainingCharges <= 0 && Number(specialization?.modifiers?.rearmBetweenWaves) > 0) {
             t.remainingCharges = 0;
@@ -5547,7 +5746,7 @@ class GameEngine {
         this.particles.push({ type: 'rail_beam', x1: t.x, y1: t.y, x2: endX, y2: endY, life: 0.2, color: '#f59e0b' });
         [...this.enemies].forEach(e => {
           if (!this.canDefenseTargetEnemy(t, e)) return;
-          if (this.distToSegment({ x: e.x, y: e.y }, { x: t.x, y: t.y }, { x: endX, y: endY }) < e.radius + 12) {
+          if (this.distToSegment({ x: e.x, y: e.y }, { x: t.x, y: t.y }, { x: endX, y: endY }) < e.radius + (12 * (Number(modifiers.splashRadiusMultiplier) || 1))) {
             this.damageEnemyFromDefense(t, e, t.damage * mult);
             applyDirectLifesteal(t.damage * mult);
           }
@@ -5613,7 +5812,7 @@ class GameEngine {
       this.getEnemiesInRange(t.x, t.y, t.range, t).forEach(enemy => {
         const pullDistance = 32 * (Number(modifiers.pullStrengthMultiplier) || 1);
         this.displaceEnemy(enemy, t.x, t.y, pullDistance, -1);
-        enemy.gravityPulledUntil = this.animationClock + 2.8;
+        enemy.gravityPulledUntil = this.runElapsedSeconds + 2.8;
         this.damageEnemyFromDefense(t, enemy, t.damage * mult);
         applyDirectLifesteal(t.damage * mult);
       });
@@ -5639,7 +5838,13 @@ class GameEngine {
       });
     } else if (t.type === 'emp') {
       audio.playAbility();
-      this.getEnemiesInRange(t.x, t.y, t.range, t).forEach(enemy => {
+      const chainBonus = Math.floor(Number(modifiers.chainCountBonus) || 0);
+      const pulseTargets = this.getEnemiesInRange(t.x, t.y, t.range, t);
+      // A cascade jumps between a few close targets instead of pulsing the whole field.
+      (chainBonus > 0
+        ? pulseTargets.sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y)).slice(0, 2 + chainBonus)
+        : pulseTargets
+      ).forEach(enemy => {
         this.applyEnemyStun(enemy, 2 * (Number(modifiers.disableDurationMultiplier) || 1));
         this.damageEnemyFromDefense(t, enemy, t.damage * mult);
         applyDirectLifesteal(t.damage * mult);
@@ -5675,7 +5880,7 @@ class GameEngine {
       && enemy.markedTimer <= 0
       && !(
         this.selectedHero?.id === 'vega'
-        && Math.hypot(enemy.x - this.citadel.x, enemy.y - this.citadel.y) <= 260
+        && Math.hypot(enemy.x - this.citadel.x, enemy.y - this.citadel.y) <= 260 + this.citadelOutset
       )
     ) return false;
     return true;
@@ -5688,7 +5893,7 @@ class GameEngine {
       const weight = (priorities.length - index) * 1000;
       if (priority === enemy.type) score += weight;
       else if (priority === 'boss' && enemy.isBoss) score += weight;
-      else if (priority === 'heavy' && ['brute', 'bulwark'].includes(enemy.type)) score += weight;
+      else if (priority === 'heavy' && this.isHeavyEnemy(enemy)) score += weight;
     });
     return score;
   }
@@ -5780,6 +5985,9 @@ class GameEngine {
 
   fireWeapon(wp, target) {
     const angle = Math.atan2(target.y - this.citadel.y, target.x - this.citadel.x);
+    // Batteries fire from the rampart, not from the heart of the city.
+    const muzzleX = this.citadel.x + Math.cos(angle) * this.citadelOutset;
+    const muzzleY = this.citadel.y + Math.sin(angle) * this.citadelOutset;
     const damageMult = (this.quadDamageTimer > 0 ? 4 : 1) * this.getShrineDamageMultiplier();
     this.heroFacingAngle = angle;
     this.heroAnimationState = 'attack';
@@ -5787,25 +5995,27 @@ class GameEngine {
 
     if (wp.id === 'vulcan') {
       audio.playShoot();
-      this.projectiles.push({ x: this.citadel.x, y: this.citadel.y, vx: Math.cos(angle) * 750, vy: Math.sin(angle) * 750, damage: wp.damage * wp.level * damageMult, color: this.isOverdriveActive ? '#f59e0b' : '#00f0ff', radius: 4, type: 'bullet', pierce: wp.isEvolved ? 2 : 0 });
+      this.projectiles.push({ x: muzzleX, y: muzzleY, vx: Math.cos(angle) * 750, vy: Math.sin(angle) * 750, damage: wp.damage * wp.level * damageMult, color: this.isOverdriveActive ? '#f59e0b' : '#00f0ff', radius: 4, type: 'bullet', pierce: wp.isEvolved ? 2 : 0 });
     } else if (wp.id === 'plasma') {
       audio.playPlasma();
-      this.projectiles.push({ x: this.citadel.x, y: this.citadel.y, vx: Math.cos(angle) * 450, vy: Math.sin(angle) * 450, damage: wp.damage * wp.level * damageMult, color: '#a855f7', radius: 11, type: 'plasma_mortar', aoe: wp.isEvolved ? 150 : 85 });
+      this.projectiles.push({ x: muzzleX, y: muzzleY, vx: Math.cos(angle) * 450, vy: Math.sin(angle) * 450, damage: wp.damage * wp.level * damageMult, color: '#a855f7', radius: 11, type: 'plasma_mortar', aoe: wp.isEvolved ? 150 : 85 });
     } else if (wp.id === 'railgun') {
       audio.playRailgun();
-      const endX = this.citadel.x + Math.cos(angle) * wp.range;
-      const endY = this.citadel.y + Math.sin(angle) * wp.range;
-      this.particles.push({ type: 'rail_beam', x1: this.citadel.x, y1: this.citadel.y, x2: endX, y2: endY, life: 0.25, color: wp.isEvolved ? '#f59e0b' : '#00f0ff' });
+      // Odin's Lance really crosses the whole battlefield once a target is in range.
+      const reach = wp.isEvolved ? 1600 : wp.range;
+      const endX = muzzleX + Math.cos(angle) * reach;
+      const endY = muzzleY + Math.sin(angle) * reach;
+      this.particles.push({ type: 'rail_beam', x1: muzzleX, y1: muzzleY, x2: endX, y2: endY, life: 0.25, color: wp.isEvolved ? '#f59e0b' : '#00f0ff' });
       [...this.enemies].forEach(e => {
-        if (this.distToSegment({ x: e.x, y: e.y }, { x: this.citadel.x, y: this.citadel.y }, { x: endX, y: endY }) < e.radius + 14) {
+        if (this.distToSegment({ x: e.x, y: e.y }, { x: muzzleX, y: muzzleY }, { x: endX, y: endY }) < e.radius + 14) {
           this.damageEnemy(e, wp.damage * wp.level * damageMult);
         }
       });
     } else if (wp.id === 'flamethrower') {
       audio.playFlame();
       for (let i = 0; i < (wp.isEvolved ? 5 : 3); i++) {
-        const spread = (this.getRunRandom() - 0.5) * 0.4;
-        this.projectiles.push({ x: this.citadel.x, y: this.citadel.y, vx: Math.cos(angle + spread) * 320, vy: Math.sin(angle + spread) * 320, damage: wp.damage * wp.level * damageMult, color: wp.isEvolved ? '#38bdf8' : '#ff2a5f', radius: 6, life: 0.5, type: 'flame' });
+        const spread = (this.getRunRandom() - 0.5) * (wp.isEvolved ? 0.8 : 0.4);
+        this.projectiles.push({ x: muzzleX, y: muzzleY, vx: Math.cos(angle + spread) * 320, vy: Math.sin(angle + spread) * 320, damage: wp.damage * wp.level * damageMult, color: wp.isEvolved ? '#38bdf8' : '#ff2a5f', radius: 6, life: 0.5, type: 'flame' });
       }
     }
   }
@@ -5914,7 +6124,7 @@ class GameEngine {
     let radius = Number(stats.radius) || 14;
     let damage = Number(stats.damage) || 8;
     let color = '#ff2a5f';
-    let name = definition?.name || 'Démon Swarmer';
+    let name = definition?.name || 'Démon d’essaim';
     const bossTypes = ['vespera', 'carmilla', 'leviathan', 'hellwarden'];
     const isBoss = options.isBoss === true || bossTypes.includes(type) || Boolean(bossDefinition);
     let recruitableBossId = null;
@@ -5955,7 +6165,7 @@ class GameEngine {
         hp *= Number(modifiers.flyingHpMultiplier) || 1;
         speed *= Number(modifiers.flyingSpeedMultiplier) || 1;
       }
-      if (['brute', 'bulwark'].includes(type)) {
+      if (this.dailyChallenge ? ['brute', 'bulwark'].includes(type) : this.isHeavyEnemy({ type, traits: definition?.traits })) {
         hp *= Number(modifiers.heavyHpMultiplier) || 1;
         speed *= Number(modifiers.heavySpeedMultiplier) || 1;
       }
@@ -5967,6 +6177,10 @@ class GameEngine {
       damage *= this.getRunModifierProduct('artilleryDamageMultiplier');
     }
     if (Number.isFinite(options.hpMultiplier)) hp *= options.hpMultiplier;
+    if (isBoss && !this.activeBossHuntId && !this.dailyChallenge && !this.isTowerMode && !this.endlessMode) {
+      const scheduled = this.getCampaignDefinition()?.bossSchedule?.find?.(entry => entry.bossId === type && entry.wave === this.wave);
+      hp *= Number(scheduled?.hpMultiplier) || 1;
+    }
     const enemy = {
       x: start.x,
       y: start.y,
@@ -6293,7 +6507,7 @@ class GameEngine {
               );
             }
           }
-          this.addFloatingText(`-${impactDamage}`, defense.x, defense.y - 24, '#fca5a5');
+          this.addFloatingText(`-${Math.max(1, Math.round(impactDamage))}`, defense.x, defense.y - 24, '#fca5a5');
         });
         for (let defenseIndex = this.placedTowers.length - 1; defenseIndex >= 0; defenseIndex--) {
           const defense = this.placedTowers[defenseIndex];
@@ -6317,9 +6531,13 @@ class GameEngine {
 
       if (Math.hypot(this.citadel.x - b.x, this.citadel.y - b.y) < this.citadel.radius + b.radius) {
         if (!this.isOverdriveActive && this.invincibleTimer <= 0) {
-          this.damageCitadel(b.damage);
+          const volleyMultiplier = Number.isFinite(b.bossPhase)
+            ? (Number(this.getCampaignDefinition()?.citadelVolleyMultiplier) || 1)
+            : 1;
+          const impact = b.damage * volleyMultiplier;
+          this.damageCitadel(impact);
           audio.playHurtVoice();
-          this.addFloatingText(`-${b.damage}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+          this.addFloatingText(`-${Math.max(1, Math.round(impact))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
           this.updateHUD();
         }
         this.enemyBullets.splice(i, 1);
@@ -6444,8 +6662,8 @@ class GameEngine {
       result.affected = Math.round(shield);
     } else if (definition.id === 'nhalzara' && trigger === 'phase') {
       const angle = (phase * 2.399) % (Math.PI * 2);
-      boss.x = Math.max(50, Math.min(this.worldWidth - 50, this.citadel.x + Math.cos(angle) * 360));
-      boss.y = Math.max(50, Math.min(this.worldHeight - 50, this.citadel.y + Math.sin(angle) * 250));
+      boss.x = Math.max(50, Math.min(this.worldWidth - 50, this.citadel.x + Math.cos(angle) * (360 + this.citadelOutset)));
+      boss.y = Math.max(50, Math.min(this.worldHeight - 50, this.citadel.y + Math.sin(angle) * (250 + this.citadelOutset)));
       boss.telegraphTimer = Math.max(Number(boss.telegraphTimer) || 0, 1.1);
       result.affected = 1;
     } else if (definition.id === 'astarra' && (trigger === 'phase' || boss.patternIndex % 2 === 0)) {
@@ -6461,7 +6679,10 @@ class GameEngine {
         label: 'AURA DE BRAISE'
       });
       result.affected = 1;
-    } else if (definition.id === 'umbrael' && (trigger === 'phase' || boss.patternIndex % 2 === 1)) {
+    } else if (definition.id === 'umbrael' && (trigger === 'phase'
+      || (boss.patternIndex % 2 === 1 && !(boss.stealthTimer > 0) && !(boss.veilCooldown > 0)))) {
+      // The veil always lifts for a few seconds: she must stay hittable between two volleys.
+      boss.veilCooldown = 3.4;
       boss.stealthTimer = Math.max(Number(boss.stealthTimer) || 0, 1.8 + (phase * 0.65));
       boss.markedTimer = 0;
       result.affected = 1;
@@ -6471,7 +6692,7 @@ class GameEngine {
           x: defense.x,
           y: defense.y,
           radius: 72 + (phase * 9),
-          damage: 9 + (phase * 4),
+          damage: 6 + (phase * 2),
           life: 5.5 + index,
           tickTimer: 0,
           color: boss.color,
@@ -6613,6 +6834,8 @@ class GameEngine {
       }
       if (e.stealthTimer > 0) {
         e.stealthTimer = Math.max(0, e.stealthTimer - dt);
+      } else if (e.veilCooldown > 0) {
+        e.veilCooldown = Math.max(0, e.veilCooldown - dt);
       }
       if (e.ccImmunityTimer > 0) e.ccImmunityTimer = Math.max(0, e.ccImmunityTimer - dt);
       if (e.stunTimer > 0) {
@@ -6631,7 +6854,8 @@ class GameEngine {
         e.convertedTimer -= dt;
         e.convertedAttackTimer = Math.max(0, (e.convertedAttackTimer || 0) - dt);
         const hostile = this.enemies
-          .filter(candidate => candidate !== e && !candidate.dead && candidate.convertedTimer <= 0)
+          .filter(candidate => candidate !== e && !candidate.dead && !(candidate.convertedTimer > 0)
+            && Math.hypot(candidate.x - e.x, candidate.y - e.y) <= 260)
           .sort((left, right) => (
             Math.hypot(left.x - e.x, left.y - e.y) - Math.hypot(right.x - e.x, right.y - e.y)
           ))[0];
@@ -6765,7 +6989,7 @@ class GameEngine {
               );
               this.damageCitadel(dmg);
               audio.playHurtVoice();
-              this.addFloatingText(`-${dmg}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+              this.addFloatingText(`-${Math.max(1, Math.round(dmg))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
               this.updateHUD();
             }
             e.contactTimer = e.isLeviathan ? 0.65 : 0.9;
@@ -6781,7 +7005,7 @@ class GameEngine {
           );
           this.damageCitadel(dmg);
           audio.playHurtVoice();
-          this.addFloatingText(`-${dmg}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
+          this.addFloatingText(`-${Math.max(1, Math.round(dmg))}`, this.citadel.x, this.citadel.y - 30, '#ff2a5f');
           this.updateHUD();
         }
         this.createExplosion(e.x, e.y, 25, 0);
@@ -6859,7 +7083,7 @@ class GameEngine {
         this.fireAimedBossVolley(boss, 3, 0.16, speed, damage);
       } else if (authoredPattern.type === 'teleport') {
         const angle = (boss.patternIndex * 2.399) % (Math.PI * 2);
-        const radius = 250 + ((boss.patternIndex % 3) * 55);
+        const radius = 250 + this.citadelOutset + ((boss.patternIndex % 3) * 55);
         boss.x = Math.max(40, Math.min(this.worldWidth - 40, this.citadel.x + Math.cos(angle) * radius));
         boss.y = Math.max(40, Math.min(this.worldHeight - 40, this.citadel.y + Math.sin(angle) * radius));
         boss.telegraphTimer = 0.45;
@@ -6870,8 +7094,8 @@ class GameEngine {
           .sort((left, right) => (right.investedCost || 0) - (left.investedCost || 0))[0];
         const fallbackAngle = boss.patternIndex * 1.73;
         this.bossHazards.push({
-          x: hazardTarget?.x || this.citadel.x + Math.cos(fallbackAngle) * 170,
-          y: hazardTarget?.y || this.citadel.y + Math.sin(fallbackAngle) * 170,
+          x: hazardTarget?.x || this.citadel.x + Math.cos(fallbackAngle) * (170 + this.citadelOutset),
+          y: hazardTarget?.y || this.citadel.y + Math.sin(fallbackAngle) * (170 + this.citadelOutset),
           radius: 78 + (phase * 12),
           damage: Math.max(8, Math.round(damage * 0.55)),
           life: 4.2,
@@ -7024,6 +7248,9 @@ class GameEngine {
   }
 
   updateBossHazards(dt) {
+    this.placedTowers.forEach(defense => {
+      if (defense.hazardGraceTimer > 0) defense.hazardGraceTimer -= dt;
+    });
     for (let index = this.bossHazards.length - 1; index >= 0; index--) {
       const hazard = this.bossHazards[index];
       hazard.life -= dt;
@@ -7033,6 +7260,9 @@ class GameEngine {
         this.placedTowers.slice().forEach(defense => {
           if (Math.hypot(defense.x - hazard.x, defense.y - hazard.y) > hazard.radius + defense.radius) return;
           if (defense.ultimateInvulnerableTimer > 0) return;
+          // Overlapping zones do not stack: a dense battery is worn down, not erased.
+          if (defense.hazardGraceTimer > 0) return;
+          defense.hazardGraceTimer = 0.55;
           defense.hp -= hazard.damage;
           this.addFloatingText(
             `${hazard.label || 'MIASME'} -${hazard.damage}`,
@@ -7079,9 +7309,8 @@ class GameEngine {
     if (!this.citadel || !Number.isFinite(amount) || amount <= 0) return 0;
     const before = Math.max(0, Number(this.citadel.hp) || 0);
     const minimumHp = Number.isFinite(options.minimumHp) ? Math.max(0, options.minimumHp) : 0;
-    const effectiveAmount = this.dlcResearchUnlocked?.includes('res_aegis_capacitor')
-      ? amount * 0.88
-      : amount;
+    const lastStand = this.hasResearch('res_last_bastion') && before < this.citadel.maxHp * 0.3;
+    const effectiveAmount = amount * (this.hasResearch('res_aegis_capacitor') ? 0.85 : 1) * (lastStand ? 0.8 : 1);
     this.citadel.hp = Math.max(minimumHp, before - effectiveAmount);
     const damage = Math.max(0, before - this.citadel.hp);
     if (damage > 0) {
@@ -7172,6 +7401,10 @@ class GameEngine {
     );
   }
 
+  getSynergyDamageMultiplier() {
+    return this.hasResearch('res_synergy_amp') ? 1.1 : 1;
+  }
+
   damageEnemyFromDefense(defense, enemy, amount) {
     if (!defense) {
       this.damageEnemy(enemy, amount);
@@ -7204,8 +7437,8 @@ class GameEngine {
     }
     if (defense.type === 'acid' && enemy.traits?.includes('acid_resistant')) adjustedDamage *= 0.55;
     if (this.isEnemyFlying(enemy)) adjustedDamage *= Number(modifiers.flyingDamageMultiplier) || 1;
-    if (enemy.isBoss) adjustedDamage *= Number(modifiers.eliteDamageMultiplier) || 1;
-    if (['brute', 'bulwark'].includes(enemy.type)) {
+    if (enemy.isBoss || this.isSpecialistEnemy(enemy)) adjustedDamage *= Number(modifiers.eliteDamageMultiplier) || 1;
+    if (this.isHeavyEnemy(enemy)) {
       adjustedDamage *= Number(modifiers.heavyDamageMultiplier) || 1;
     }
     let ignoreShield = false;
@@ -7233,6 +7466,7 @@ class GameEngine {
       && ['plasma', 'orbital'].includes(defense.type)
       && (
         enemy.type === 'umbrael'
+        || enemy.traits?.includes('shadow')
         || this.getBossDefinition(enemy.type)?.traits?.includes('shadow')
         || enemy.markedTimer > 0
       )
@@ -7262,16 +7496,19 @@ class GameEngine {
       enemy.armorBreakTimer = 4;
     }
 
-    // Elemental Tower Synergy Matrix (Choc Thermique, Tempête Magnétique, Embrasement Toxique)
+    // Elemental Tower Synergy Matrix (Choc Thermique, Tempête Magnétique, Embrasement Toxique).
+    // Timed on the run clock: the animation clock stands still under reduced motion.
+    const clock = this.runElapsedSeconds || 0;
     if (['acid', 'siphon'].includes(defense.type)) {
-      enemy.bioCorrodedUntil = this.animationClock + 3.2;
+      enemy.bioCorrodedUntil = clock + 3.2;
     }
-    const synergyReady = (this.animationClock - (enemy.lastSynergyTime || -9)) > 1.2;
+    const synergyReady = (clock - (enemy.lastSynergyTime ?? -9)) > 1.2;
     if (synergyReady) {
-      const isThermal = ['plasma', 'mortar', 'flame', 'flamethrower', 'laser'].includes(defense.type);
+      // The daily contract keeps its original rules: only plasma reacted there.
+      const isThermal = this.dailyChallenge ? defense.type === 'plasma' : THERMAL_TOWER_TYPES.has(defense.type);
       const isChilled = (enemy.slowTimer > 0) || (this.freezeTimer > 0);
-      const isGravPulled = (enemy.gravityPulledUntil || 0) > this.animationClock;
-      const isBioCorroded = (enemy.bioCorrodedUntil || 0) > this.animationClock;
+      const isGravPulled = (enemy.gravityPulledUntil || 0) > clock;
+      const isBioCorroded = (enemy.bioCorrodedUntil || 0) > clock;
       let synergyLabel = '';
       let synergyColor = '';
       let synergyId = '';
@@ -7294,11 +7531,12 @@ class GameEngine {
       }
 
       if (synergyLabel) {
-        if (this.dlcResearchUnlocked?.includes('res_synergy_amp')) adjustedDamage *= 1.1;
-        enemy.lastSynergyTime = this.animationClock;
+        adjustedDamage *= this.getSynergyDamageMultiplier();
+        enemy.lastSynergyTime = clock;
+        enemy.lastSynergyId = synergyId;
         audio.playSynergyCombo?.();
-        if ((this.animationClock - (this.lastSynergyBannerClock || -9)) > 1.4) {
-          this.lastSynergyBannerClock = this.animationClock;
+        if (Math.abs(clock - (this.lastSynergyBannerClock ?? -9)) > 1.4) {
+          this.lastSynergyBannerClock = clock;
           this.addFloatingText?.(synergyLabel, enemy.x, enemy.y - 26, synergyColor);
         }
         if (!this.prefersReducedMotion && this.particles.length < 220) {
@@ -7383,7 +7621,7 @@ class GameEngine {
     if (
       this.selectedHero?.id === 'freyja'
       && enemy.slowTimer > 0
-      && ['brute', 'bulwark'].includes(enemy.type)
+      && this.isHeavyEnemy(enemy)
     ) {
       const modifiers = this.getHeroKit('freyja')?.passive?.modifiers || {};
       const maximumStacks = Number(modifiers.maximumStacks) || 4;
@@ -7551,8 +7789,8 @@ class GameEngine {
     if (grantsPermanentProgress && this.mutantsKilled >= 1) this.unlockAchievement('first_blood');
     if (grantsPermanentProgress && enemy.isLeviathan) this.unlockAchievement('wave_15');
 
-    const isHeavy = ['brute', 'bulwark'].includes(enemy.type);
-    const isElite = enemy.isBoss || isHeavy || SPECIALIST_ENEMY_TYPES.includes(enemy.type);
+    const isHeavy = this.isHeavyEnemy(enemy);
+    const isElite = enemy.isBoss || isHeavy || this.isSpecialistEnemy(enemy);
     const vesperaPassive = this.selectedHero?.id === 'vespera'
       ? this.getHeroKit('vespera')?.passive
       : null;
@@ -7575,7 +7813,7 @@ class GameEngine {
       const modifiers = this.getHeroKit('maris')?.passive?.modifiers || {};
       const distance = Math.hypot(enemy.x - this.citadel.x, enemy.y - this.citadel.y);
       if (
-        distance >= (Number(modifiers.minimumDistance) || 360)
+        distance >= (Number(modifiers.minimumDistance) || 360) + this.citadelOutset
         && this.getRunRandom() < (Number(modifiers.coinChance) || 0.28)
       ) {
         const corsairShare = Number(modifiers.coinReward) || 4;
@@ -7713,7 +7951,7 @@ class GameEngine {
           .find(option => option.id === shrine.specializationId);
         return multiplier * (Number(specialization?.modifiers?.ultimateChargeMultiplier) || 1);
       }, 1);
-    this.frenzyMeter = Math.min(this.maxFrenzyMeter, this.frenzyMeter + (amount * chargeMultiplier));
+    this.frenzyMeter = Math.min(this.maxFrenzyMeter, this.frenzyMeter + (amount * chargeMultiplier * (this.hasResearch('res_frenzy_core') ? 1.15 : 1)));
     if (this.frenzyMeter >= this.maxFrenzyMeter) {
       this.announce('Overdrive prêt. Appuyez sur F ou utilisez le bouton Overdrive.');
     }
@@ -7736,7 +7974,7 @@ class GameEngine {
 
   activatePowerup(p) {
     audio.playPickup();
-    this.addFloatingText(`POWER-UP · ${String(p.name || '').toUpperCase()}`, this.citadel.x, this.citadel.y - 60, p.color);
+    this.addFloatingText(`BONUS · ${String(p.name || '').toUpperCase()}`, this.citadel.x, this.citadel.y - 60, p.color);
     if (!this.prefersReducedMotion && this.particles.length < 220) {
       this.particles.push({
         type: 'gravity_ring',
@@ -7919,13 +8157,14 @@ class GameEngine {
     } else if (heroId === 'selene') {
       const angle = Math.atan2(targetY - this.citadel.y, targetX - this.citadel.x);
       const end = {
-        x: this.citadel.x + Math.cos(angle) * (Number(effect.length) || 560),
-        y: this.citadel.y + Math.sin(angle) * (Number(effect.length) || 560)
+        x: this.citadel.x + Math.cos(angle) * ((Number(effect.length) || 560) + this.citadelOutset),
+        y: this.citadel.y + Math.sin(angle) * ((Number(effect.length) || 560) + this.citadelOutset)
       };
       this.enemies.forEach(enemy => {
         if (this.distToSegment(enemy, this.citadel, end) <= enemy.radius + ((Number(effect.width) || 52) / 2)) {
           this.damageEnemy(enemy, Number(effect.damage) || 310);
           enemy.slowTimer = Math.max(enemy.slowTimer || 0, (Number(effect.slowDurationMs) || 5000) / 1000);
+          enemy.slowSpeedMultiplier = Math.min(Number(enemy.slowSpeedMultiplier) || 1, Number(effect.slowMultiplier) || 0.52);
           affected++;
         }
       });
@@ -8085,8 +8324,8 @@ class GameEngine {
       } else if (['hana_kurogane_moon', 'vega_heliosphere_lance'].includes(mechanic)) {
         const angle = Math.atan2(targetY - this.citadel.y, targetX - this.citadel.x);
         const end = {
-          x: this.citadel.x + Math.cos(angle) * (Number(effect.length) || 640),
-          y: this.citadel.y + Math.sin(angle) * (Number(effect.length) || 640)
+          x: this.citadel.x + Math.cos(angle) * ((Number(effect.length) || 640) + this.citadelOutset),
+          y: this.citadel.y + Math.sin(angle) * ((Number(effect.length) || 640) + this.citadelOutset)
         };
         this.enemies.forEach(enemy => {
           if (this.distToSegment(enemy, this.citadel, end) > enemy.radius + ((Number(effect.width) || 46) / 2)) return;
@@ -8201,6 +8440,13 @@ class GameEngine {
           }
         });
     } else if (heroId === 'rin') {
+      const maximumStacks = Number(kit?.passive?.modifiers?.maxStacks) || 5;
+      [...this.enemies]
+        .filter(enemy => !enemy.dead && enemy.armorBreakTimer > 0 && (Number(enemy.rinEmberStacks) || 0) >= maximumStacks)
+        .forEach(enemy => {
+          enemy.rinEmberStacks = 0;
+          this.createExplosion(enemy.x, enemy.y, 60, (Number(effect.routeDamagePerSecond) || 95) * 2);
+        });
       this.spawnRoutes.forEach(route => {
         const points = route.polyline || [];
         const anchor = points[Math.max(0, Math.floor((points.length - 1) / 2))] || route.spawn;
@@ -8237,7 +8483,7 @@ class GameEngine {
         .filter(enemy => (
           !enemy.dead
           && !enemy.isBoss
-          && SPECIALIST_ENEMY_TYPES.includes(enemy.type)
+          && this.isSpecialistEnemy(enemy)
           && enemy.hp / Math.max(1, enemy.maxHp) <= threshold
         ))
         .sort((left, right) => right.damage - left.damage)[0];
@@ -8324,7 +8570,7 @@ class GameEngine {
         });
       } else if (mechanic === 'mircalla_black_dollhouse') {
         this.enemies
-          .filter(enemy => SPECIALIST_ENEMY_TYPES.includes(enemy.type))
+          .filter(enemy => !enemy.isBoss && this.isSpecialistEnemy(enemy))
           .slice(0, Number(effect.targetLimit) || 8)
           .forEach(enemy => {
             enemy.stunTimer = Math.max(
@@ -8450,7 +8696,7 @@ class GameEngine {
         x: this.citadel.x,
         y: this.citadel.y,
         radius: 36,
-        maxRadius: 270,
+        maxRadius: 270 + this.citadelOutset,
         life: 0.55,
         maxLife: 0.55,
         color: '#f59e0b'
@@ -8465,7 +8711,7 @@ class GameEngine {
             x: this.citadel.x,
             y: this.citadel.y,
             radius: 48,
-            maxRadius: 340,
+            maxRadius: 340 + this.citadelOutset,
             life: 0.68,
             maxLife: 0.68,
             color: '#ec4899'
@@ -8477,7 +8723,7 @@ class GameEngine {
     this.enemies.forEach(enemy => {
       if (!enemy || enemy.hp <= 0) return;
       const dist = Math.hypot(enemy.x - this.citadel.x, enemy.y - this.citadel.y);
-      if (dist <= 220) {
+      if (dist <= 220 + this.citadelOutset) {
         enemy.slowTimer = Math.max(enemy.slowTimer || 0, 2.0);
       }
     });
@@ -8663,7 +8909,7 @@ class GameEngine {
       if (this.mercenaries.length < 3 && this.coins >= hireCost) {
         this.coins -= hireCost;
         this.mercenaries.push({
-          x: this.citadel.x + 130,
+          x: this.citadel.x + 130 + this.citadelOutset,
           y: this.citadel.y,
           angle: this.mercenaries.length * ((Math.PI * 2) / 3),
           damage: 20,
@@ -9088,7 +9334,7 @@ class GameEngine {
   canWriteNarrativeProgress() {
     if (!this.narrativeStorageWriteBlocked) return true;
     this.setSettingsStatus?.(
-      'Progression narrative protégée : exportez le backup brut puis réinitialisez-la explicitement.',
+      'Progression narrative protégée : exportez la copie de secours puis réinitialisez-la explicitement.',
       true
     );
     this.announce('Progression narrative incompatible conservée sans modification.');
@@ -9231,7 +9477,7 @@ class GameEngine {
     });
 
     const flags = Array.isArray(savedProgress.flags)
-      ? [...new Set(savedProgress.flags.filter(flag => completionFlags.has(flag)))].slice(0, 64)
+      ? [...new Set(savedProgress.flags.filter(flag => completionFlags.has(flag)))].slice(0, 512)
       : [];
     const chapterResults = {};
     if (savedProgress.chapterResults && typeof savedProgress.chapterResults === 'object') {
@@ -9240,7 +9486,7 @@ class GameEngine {
       });
     }
     const appliedEffects = Array.isArray(savedProgress.appliedEffects)
-      ? [...new Set(savedProgress.appliedEffects.filter(token => typeof token === 'string' && token.length <= 160))].slice(0, 256)
+      ? [...new Set(savedProgress.appliedEffects.filter(token => typeof token === 'string' && token.length <= 160))].slice(0, 512)
       : [];
 
     let active = null;
@@ -9374,7 +9620,7 @@ class GameEngine {
 
     browser.hidden = false;
     dialoguePanel.hidden = true;
-    document.getElementById('vn-hero-label').textContent = `${heroine.displayName} · ${heroine.age} ANS · VISUAL NOVEL`;
+    document.getElementById('vn-hero-label').textContent = `${heroine.displayName} · ${heroine.age} ANS · ROMAN VISUEL`;
     document.getElementById('vn-modal-title').textContent = heroine.displayName;
     document.getElementById('vn-chapter-subtitle').textContent = `${heroine.title} · ${heroine.voice}`;
     document.getElementById('vn-boundary-copy').textContent = heroine.boundary;
@@ -10016,10 +10262,9 @@ class GameEngine {
         : Object.values(definition.phases || {});
       phaseDefinitions.forEach((phase, index) => {
         const item = document.createElement('li');
+        const patternType = phase.pattern?.type || phase.pattern || phase.mechanic;
         const pattern = phase.pattern?.name
-          || phase.pattern?.type
-          || phase.pattern
-          || phase.mechanic
+          || BOSS_PATTERN_LABELS[patternType]
           || 'motif évolutif';
         item.textContent = `${phase.name || `Phase ${index + 1}`} · ${pattern}`;
         phases.appendChild(item);
@@ -10182,7 +10427,7 @@ class GameEngine {
     const heroName = document.getElementById('hero-name-txt');
     if (heroName) heroName.textContent = this.selectedHero.name;
     const btnSkill = document.getElementById('btn-hero-skill');
-    if (btnSkill) btnSkill.textContent = `[Q] ${this.selectedHero.abilityName}`;
+    if (btnSkill) btnSkill.textContent = `[E] ${this.selectedHero.abilityName}`;
     this.updateHUD();
   }
 
@@ -10199,7 +10444,7 @@ class GameEngine {
         available.push({ type: 'weapon', wp, title: wp.level === 0 ? `Débloquer ${wp.name}` : `Améliorer ${wp.name} (Niveau ${wp.level + 1})`, desc: wp.desc, icon: wp.icon });
       }
     });
-    available.push({ type: 'heal', title: 'Réparation d\'Urgence', desc: 'Restaure 200 HP à la Citadelle.', icon: '🛠️' });
+    available.push({ type: 'heal', title: 'Réparation d\'Urgence', desc: 'Restaure 200 PV à la Citadelle.', icon: '🛠️' });
 
     const options = available
       .map(option => ({ option, order: this.getRunRandom() }))
@@ -10795,7 +11040,7 @@ class GameEngine {
 
     choices.querySelectorAll('button').forEach(button => button.remove());
     progress.textContent = `DÉCISIONS ${state.choicePath.length} / ${route.choicesRequired}`;
-    status.textContent = `Route sauvegardée · ${state.choicePath.length}/${route.choicesRequired} choix · aucun effet gameplay`;
+    status.textContent = `Route sauvegardée · ${state.choicePath.length}/${route.choicesRequired} choix · aucun effet en combat`;
 
     if (node.kind === 'dialogue') {
       state.lineIndex = Math.max(0, Math.min(state.lineIndex, node.lines.length - 1));
@@ -11218,6 +11463,7 @@ class GameEngine {
     }
 
     if (!this.isSpriteReady(activeImage)) return false;
+    activeImage = this.getSpriteLod?.(activeImage, (activeImage.naturalWidth || activeImage.width) / columns, size) || activeImage;
     const sourceWidth = activeImage.naturalWidth || activeImage.width;
     const sourceHeight = activeImage.naturalHeight || activeImage.height;
     const frameWidth = sourceWidth / columns;
@@ -11414,19 +11660,22 @@ class GameEngine {
     if (this.isSpriteReady(this.approachTerrainImage)) {
       // Anchor the OpenAI-authored tactical plate to logical world bounds.
       // Its four roads therefore stay aligned on every device and resize.
+      const plate = this.featherGroundPlate(this.approachTerrainImage);
       this.ctx.drawImage(
-        this.approachTerrainImage,
+        plate,
         0,
         0,
-        this.approachTerrainImage.naturalWidth || this.approachTerrainImage.width,
-        this.approachTerrainImage.naturalHeight || this.approachTerrainImage.height,
+        plate.naturalWidth || plate.width,
+        plate.naturalHeight || plate.height,
         approachLeft,
         approachTop,
         approachWidth,
         approachHeight
       );
-      this.ctx.fillStyle = 'rgba(1, 4, 12, 0.28)';
-      this.ctx.fillRect(approachLeft, approachTop, approachWidth, approachHeight);
+      this.groundPlate = {
+        image: this.approachTerrainImage,
+        rect: [approachLeft, approachTop, approachWidth, approachHeight]
+      };
     }
 
     // Keep the authored layout visible inside the build rectangle. The former
@@ -11588,6 +11837,7 @@ class GameEngine {
     if (this.isSpriteReady(animPropsImg)) {
       const citX = this.citadel?.x || (w * 0.5);
       const citY = this.citadel?.y || (h * 0.5);
+      const plazaOffset = ((this.citadel?.radius || CITADEL_AUTHORED_RADIUS) + 68) * Math.SQRT1_2;
       const propSpots = [
         { x: -38, y: -38, row: 1 },
         { x: w + 38, y: -38, row: 1 },
@@ -11601,10 +11851,10 @@ class GameEngine {
         { x: -42, y: h * 0.75, row: 0 },
         { x: w + 42, y: h * 0.25, row: 0 },
         { x: w + 42, y: h * 0.75, row: 3 },
-        { x: citX - 102, y: citY - 102, row: 2 },
-        { x: citX + 102, y: citY + 102, row: 2 }
+        { x: citX - plazaOffset, y: citY - plazaOffset, row: 2 },
+        { x: citX + plazaOffset, y: citY + plazaOffset, row: 2 }
       ];
-      const propSize = this.getReadableWorldSize(animPropsData.size, 36);
+      const propSize = this.getUnitVisualSize(animPropsData.size, 36);
       propSpots.forEach((spot, idx) => {
         const frame = this.prefersReducedMotion
           ? 0
@@ -11630,7 +11880,7 @@ class GameEngine {
           { x: -42, y: h * 0.75, col: 3 },
           { x: w + 42, y: h * 0.25, col: 3 }
         ];
-        const propSize = this.getReadableWorldSize(propsData.size, 34);
+        const propSize = this.getUnitVisualSize(propsData.size, 34);
         propSpots.forEach(spot => {
           this.drawAtlasFrame(propsImg, propsData, spot.col, spot.x, spot.y, propSize, {
             allowSmooth: false,
@@ -11771,18 +12021,23 @@ class GameEngine {
     });
   }
 
+  isTowerMirrored(tower) {
+    const aims = TOWER_SPRITE_DATA[tower?.id]?.aims;
+    return Boolean(aims) && Math.cos(tower.facingAngle || 0) * aims < -0.02;
+  }
+
   drawTower(tower, options = {}) {
     const spriteData = TOWER_SPRITE_DATA[tower.id];
     const sprite = this.towerSpriteImages[tower.id];
     const frame = spriteData ? this.getTowerAnimationFrame(tower, spriteData) : 0;
-    const rotation = spriteData?.rotate ? (tower.facingAngle || 0) : undefined;
-    const visualSize = this.getReadableWorldSize(spriteData?.size || tower.radius * 2, MIN_TOWER_SCREEN_SIZE);
+    const facingAngle = tower.facingAngle || 0;
+    const visualSize = this.getUnitVisualSize(spriteData?.size || tower.radius * 2, MIN_TOWER_SCREEN_SIZE);
     const tierRadius = Math.max(tower.radius + 4, visualSize * 0.44);
-    const recoilDist = (!this.prefersReducedMotion && tower.animationTimer > 0.16 && spriteData?.rotate)
+    const recoilDist = (!this.prefersReducedMotion && tower.animationTimer > 0.16 && spriteData?.aims)
       ? Math.sin(((tower.animationTimer - 0.16) / 0.18) * Math.PI) * 3.5
       : 0;
-    const drawX = tower.x - (Math.cos(rotation || 0) * recoilDist);
-    const drawY = tower.y - (Math.sin(rotation || 0) * recoilDist);
+    const drawX = tower.x - (Math.cos(facingAngle) * recoilDist);
+    const drawY = tower.y - (Math.sin(facingAngle) * recoilDist);
 
     this.ctx.save();
     this.ctx.beginPath();
@@ -11802,6 +12057,18 @@ class GameEngine {
       }
       if ((tower.level || 1) >= 3) {
         const spin = this.prefersReducedMotion ? 0 : (this.animationClock * 1.4);
+        if (tower.level >= 4) {
+          // Prestige aura: solid gold at level 4, shifting hue at level 5.
+          this.ctx.beginPath();
+          this.ctx.arc(tower.x, tower.y, tierRadius + 8, 0, Math.PI * 2);
+          this.ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+          this.ctx.fill();
+          this.ctx.lineWidth = tower.level >= 5 ? 3 : 2;
+          this.ctx.strokeStyle = tower.level >= 5
+            ? `hsl(${this.prefersReducedMotion ? 45 : Math.round(this.animationClock * 70) % 360}, 95%, 66%)`
+            : 'rgba(253, 224, 71, 0.9)';
+          this.ctx.stroke();
+        }
         this.ctx.strokeStyle = 'rgba(245, 158, 11, 0.82)';
         this.ctx.lineWidth = 2.2;
         this.ctx.beginPath();
@@ -11828,7 +12095,7 @@ class GameEngine {
       drawY,
       visualSize,
       {
-        rotation,
+        flipX: this.isTowerMirrored(tower),
         smoothFrame: this.getSmoothTowerFrame(tower, spriteData),
         shadowColor: tower.level >= 3 ? '#f59e0b' : '#00f0ff',
         shadowBlur: tower.level >= 3 ? 13 : 8
@@ -11853,9 +12120,28 @@ class GameEngine {
       this.ctx.font = `bold ${this.getReadableWorldSize(9, 9)}px Rajdhani`;
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
-      this.ctx.fillStyle = '#67e8f9';
-      this.ctx.fillText(`L${tower.level}`, tower.x + (visualSize * 0.3), tower.y + (visualSize * 0.3));
+      this.ctx.fillStyle = tower.level >= 4 ? '#fde047' : '#67e8f9';
+      this.ctx.fillText(`N${tower.level}`, tower.x + (visualSize * 0.3), tower.y + (visualSize * 0.3));
     }
+  }
+
+  drawCitadelCity(x, y, radius, hpRatio) {
+    const draw = (key, options) => this.drawAtlasFrame(
+      this.companionFxImages?.[key], COMPANION_FX_SPRITE_DATA[key], 0, x, y,
+      radius * 2 / 0.94, // the rampart spans 94 % of the plate
+      { allowSmooth: false, ...options }
+    );
+    if (!draw('citadel_city')) return false;
+    // Districts fall into ruin progressively between 85 % and 25 % integrity.
+    const ruin = Math.max(0, Math.min(1, (0.85 - hpRatio) / 0.6));
+    if (ruin > 0) draw('citadel_city_ruined', { alpha: ruin });
+    const flicker = this.prefersReducedMotion ? 1
+      : 0.94 + (Math.sin(this.animationClock * 7.3) * Math.sin(this.animationClock * 3.1) * 0.06);
+    this.ctx.save();
+    this.ctx.globalCompositeOperation = 'lighter';
+    draw('citadel_city_lights', { alpha: Math.min(1, (this.isOverdriveActive ? 1 : 0.85) * (1 - (ruin * 0.7)) * flicker) });
+    this.ctx.restore();
+    return true;
   }
 
   drawHero(x, y, options = {}) {
@@ -11874,7 +12160,7 @@ class GameEngine {
         : this.getHeroAnimationFrame());
     const facingAngle = Number.isFinite(options.facingAngle) ? options.facingAngle : this.heroFacingAngle;
     const breathBob = this.prefersReducedMotion ? 0 : (Math.sin(this.animationClock * 3.1) * 2.4);
-    const heroSize = this.getReadableWorldSize(options.size || spriteData.size, MIN_HERO_SCREEN_SIZE);
+    const heroSize = this.getUnitVisualSize(options.size || spriteData.size, MIN_HERO_SCREEN_SIZE);
     this.ctx.save();
     this.ctx.beginPath();
     this.ctx.ellipse(x, y + (heroSize * 0.32), heroSize * 0.28, heroSize * 0.12, 0, 0, Math.PI * 2);
@@ -11925,7 +12211,7 @@ class GameEngine {
     const sprite = this.enemySpriteImages[enemy.type];
     const spriteReady = this.isSpriteReady(sprite);
     const visualSize = this.getReadableWorldSize(
-      spriteData?.size || enemy.radius * 2,
+      (spriteData?.size || enemy.radius * 2) * (enemy.isBoss ? 1 : UNIT_VISUAL_SCALE),
       enemy.isBoss ? MIN_BOSS_SCREEN_SIZE : MIN_ENEMY_SCREEN_SIZE
     );
     const visualRadius = spriteReady ? visualSize / 2 : enemy.radius;
@@ -11963,7 +12249,7 @@ class GameEngine {
       const stateRow = enemy.attackAnimationTimer > 0
         ? (enemy.isBoss && enemy.bossPhase >= 3 ? 3 : 2)
         : 1;
-      this.drawAtlasFrame(
+      const drawBody = overrides => this.drawAtlasFrame(
         sprite,
         spriteData,
         this.getEnemyAnimationFrame(enemy, spriteData),
@@ -11977,9 +12263,18 @@ class GameEngine {
           flipX: !spriteData.rotate && Math.cos(facingAngle) < 0,
           alpha: enemy.stealthTimer > 0 ? 0.2 : 1,
           shadowColor: enemy.color,
-          shadowBlur: enemy.isBoss ? 30 : 8
+          shadowBlur: enemy.isBoss ? 30 : 8,
+          ...overrides
         }
       );
+      drawBody();
+      if (enemy.hitFlashTimer > 0 && !(enemy.stealthTimer > 0)) {
+        // Light up the silhouette itself: a disc would hide a unit under sustained fire.
+        this.ctx.save();
+        this.ctx.globalCompositeOperation = 'lighter';
+        drawBody({ alpha: Math.min(0.6, enemy.hitFlashTimer * 7), shadowColor: null });
+        this.ctx.restore();
+      }
     } else {
       // Safe visual fallback while assets load or if an individual file fails.
       this.ctx.save();
@@ -11992,9 +12287,9 @@ class GameEngine {
     }
 
     this.ctx.save();
-    if (enemy.hitFlashTimer > 0) {
+    if (!spriteReady && enemy.hitFlashTimer > 0) {
       this.ctx.beginPath();
-      this.ctx.arc(enemy.x, enemy.y, Math.max(enemy.radius, visualSize * 0.36), 0, Math.PI * 2);
+      this.ctx.arc(enemy.x, enemy.y, enemy.radius, 0, Math.PI * 2);
       this.ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.65, enemy.hitFlashTimer * 6)})`;
       this.ctx.fill();
     }
@@ -12039,8 +12334,8 @@ class GameEngine {
 
     if (enemy.hp < enemy.maxHp) {
       const healthWidth = this.getReadableWorldSize(
-        enemy.isBoss ? Math.min(96, visualSize * 0.68) : 40,
-        enemy.isBoss ? 72 : 34
+        enemy.isBoss ? Math.min(96, visualSize * 0.68) : Math.max(22, Math.min(44, visualSize * 0.8)),
+        enemy.isBoss ? 72 : 22
       );
       const healthHeight = this.getReadableWorldSize(5, 4);
       const healthY = enemy.y - visualRadius - this.getReadableWorldSize(12, 8);
@@ -12072,6 +12367,10 @@ class GameEngine {
       this.ctx.fillText(`${enemy.name}${phaseTag}`, enemy.x, enemy.y - visualRadius - this.getReadableWorldSize(18, 15));
     }
     this.ctx.restore();
+  }
+
+  getWeatherAbilityRecharge() {
+    return this.getActiveTacticalWeather() === 'ion_storm' ? 1.15 : 1;
   }
 
   getActiveTacticalWeather() {
@@ -12112,7 +12411,7 @@ class GameEngine {
       const detail = ext.modeType === 'reverse_tower_defense'
         ? `${ext.playableBosses.length} Boss jouables · ${ext.totalSiegeMissions} sièges POV · ${ext.resourceName}`
         : (ext.superiorEnemyFaction
-          ? `Vagues ${ext.wavesRange[0]}–${ext.wavesRange[1]} · ${ext.duoCombos.length} Duos Valkyrie×Trône · ${ext.aftermathVnChapters} chapitres VN`
+          ? `Épilogue, vagues ${ext.wavesRange[0]}–${ext.wavesRange[1]} · ${ext.duoCombos.length} Duos Valkyrie×Trône · ${ext.aftermathVnChapters} chapitres VN`
           : (ext.aerialLegionUnits
             ? `${ext.aerialLegionUnits.length} aériens de légion · ${ext.researchTree.length} recherches Bastion`
             : `${ext.operations.length} Opérations Mémoires · ${ext.synergies.length} synergies actives`));
@@ -12120,98 +12419,43 @@ class GameEngine {
 
       if (ext.researchTree) {
         const resWrap = document.createElement('div');
-        resWrap.style.display = 'flex';
-        resWrap.style.flexDirection = 'column';
-        resWrap.style.gap = '6px';
-        ext.researchTree.forEach(node => {
-          const owned = this.dlcResearchUnlocked.includes(node.id);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = owned ? 'btn-primary' : 'btn-secondary';
-          btn.style.fontSize = '0.74rem';
-          btn.textContent = owned ? `✓ ${node.name} (${node.bonus})` : `${node.name} · ${node.cost} ◆ (${node.bonus})`;
-          btn.disabled = owned || (this.metaCoins || 0) < node.cost;
-          btn.onclick = () => {
-            if (owned || (this.metaCoins || 0) < node.cost) return;
-            this.metaCoins -= node.cost;
-            this.dlcResearchUnlocked.push(node.id);
-            if (node.id === 'res_wall_plating' && this.citadel) {
-              const boost = Math.round(this.citadel.maxHp * 0.1);
-              this.citadel.maxHp += boost;
-              this.citadel.hp += boost;
-            }
-            audio.playTowerUpgrade?.();
-            this.showFeedback(`Recherche débloquée : ${node.name}`, '#38bdf8');
-            this.saveProgress?.();
-            this.updateHUD();
-            this.openDlcHubModal();
-          };
-          resWrap.appendChild(btn);
+        resWrap.className = 'research-tree';
+        [...new Set(ext.researchTree.map(node => node.branch))].forEach(branch => {
+          const column = document.createElement('section');
+          const title = document.createElement('h4');
+          title.textContent = branch;
+          column.appendChild(title);
+          ext.researchTree.filter(node => node.branch === branch).forEach(node => {
+            const owned = this.dlcResearchUnlocked.includes(node.id);
+            const locked = !owned && node.requires && !this.dlcResearchUnlocked.includes(node.requires);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = owned ? 'btn-primary' : 'btn-secondary';
+            btn.dataset.research = node.id;
+            const required = ext.researchTree.find(entry => entry.id === node.requires)?.name;
+            const status = owned ? '✓ Acquis' : (locked ? `Requiert ${required}` : `${node.cost} ◆`);
+            [['strong', node.name], ['span', node.bonus], ['small', status]].forEach(([tag, text]) => {
+              const line = document.createElement(tag);
+              line.textContent = text;
+              btn.appendChild(line);
+            });
+            btn.disabled = owned || locked || (this.metaCoins || 0) < node.cost;
+            btn.onclick = () => {
+              if (!this.purchaseResearch(node.id)) return;
+              this.openDlcHubModal();
+              document.querySelector('[data-research]:not(:disabled)')?.focus?.();
+            };
+            column.appendChild(btn);
+          });
+          resWrap.appendChild(column);
         });
+        const note = document.createElement('p');
+        note.textContent = 'Recherches permanentes, inactives pendant le défi quotidien.';
+        card.appendChild(note);
         card.appendChild(resWrap);
       }
 
-      if (ext.modeType === 'reverse_tower_defense') {
-        if (!this.dlcSiegeState) {
-          this.dlcSiegeState = { bossId: ext.playableBosses[0], essence: 120, targetHp: 300, maxHp: 300 };
-        }
-        const st = this.dlcSiegeState;
-        const siegeBox = document.createElement('div');
-        siegeBox.style.cssText = 'display:flex; flex-direction:column; gap:6px; padding:8px; border:1px solid rgba(255,42,95,0.35); border-radius:8px; background:rgba(30,10,20,0.55);';
-
-        const sel = document.createElement('select');
-        sel.setAttribute('aria-label', 'Choisir le Boss à incarner');
-        sel.style.cssText = 'background:#0f172a; color:#fda4af; border:1px solid rgba(255,42,95,0.45); border-radius:6px; padding:4px 6px; font-size:0.78rem;';
-        ext.playableBosses.forEach(bId => {
-          const opt = document.createElement('option');
-          opt.value = bId;
-          opt.textContent = `TRÔNE · ${String(bId).toUpperCase()}`;
-          if (st.bossId === bId) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.onchange = () => { st.bossId = sel.value; };
-        siegeBox.appendChild(sel);
-
-        const meter = document.createElement('p');
-        meter.style.cssText = 'font-size:0.76rem; color:#fda4af; margin:0;';
-        meter.textContent = `Citadelle cible : ${st.targetHp}/${st.maxHp} PV · Essence : ${st.essence} · Sièges gagnés : ${this.dlcSiegesWon || 0}`;
-        siegeBox.appendChild(meter);
-
-        const sqRow = document.createElement('div');
-        sqRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:5px;';
-        ext.squadCards.forEach(sq => {
-          const sqBtn = document.createElement('button');
-          sqBtn.type = 'button';
-          sqBtn.className = 'btn-secondary';
-          sqBtn.style.fontSize = '0.7rem';
-          sqBtn.textContent = `${sq.name} (${sq.essenceCost})`;
-          sqBtn.disabled = st.essence < sq.essenceCost;
-          sqBtn.onclick = () => {
-            if (st.essence < sq.essenceCost) return;
-            st.essence -= sq.essenceCost;
-            const dmg = sq.role === 'boss' ? 120 : (sq.role === 'siege' ? 65 : 42);
-            st.targetHp = Math.max(0, st.targetHp - dmg);
-            audio.playBossAttack?.();
-            if (st.targetHp <= 0) {
-              this.dlcSiegesWon = (this.dlcSiegesWon || 0) + 1;
-              this.metaCoins += 35;
-              audio.playVictoryFanfare?.();
-              this.showTacticalBanner('CITADELLE RENVERSEE', `${String(st.bossId).toUpperCase()} VICTORIEUX`, '+35 Crédits Haven · Siège POV accompli', 'danger', 2800);
-              this.showFeedback(`Siège POV remporté (${st.bossId}) : +35 ◆`, '#ff2a5f');
-              st.targetHp = st.maxHp;
-              st.essence = 120;
-              this.saveProgress?.();
-            } else {
-              st.essence = Math.min(150, st.essence + 20);
-            }
-            this.updateHUD();
-            this.openDlcHubModal();
-          };
-          sqRow.appendChild(sqBtn);
-        });
-        siegeBox.appendChild(sqRow);
-        card.appendChild(siegeBox);
-      }
+      if (ext.modeType === 'reverse_tower_defense') this.renderReverseAssaultEntry?.(card);
 
       if (ext.duoCombos) {
         const duoWrap = document.createElement('div');
@@ -12221,6 +12465,7 @@ class GameEngine {
           const dBtn = document.createElement('button');
           dBtn.type = 'button';
           dBtn.className = active ? 'btn-primary' : 'btn-secondary';
+          dBtn.dataset.duo = duo.id;
           dBtn.style.fontSize = '0.72rem';
           dBtn.textContent = active ? `✓ ${duo.name}` : `DUO · ${duo.name}`;
           dBtn.onclick = () => {
@@ -12242,7 +12487,7 @@ class GameEngine {
       const isActive = this.activeDlcBiomeId === dlc.id;
       card.className = `dlc-card${isActive ? ' is-active' : ''}`;
       const heroNames = dlc.heroines.map(h => `${h.name} (${h.age} ans)`).join(' & ');
-      const bossNames = (dlc.bosses || [dlc.boss]).map(b => `${b.name} (${b.age || 20} ans)`).join(' & ');
+      const bossNames = (dlc.bosses || [dlc.boss]).map(b => `${b.name} (${b.age || 27} ans)`).join(' & ');
       card.innerHTML = `<span class="dlc-badge" style="color:${dlc.palette.primary};">${dlc.code} · ${dlc.radioLabel}</span><h3>${dlc.name}</h3><p>${dlc.visualDomain}</p><p style="color:#fde68a;">Valkyries (18+) : ${heroNames}</p><p style="color:#fda4af;">Boss (18+) : ${bossNames}</p><p style="color:#94a3b8;">Cartes : ${dlc.maps.join(' / ')} · Tourelles : ${dlc.towers.map(t => t.name).join(', ')}</p>`;
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -12331,9 +12576,12 @@ class GameEngine {
     const w = this.worldWidth || BATTLEFIELD_WORLD_WIDTH;
     const h = this.worldHeight || BATTLEFIELD_WORLD_HEIGHT;
     const view = this.getBattlefieldView(viewportWidth, viewportHeight);
-    this.battlefieldViewScale = view.scale;
+    this.battlefieldDeviceScale = view.scale;
+    this.battlefieldViewScale = view.scale / (this.canvasPixelRatio || 1);
     const viewWidth = view.right - view.left;
     const viewHeight = view.bottom - view.top;
+    const isInView = (entity, margin) => entity.x > view.left - margin && entity.x < view.right + margin
+      && entity.y > view.top - margin && entity.y < view.bottom + margin;
 
     this.ctx.save();
     this.applyBattlefieldView(view);
@@ -12363,6 +12611,7 @@ class GameEngine {
     // Four OpenAI-authored gates expose the next sector and pulse as each
     // round-robin horde enters the five-times-deeper causeways.
     this.drawSpawnGates(w, h);
+    this.renderAtmosphereGround?.(view);
 
     if (this.isOverdriveActive) {
       const overdriveAlpha = this.prefersReducedMotion ? 0.08 : (0.08 + Math.sin(Date.now() * 0.01) * 0.04);
@@ -12375,7 +12624,7 @@ class GameEngine {
       const mercData = COMPANION_FX_SPRITE_DATA.merc_hunter;
       const mercImg = this.companionFxImages?.merc_hunter;
       const mercFrame = Math.floor(this.animationClock * mercData.fps) % mercData.columns;
-      const mercSize = this.getReadableWorldSize(mercData.size, 30);
+      const mercSize = this.getUnitVisualSize(mercData.size, 30);
       const drawn = this.drawAtlasFrame(
         mercImg,
         mercData,
@@ -12408,7 +12657,7 @@ class GameEngine {
       const droneData = COMPANION_FX_SPRITE_DATA.pet_drone;
       const droneImg = this.companionFxImages?.pet_drone;
       const droneFrame = Math.floor(this.animationClock * droneData.fps) % droneData.columns;
-      const droneSize = this.getReadableWorldSize(droneData.size, 26);
+      const droneSize = this.getUnitVisualSize(droneData.size, 26);
       const drawn = this.drawAtlasFrame(
         droneImg,
         droneData,
@@ -12437,7 +12686,7 @@ class GameEngine {
 
     // Active Elemental Synergy Conduits between adjacent complementary towers
     if (this.placedTowers.length >= 2) {
-      const thermalTypes = new Set(['plasma', 'mortar', 'flame', 'flamethrower', 'laser']);
+      const thermalTypes = THERMAL_TOWER_TYPES;
       const bioTypes = new Set(['acid', 'siphon']);
       this.ctx.save();
       this.ctx.lineWidth = 1.6;
@@ -12468,7 +12717,7 @@ class GameEngine {
     }
 
     // Dynamic Tactical Weather Overlay (Acid Rain, Ion Storm, Infernal Fog)
-    if (!this.prefersReducedMotion && this.waveActive) {
+    if (this.renderAtmosphereAir?.() !== true && !this.prefersReducedMotion && this.waveActive) {
       const weather = this.getActiveTacticalWeather();
       const authoredWeather = this.drawCompletedTacticalWeather?.(weather, view) === true;
       if (!authoredWeather && weather === 'acid_rain') {
@@ -12571,13 +12820,16 @@ class GameEngine {
     // Render Enlarged Citadel Bastion, Core, Diegetic HP Arc & Animated Aegis Shield
     const citX = this.citadel.x || (w / 2);
     const citY = this.citadel.y || (h / 2);
-    const citadelVisualRadius = this.getReadableWorldSize(this.citadel.radius, 24);
+    const citadelVisualRadius = this.getReadableWorldSize(this.citadel.radius, 52);
     const citadelHpRatio = Math.max(0, Math.min(1, (this.citadel.hp || 0) / Math.max(1, this.citadel.maxHp || 1)));
 
     const bastionData = COMPANION_FX_SPRITE_DATA.citadel_bastion;
     const bastionImg = this.companionFxImages?.citadel_bastion;
-    const bastionSize = Math.max(citadelVisualRadius * 4.8, this.getReadableWorldSize(bastionData.size, 128));
-    if (this.isSpriteReady(bastionImg)) {
+    const bastionSize = citadelVisualRadius * 2.5;
+    const cityDrawn = this.drawCitadelCity(citX, citY, citadelVisualRadius, citadelHpRatio);
+    // The city keeps a clear central plaza for the core and the commander.
+    const coreScale = cityDrawn ? 0.48 : 1;
+    if (!cityDrawn && this.isSpriteReady(bastionImg)) {
       const bastionFrame = this.prefersReducedMotion
         ? 0
         : Math.floor(this.animationClock * bastionData.fps) % bastionData.columns;
@@ -12607,7 +12859,7 @@ class GameEngine {
       citadelCoreFrame,
       citX,
       citY,
-      Math.max(citadelVisualRadius * 2.25, this.getReadableWorldSize(citadelCoreData.size, 64)),
+      citadelVisualRadius * 1.17 * coreScale,
       {
         row: this.isOverdriveActive ? 1 : 0,
         shadowColor: this.isOverdriveActive ? '#f59e0b' : '#00f0ff',
@@ -12642,13 +12894,13 @@ class GameEngine {
     this.ctx.lineWidth = 2;
     this.ctx.shadowBlur = 8;
     this.ctx.beginPath();
-    this.ctx.arc(citX, citY, citadelVisualRadius + 14, ringSpin, ringSpin + Math.PI * 0.72);
+    this.ctx.arc(citX, citY, citadelVisualRadius * 0.6 * coreScale, ringSpin, ringSpin + Math.PI * 0.72);
     this.ctx.stroke();
     this.ctx.beginPath();
-    this.ctx.arc(citX, citY, citadelVisualRadius + 14, ringSpin + Math.PI, ringSpin + Math.PI * 1.72);
+    this.ctx.arc(citX, citY, citadelVisualRadius * 0.6 * coreScale, ringSpin + Math.PI, ringSpin + Math.PI * 1.72);
     this.ctx.stroke();
 
-    const hpArcRadius = Math.max(citadelVisualRadius + 24, bastionRadius + 6);
+    const hpArcRadius = bastionRadius + 6;
     const hpColor = citadelHpRatio > 0.6 ? 'rgba(0, 240, 255, 0.82)' : (citadelHpRatio > 0.3 ? 'rgba(245, 158, 11, 0.88)' : 'rgba(255, 42, 95, 0.94)');
     this.ctx.beginPath();
     this.ctx.arc(citX, citY, hpArcRadius, 0, Math.PI * 2);
@@ -12713,11 +12965,11 @@ class GameEngine {
       const shieldFrame = this.prefersReducedMotion
         ? 0
         : Math.floor(this.animationClock * shieldData.fps) % shieldData.columns;
-      const shieldSize = Math.max(citadelVisualRadius * 5.4, this.getReadableWorldSize(shieldData.size, 148));
+      const shieldSize = citadelVisualRadius * 2.65;
       const shieldAlert = this.citadelShieldFlash > 0 || this.isOverdriveActive || citadelHpRatio < 0.35;
       const shieldAlpha = this.citadelShieldFlash > 0
         ? Math.min(0.95, 0.55 + this.citadelShieldFlash * 0.4)
-        : (0.42 + (citadelHpRatio * 0.42));
+        : (0.42 + (citadelHpRatio * 0.42)) * (cityDrawn ? 0.7 : 1);
       this.drawAtlasFrame(
         shieldImg,
         shieldData,
@@ -12739,7 +12991,7 @@ class GameEngine {
       const crateData = COMPANION_FX_SPRITE_DATA.loot_crate;
       const crateImg = this.companionFxImages?.loot_crate;
       const crateFrame = Math.floor(this.animationClock * crateData.fps) % crateData.columns;
-      const crateSize = this.getReadableWorldSize(crateData.size, 22);
+      const crateSize = this.getUnitVisualSize(crateData.size, 22);
       const drawn = this.drawAtlasFrame(
         crateImg,
         crateData,
@@ -12770,7 +13022,7 @@ class GameEngine {
       const powerupData = COMPANION_FX_SPRITE_DATA.powerups;
       const powerupImg = this.companionFxImages?.powerups;
       const powerupFrame = Math.floor((this.animationClock * powerupData.fps) + idx) % powerupData.columns;
-      const powerupSize = this.getReadableWorldSize(powerupData.size, 24);
+      const powerupSize = this.getUnitVisualSize(powerupData.size, 24);
       const bob = this.prefersReducedMotion ? 0 : Math.sin((this.animationClock * 4.5) + idx) * 3;
       const py = p.y + bob;
       const row = powerupRowMap[p.type?.id] ?? 0;
@@ -12817,10 +13069,11 @@ class GameEngine {
     });
 
     // Render Enemies
-    this.enemies.forEach(enemy => this.drawEnemy(enemy));
+    this.enemies.forEach(enemy => { if (isInView(enemy, 260)) this.drawEnemy(enemy); });
 
     // Render Boss & Hostile Bullets (8-frame crimson energy orbs)
     this.enemyBullets.forEach((b, idx) => {
+      if (!isInView(b, 80)) return;
       const projData = COMPANION_FX_SPRITE_DATA.projectiles;
       const projImg = this.companionFxImages?.projectiles;
       const frame = Math.floor((this.animationClock * projData.fps) + idx) % projData.columns;
@@ -12841,6 +13094,7 @@ class GameEngine {
 
     // Render Projectiles with glowing motion trails & 8-frame animated energy bolts
     this.projectiles.forEach((p, idx) => {
+      if (!isInView(p, 120)) return;
       if (this.drawCompletedEvolution?.(p)) return;
       if (p.type === 'flame') {
         const lifeRatio = Math.max(0.15, Math.min(1, (p.life || 0.3) / 0.5));
@@ -13042,7 +13296,7 @@ class GameEngine {
 
         const spriteData = TOWER_SPRITE_DATA[selectedTower.id];
         const sprite = this.towerSpriteImages?.[selectedTower.id];
-        const previewSize = this.getReadableWorldSize(spriteData?.size || 46, MIN_TOWER_SCREEN_SIZE);
+        const previewSize = this.getUnitVisualSize(spriteData?.size || 46, MIN_TOWER_SCREEN_SIZE);
         const previewOptions = {
           alpha: canPlace ? 0.68 : 0.36,
           shadowColor: previewColor,
@@ -13080,7 +13334,7 @@ class GameEngine {
         this.ctx.setLineDash([]);
 
         const distToCit = Math.hypot(existingAtCursor.x - (this.citadel?.x || 0), existingAtCursor.y - (this.citadel?.y || 0));
-        if (distToCit <= 210) {
+        if (distToCit <= 210 + this.citadelOutset) {
           this.ctx.beginPath();
           this.ctx.moveTo(this.citadel.x, this.citadel.y);
           this.ctx.lineTo(existingAtCursor.x, existingAtCursor.y);
@@ -13169,7 +13423,7 @@ class GameEngine {
       const wLabels = {
         clear: ['Nominal', '#38bdf8'],
         acid_rain: ['Pluie Acide', '#34d399'],
-        ion_storm: ['Ionique · [Q]+15%', '#67e8f9'],
+        ion_storm: ['Ionique · [E]+15%', '#67e8f9'],
         infernal_fog: ['Brume Infernale', '#f59e0b']
       };
       const [label, col] = wLabels[wState] || wLabels.clear;
@@ -13213,6 +13467,7 @@ class GameEngine {
       const activeBoss = this.enemies?.find(e => e.isBoss && !e.dead);
       if (activeBoss) {
         bossHudBar.hidden = false;
+        this.syncMissionStatusPosition();
         const bossPhaseNode = document.getElementById('boss-hud-phase');
         const bossNameNode = document.getElementById('boss-hud-name');
         const bossFillNode = document.getElementById('boss-hud-fill');
@@ -13241,7 +13496,7 @@ class GameEngine {
       const reserve = this.selectedHero.id === 'carmilla'
         ? Math.round(Number(this.carmillaStoredCharge) || 0)
         : 0;
-      heroSkillButton.textContent = `[Q] ${this.selectedHero.abilityName}${reserve > 0 ? ` · RÉSERVE ${reserve}` : ''}`;
+      heroSkillButton.textContent = `[E] ${this.selectedHero.abilityName}${reserve > 0 ? ` · RÉSERVE ${reserve}` : ''}`;
       heroSkillButton.classList.toggle('is-ready', this.abilityCooldownTimer <= 0);
       heroSkillButton.dataset.storedCharge = String(reserve);
       if (reserve > 0 && this.abilityCooldownTimer <= 0) {
@@ -13284,13 +13539,13 @@ class GameEngine {
         const icon = document.createElement('div');
         icon.className = 'icon';
         const iconImg = document.createElement('img');
-        iconImg.src = ['assets', 'icons', 'weapons', `${wp.id}.png`].join('/');
+        iconImg.src = WEAPONS_DATA[wp.id]?.iconSrc || ['assets', 'icons', 'weapons', `${wp.id}.png`].join('/');
         iconImg.alt = '';
         iconImg.decoding = 'async';
         icon.appendChild(iconImg);
         const level = document.createElement('div');
         level.className = 'lvl';
-        level.textContent = wp.isEvolved ? 'MAX' : `L${wp.level}`;
+        level.textContent = wp.isEvolved ? 'MAX' : `N${wp.level}`;
         card.append(icon, level);
         container.appendChild(card);
       }

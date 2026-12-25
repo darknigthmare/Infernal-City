@@ -2,7 +2,7 @@
 
 const CACHE_PREFIX = 'infernal-city-';
 const RELEASE_VERSION = '3.1.0';
-const CACHE_REVISION = 'sprites-20261124-continuation';
+const CACHE_REVISION = 'domaines-20261223';
 const CACHE_NAME = `${CACHE_PREFIX}core-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MEDIA_CACHE_NAME = `${CACHE_PREFIX}media-${RELEASE_VERSION}-${CACHE_REVISION}`;
 const MAX_MEDIA_CACHE_ENTRIES = 320;
@@ -20,6 +20,10 @@ const ESSENTIAL_PRECACHE_URLS = [
   './sprite-presentation.v1.css',
   './dlc-art.v1.css',
   './gameplay-pro.v1.css',
+  './reverse-assault.v1.css',
+  './dlc-hud-skins.v1.css',
+  './memory-ops.v1.css',
+  './vn-guests.v1.css',
   './audio.v8.js',
   './vn-scenes.v1.js',
   './expansion.v1.js',
@@ -44,6 +48,33 @@ const ESSENTIAL_PRECACHE_URLS = [
   './sprite-presentation.v1.js',
   './dlc-art-runtime.v1.js',
   './tactical-fx-runtime.v1.js',
+  './atmosphere-gl.v1.js',
+  './graphics-runtime.v1.js',
+  './mini-boss-runtime.v1.js',
+  './haven-maps-runtime.v1.js',
+  './saboteurs-runtime.v1.js',
+  './reverse-assault-runtime.v1.js',
+  './act-three-runtime.v1.js',
+  './dlc-campaign-core.v1.js',
+  './dlc-astral-runtime.v1.js',
+  './dlc-abyss-runtime.v1.js',
+  './dlc-garden-runtime.v1.js',
+  './dlc-desert-runtime.v1.js',
+  './dlc-arctic-runtime.v1.js',
+  './dlc-brass-runtime.v1.js',
+  './voice-runtime.v1.js',
+  './ambiance-runtime.v1.js',
+  './eclipse-pact.v1.css',
+  './eclipse-pact-art.v1.js',
+  './eclipse-pact-runtime.v1.js',
+  './vn-prequel.v1.js',
+  './vn-aftermath.v1.js',
+  './vn-dlc.v1.js',
+  './vn-chronicles-runtime.v1.js',
+  './war-journal-runtime.v1.js',
+  './memory-ops-runtime.v1.js',
+  './vn-guests-runtime.v1.js',
+  './horizon-runtime.v1.js',
   './pwa.v4.js',
   './assets/environment/infernal-city-approach-terrain.webp',
   './assets/environment/infernal-city-coastline.webp',

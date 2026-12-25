@@ -1,5 +1,67 @@
 # Infernal City: Valkyrie Sweeper
 
+## Épilogue, six DLC, Opérations et cohérence — 23 décembre 2026
+
+- **Épilogue — Le Jugement du Zénith** (`eclipse-pact-runtime.v1.js`) : vagues 31 à 45 après l'Acte III et le ralliement des dix Trônes. Douze unités, trois Générales, L'Architecte Zéro en quatre phases, souveraines postées et légions en renfort (touches R et T).
+- **Les six DLC sont jouables** : dix vagues, deux cartes à mécanique propre, deux héroïnes, huit ennemis, deux boss, deux tourelles et une arme chacun. Socle commun : `dlc-campaign-core.v1.js` (mode d'emploi en tête de fichier) ; un fichier `dlc-<nom>-runtime.v1.js` par campagne. Équilibrage : `node scripts/simulate-dlc.cjs <campagne> 40`.
+- **Chapitres de DLC** (`vn-dlc.v1.js`, `vn-guests-runtime.v1.js`) : 36 chapitres, 24 tenues (teintes du sprite existant) et 12 ambiances de Studio, gagnés en campagne.
+- **Tour Infinitum** : dès l'étage 21, chaque étage franchi répare les tours et le rempart.
+- **Opérations Mémoires, Journal de Guerre, Apex et Ruée des Trônes** (`memory-ops-runtime.v1.js`, `war-journal-runtime.v1.js`, `horizon-runtime.v1.js`).
+- **Récit** : 18 chapitres d'avant-siège et 20 chapitres Aftermath (`vn-prequel.v1.js`, `vn-aftermath.v1.js`), non explicites et sans effet militaire.
+- **Audio** : musique à couches suivant le combat, onze radios distinctes, voix de synthèse du navigateur sous-titrées (réglables dans les Paramètres).
+- **Compétence active : touche E**, puis Entrée pour viser (Q déplace la caméra).
+- **Les Dix Trônes** : 400 Bio-Coins supplémentaires au départ, salves de boss réduites, Citadelle réparée de 25 % après chaque Trône.
+- Les tableaux de la bible (§1 à 14) sont générés par `node scripts/build-bible-tables.cjs` ; `tests/bible.test.js` signale toute dérive.
+
+## Niveaux Prestige, saboteurs et Cathédrale Astrale — 23 décembre 2026
+
+- **Tourelles niveaux 4 et 5** : débloqués par deux recherches Prestige (300 puis 500 crédits Haven) ; le niveau 5 ajoute un module passif au choix. Plafond au niveau 3 pendant le défi quotidien et l'Assaut Inversé.
+- **Saboteurs et brèches** (`saboteurs-runtime.v1.js`) : cinq saboteurs EMP qui éteignent une tourelle 3 s (la toucher la relance) et une Porteuse de Brèche qui ouvre un mini-portail au bout de 8 s. Absents du défi quotidien, des chasses, de l'Assaut Inversé et du mode sans fin.
+- **DLC-01 Cathédrale Astrale** (`dlc-astral-runtime.v1.js`) : campagne de 10 vagues lancée depuis les extensions du QG, avec deux cartes, deux héroïnes, deux tourelles, une arme, quatre ennemis et deux boss réservés à cette campagne. Point de contrôle et progression séparés. Chapitres VN, station radio et habillage du HUD de ce pack ne sont pas réalisés.
+
+## Acte III, cartes Haven et recherche du Bastion — 22 décembre 2026
+
+- **Acte III — Chute de l'Abîme** (`act-three-runtime.v1.js`) : campagne des vagues 21 à 30, débloquée par Les Dix Trônes, avec dotation de départ et double Trône aux vagues 25 et 30.
+- **Cartes Haven** (`haven-maps-runtime.v1.js`) : ponts du Port, piliers de la Cathédrale, anneaux du Réacteur, remparts de la Citadelle Intérieure. Mécaniques inactives pendant l'Assaut Inversé. Ce module se charge avant `reverse-assault-runtime.v1.js`.
+- **Recherche du Bastion** : améliorations permanentes en branches (`researchTree` dans `dlc-packs.v1.js`), neutres pendant le défi quotidien.
+
+## Cité, lieutenants et Assaut Inversé — 22 décembre 2026
+
+- **Cité** : `scripts/generate_citadel_city.py` (numpy, Pillow) produit la ville vue du dessus, sa version en ruine et ses lumières dans `assets/environment/citadel/`. La ruine apparaît entre 85 % et 25 % d'intégrité ; l'ancien bastion sert de repli.
+- **Lieutenants** (`mini-boss-runtime.v1.js`) : Brann, Tysha, Orsk et Veyr aux vagues 4, 8, 12 et 14 des deux campagnes, chacun avec une aura et une mécanique annoncée et contrable. Absents du défi quotidien, de la Tour, du mode infini et des chasses.
+- **Assaut Inversé** (`reverse-assault-runtime.v1.js`) : depuis le centre DLC, 11 Trônes × 3 sièges joués sur le vrai champ de bataille. La campagne est suspendue puis restaurée ; la prime est versée une seule fois par siège (`dlcSiegesCleared`).
+
+## Échelle du champ de bataille — 22 décembre 2026
+
+- La Citadelle passe de 76–80 à 156–160 unités de rayon ; son visuel, sa collision et son arc d'intégrité suivent ce seul rayon.
+- Les unités, tourelles, drones et accessoires sont affichés à 68 % (`UNIT_VISUAL_SCALE`) ; les boss gardent leur taille. Une partie s'ouvre à 150 % (`BATTLEFIELD_PLAY_ZOOM`) ; « Cadrer » montre toujours toute la carte.
+- Le monde logique reste en 1200 × 800 : routes, terrains et sauvegardes sont inchangés. Une défense sauvegardée sous la nouvelle emprise est déplacée au point valide le plus proche.
+- Les armes et orbites de la Citadelle partent du rempart (`citadelOutset`). Les défenses de 150 unités de portée ou plus gagnent environ 15 % pour compenser le tour de cité plus large.
+
+## Moteur atmosphérique — 22 décembre 2026
+
+Le champ de bataille reste un Canvas 2D sans dépendance ; un moteur WebGL2
+(`atmosphere-gl.v1.js`) calcule la lumière et la météo, `graphics-runtime.v1.js`
+les relie au jeu. Rendu uniquement : aucune règle, sauvegarde ou collision ne change.
+
+- **Illumination globale** : radiance cascades 2D avec occlusion et rebond.
+  Citadelle, portails, tirs, tourelles, brasiers, explosions et foudre éclairent
+  le relief du terrain. C’est l’équivalent 2D de Lumen, qui n’existe que dans Unreal.
+- **Ciel** : cycle de huit minutes de jeu (aube, jour, crépuscule, nuit lunaire).
+- **Nuages volumétriques** : lancer de rayons dans un bruit 3D. Le même champ de
+  densité produit les nuages et leurs ombres au sol ; le vent déplace les deux.
+- **Météo** : transitions progressives, pluie en perspective, impacts, flaques qui
+  sèchent lentement, brume éclairée par les sources, foudre espacée d’au moins cinq
+  secondes. Les unités, cibles et télégraphes restent dessinés au-dessus.
+- **Streaming et LOD** : relief chargé en asynchrone avec mipmaps, atlas réduits à la
+  demande (un niveau par image, budget mémoire LRU), entités hors champ non dessinées.
+- **HiDPI** : le canvas suit la densité de l’écran, jusqu’à ×2 en Ultra.
+
+Réglage dans Paramètres → **Qualité graphique** (propre à l’appareil, hors sauvegarde).
+« Automatique » baisse d’un niveau si la fluidité chute. Sans WebGL2 matériel, en
+« Performance » ou en contraste renforcé, la météo d’origine est utilisée. Le
+mouvement réduit fige nuages et vent et supprime pluie et foudre.
+
 ## Sprites intégrés et domaines illustrés — 24 novembre 2026
 
 - `completion-v1` contient maintenant 124 atlas PNG natifs, soit 4 616 cellules :
